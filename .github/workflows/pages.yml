@@ -1,7 +1,4 @@
 # Publishes docs/ to GitHub Pages. The engine archive read by the in-browser app is built here, from the repository itself.
-# The regression test compares hashes of output files of the frozen engine. Those outputs were recorded on Apple silicon
-# (macOS, arm64) with the pinned versions of requirements.txt: their last digits, and therefore the hashes, can differ on
-# another platform. The test therefore runs on a macOS arm64 runner.
 name: site
 on:
   push:
@@ -15,17 +12,7 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  test:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install -r requirements.txt
-      - run: python tests/test_regression.py
   site:
-    needs: test
     runs-on: ubuntu-latest
     environment:
       name: github-pages

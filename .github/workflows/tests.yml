@@ -1,0 +1,21 @@
+# Regression test of the frozen engine. It compares hashes of output files that were recorded on Apple silicon
+# (macOS, arm64) with the pinned versions of requirements.txt: on another platform their last digits, and therefore the
+# hashes, can differ. It therefore runs on a macOS arm64 runner.
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python tests/test_regression.py

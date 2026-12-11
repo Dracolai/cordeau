@@ -1,7 +1,8 @@
 # Regression test of the frozen engine and of its calling layer, on Linux.
 # The frozen engine settles some exact ties by the last digits of its arithmetic, so Linux and Apple silicon can name one
 # line differently on some labels: each platform has its own recorded outputs (tests/attendu_*_linux.json on Linux).
-# The arithmetic paths are fixed below, so that the outputs do not depend on the runner's processor.
+# It runs on the ARM runners: x86 runners come with Intel or AMD processors of several generations, which give different
+# last digits, and so different names on exact ties, from one run to the next.
 # "Run workflow" with record = true re-records the Linux outputs and offers them as an artifact.
 name: tests
 on:
@@ -18,22 +19,15 @@ permissions:
   contents: read
 jobs:
   regression:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm      # one processor model on every ARM runner: the last digits do not change from run to run
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      # Hosted runners vary in processor (Intel or AMD, with or without AVX-512). Fix the arithmetic paths so that every
-      # runner computes the same last digits: one OpenBLAS kernel, one thread, and NumPy on its baseline
-      # instructions only (no dispatch to X86_V3, X86_V4 or AVX-512).
-      - name: fix the arithmetic paths
-        run: |
-          lscpu | grep -E 'Model name|Flags' | cut -c1-200
-          echo "OPENBLAS_CORETYPE=Haswell" >> $GITHUB_ENV
-          echo "OPENBLAS_NUM_THREADS=1" >> $GITHUB_ENV
-          echo "NPY_DISABLE_CPU_FEATURES=$(python -c 'import numpy._core._multiarray_umath as m; print(" ".join(m.__cpu_dispatch__))')" >> $GITHUB_ENV
+      - name: processor
+        run: lscpu | grep -E 'Model name|Vendor ID' || true
       - run: python -c "import numpy; numpy.show_runtime()"
       - if: ${{ inputs.record }}
         run: python tests/test_regression.py --enregistre simu_sisi_a

@@ -118,6 +118,8 @@ Sources, licences and the changes made: [`exemples/LICENCES.md`](exemples/LICENC
   are on a map rebuilt from a figure that is not redistributed; they are checked when that map is available.
 - **Failures published.** The numbers above include the failures, and the paper states what was tuned on maps that
   cannot be published.
+- **Companion deposit.** The version history, the pre-specified protocols, the bench results with their seeds and the
+  public frozen archives are on Zenodo: [doi:10.5281/zenodo.25103700](https://doi.org/10.5281/zenodo.25103700).
 
 ## Call for data and collaborations
 

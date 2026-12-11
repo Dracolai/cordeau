@@ -12,6 +12,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25100769
     description: "All versions of Cordeau"
+  - type: doi
+    value: 10.5281/zenodo.25103700
+    description: "Companion deposit: version history, protocols, bench results, frozen archives"
 repository-code: "https://github.com/Dracolai/cordeau"
 url: "https://dracolai.github.io/cordeau/"
 authors:

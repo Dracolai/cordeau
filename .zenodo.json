@@ -10,7 +10,7 @@
    "affiliation": "Academia Valente (entrepreneur individuel), France"
   }
  ],
- "description": "<p>Cordeau reads ΔE–E particle-identification maps of nuclear-physics telescopes (Si–Si, Si–CsI). It follows the ridges of a map, fits the single curve shared by all its lines and straightens the map, with no hand-drawn grid and no known gain. From the map alone it proposes the charge of the first line within ±4; from one or two labels it counts the charge lines and marks which names it guarantees. With two labels it counts the charges in succession, fits the isotope peaks inside each charge, names every nucleus and lays them out on an N–Z chart; any name can be corrected by hand.</p><p>This archive is release v0.2.0 of the repository: the frozen engine (byte-for-byte the archives hashed before their trials, see moteur/PROVENANCE.md), the calling layer, the local and in-browser application, the site, ten redistributable test maps with their sources and licences (exemples/LICENCES.md), and a regression test. Code under the MIT licence; the real test maps keep their CC BY 4.0 licence.</p>",
+ "description": "<p>Cordeau reads ΔE–E particle-identification maps of nuclear-physics telescopes (Si–Si, Si–CsI). It follows the ridges of a map, fits the single curve shared by all its lines and straightens the map, with no hand-drawn grid and no known gain. From the map alone it proposes the charge of the first line within ±4; from one or two labels it counts the charge lines and marks which names it guarantees. With two labels it counts the charges in succession, fits the isotope peaks inside each charge, names every nucleus and lays them out on an N–Z chart; any name can be corrected by hand.</p><p>This archive is release v0.3.0 of the repository: the frozen engine (byte-for-byte the archives hashed before their trials, see moteur/PROVENANCE.md), the calling layer, the local and in-browser application, the site, ten redistributable test maps with their sources and licences (exemples/LICENCES.md), and a regression test. Code under the MIT licence; the real test maps keep their CC BY 4.0 licence.</p><p>Release 0.3.0 adds the pre-specified trial of the isotope step (essais/isotopes_2026-12): masses right up to boron for 642 of 683 peaks on 40 new simulated maps (criterion met), 4 of 11 isotopes on three unseen published figures (criterion not met).</p>",
  "keywords": [
   "particle identification",
   "ΔE–E telescopes",
@@ -26,5 +26,6 @@
    "relation": "isDocumentedBy",
    "scheme": "url"
   }
- ]
+ ],
+ "version": "0.3.0"
 }

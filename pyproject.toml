@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cordeau"
-version = "0.2.0"
+version = "0.3.0"
 description = "Reads ΔE–E particle-identification maps: straightens the lines with no grid and no known gain, counts the charges from two labels, names every isotope on an N–Z chart."
 readme = "README.md"
 license = "MIT"

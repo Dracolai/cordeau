@@ -90,11 +90,13 @@ exact library versions of the regression test.
 | first charge within ±4, no label | 97.7 % of 349 maps fixed in advance | 5 of 12 unseen figures |
 | a *sure* name is wrong, two labels | 0 of 1003 maps | 0 of 17 sure labels on five unseen maps (one or two labels) |
 | a *sure* name is wrong, one label | 10 of 1017 maps | — |
-| isotope masses right (rules, no guarantee) | 361 of 396 up to boron, on 40 maps already seen | 42/44 on the map of principle; 8/9 and 7/7 on Dudouet 2013; 5/5, 3/5 and 4/8 on KRATTA; 3/3 on MUGAST |
+| isotope masses right, **pre-specified trial** | **642 of 683** up to boron on 40 new maps (94 %, criterion met) | **4 of 11** on three unseen published figures (36 %, criterion not met) |
 
 The simulated results assume exact labels and the author's own generator. The map alone often fails on real figures
-when isotope lines are counted as elements: use a label. The isotope step is a rule-based procedure, tuned on maps
-already seen; it has no pre-specified trial yet, and every name stays editable.
+when isotope lines are counted as elements: use a label. The isotope step is a rule-based procedure: its
+[pre-specified trial](essais/isotopes_2026-12/RESULTATS.md) met its criterion on simulated maps and failed it on real
+figures, where the charges were right but the masses often shifted. **On real data, treat the isotope names as an aid to
+check** — every name stays editable by hand.
 
 ## Ten test maps
 
@@ -131,7 +133,7 @@ perfectly straight. Your two labels are the stakes. [The story of the name](http
 ## Citation and licence
 
 > A. Valente, *Cordeau: reading ΔE–E maps with no grid and no known gain — charges counted from two labels, isotopes
-> named on an N–Z chart.* Preprint in preparation. Software: Cordeau 0.2.0, https://github.com/Dracolai/cordeau.
+> named on an N–Z chart.* Preprint in preparation. Software: Cordeau 0.3.0, https://github.com/Dracolai/cordeau.
 
 Please cite with [`CITATION.cff`](CITATION.cff). Code under the [MIT licence](LICENSE); the real test maps keep their
 CC BY 4.0 licence and must be cited as given in `exemples/LICENCES.md`.

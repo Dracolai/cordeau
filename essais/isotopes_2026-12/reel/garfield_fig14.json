@@ -1,0 +1,42 @@
+{
+ "source": "M. Bruno et al., 'GARFIELD + RCo Digital Upgrade: a Modern Set-up for Mass and Charge Identification of Heavy Ion Reaction Products', arXiv:1309.5464 (Eur. Phys. J. A, doi:10.1140/epja/i2013-13128-2), Fig. 14, RIGHT panel (source file si-csi_plotnn_new.png of the arXiv source package). Licence on the arXiv page: arXiv.org perpetual, non-exclusive license 1.0 (http://arxiv.org/licenses/nonexclusive-distrib/1.0/).",
+ "annonce": {
+  "type": "SiCsI",
+  "d1": 300,
+  "d2": null,
+  "faisceau": null
+ },
+ "pas_pixel": [
+  15.625,
+  0.6897
+ ],
+ "etiquettes": [
+  {
+   "etiquette": "Be",
+   "Z": 4,
+   "x": 1200.0,
+   "y": 38.18
+  },
+  {
+   "etiquette": "Ne",
+   "Z": 10,
+   "x": 1300.0,
+   "y": 217.2
+  }
+ ],
+ "isotopes": [
+  {
+   "Z": 4,
+   "A": 7,
+   "x": 1200.0,
+   "y": 38.18
+  },
+  {
+   "Z": 4,
+   "A": 9,
+   "x": 1200.0,
+   "y": 43.54
+  }
+ ],
+ "notes": "Map: right panel of Fig. 14 only (the figure has two panels with different axes; the left one, Z = 1-3 up to 24 MeV, is a different map and is not digitised). Raster PNG, 1 pixel = 1 cell: 14 987 non-white pixels inside the frame (x 450-769, y 5-405 px). Axes from the tick marks: y 100 MeV at row 285 and 200 MeV at row 140 (labels centred on them; only two labelled ticks, +-0.5 px -> +-0.4 %), x 2000 ch at column 575 and 4000 ch at column 703 (minor ticks every 32 px = 500 ch). x = SLOW (CsI(Tl) slow component, ch), y = silicon energy (MeV). Intensity: no colour bar in the figure. The colours lie exactly on ROOT's 5-stop gradient (navy (0,0,130) -> (0,207,255) -> (222,255,31) -> (255,51,0) -> (130,0,0)), worst distance 1 RGB unit; each colour gives a palette position t in [0,1]; n = 10^(3t), i.e. an ASSUMED log scale of 3 decades (the real z scale is unknown; most cells are navy = lowest bin). Nothing is drawn over the data (only frame and ticks, black, excluded). Telescope: RCo silicon strip ~300 um (text: 'around 300 um') + CsI(Tl) 4.5 cm. Reaction not stated for this figure -> faisceau = null. Isotopes: the article names 7Be and 9Be for the right panel ('The two well separated isotopic lines of 7Be and 9Be are easily recognized in the right panel, starting at a Delta E energy of ~50 MeV'); 'alpha-particles' (4He) is named in the caption but lies in the left panel, not in this map, so it is not included. Identification of the Be pair: the bands of the panel, from the bottom, at x = 1000 ch: 19-30, 38-49, 63-72, 84-101, 114-128, 146-164, 182-197, 219-235, 266-285 MeV. The second band is a pair with a wide gap (40.7 and 46.2 MeV at x = 1000; ratio 1.135, as expected for 9/7 with no 8Be between, while the next line above 9Be is one mass unit away: 43.5 -> 46.2 at x = 1200) and it starts near 50 MeV at the left edge, as the text says. The lowest band (Li, ratio 1.08 between its two lines) is not named for this panel ('the right panel focuses on ions Z > 3'). Labels: lowest named element on this panel Be (on 7Be, the more populated Be line at x = 300-1700), highest named element Neon ('for Neon 430 MeV'); 'Z = 11-12' for mass separation is a range, not a named element. Ne = 7th band (counted Li, Be, B, C, N, O, F, Ne, Na; the band positions / Z^2 decrease smoothly, 2.9 -> 2.2, no gap or extra band). The Ne label sits on the lowest and most intense Ne line at x = 1300 (lines at 216.9, 219.7, 225.2 MeV there; at x = 1000 the two lowest lines are about equal). Points are ridge centroids over x +- 50 ch (7 columns): uncertainty < 0.3 MeV."
+}

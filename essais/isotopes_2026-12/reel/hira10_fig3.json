@@ -1,0 +1,54 @@
+{
+ "source": "D. Dell'Aquila et al., 'Non-linearity effects on the light-output calibration of light charged particles in CsI(Tl) scintillator crystals', arXiv:1902.07210 (Nucl. Instrum. Meth. A, doi:10.1016/j.nima.2019.03.065), Fig. 3 (main panel; source file figure_03.pdf of the arXiv source package). Licence on the arXiv page: arXiv.org perpetual, non-exclusive license 1.0 (http://arxiv.org/licenses/nonexclusive-distrib/1.0/).",
+ "annonce": {
+  "type": "SiCsI",
+  "d1": 1500,
+  "d2": null,
+  "faisceau": null
+ },
+ "pas_pixel": [
+  2.0002,
+  0.03785
+ ],
+ "etiquettes": [
+  {
+   "etiquette": "H",
+   "Z": 1,
+   "x": 600.0,
+   "y": 2.304
+  },
+  {
+   "etiquette": "He",
+   "Z": 2,
+   "x": 1800.0,
+   "y": 12.06
+  }
+ ],
+ "isotopes": [
+  {
+   "Z": 1,
+   "A": 1,
+   "x": 600.0,
+   "y": 2.304
+  },
+  {
+   "Z": 1,
+   "A": 2,
+   "x": 600.0,
+   "y": 4.127
+  },
+  {
+   "Z": 1,
+   "A": 3,
+   "x": 600.0,
+   "y": 5.797
+  },
+  {
+   "Z": 2,
+   "A": 4,
+   "x": 1800.0,
+   "y": 12.06
+  }
+ ],
+ "notes": "Map: main panel of Fig. 3, read directly from the vector PDF (ROOT colz): 266 709 filled cell rectangles of 0.42 x 0.38 pt (= 2.000 CsI ADC ch x 0.03785 MeV). Axes from the major tick marks whose labels are 5..30 MeV (DSSSD, y) and 500..2500 ch (CsI, x); residual of the linear fit < 0.001. x = uncalibrated CsI residual energy (ADC ch), y = calibrated DSSSD energy loss (MeV). Counts n from the colour scale: each of the 20 palette boxes mapped to log10(counts) with the z-axis ticks (labels 10, 10^2, 10^3, logarithmic axis from 2 to ~2000); n = the centre value of the colour's box (so +-half a box, ~0.07 decade). The 306 cells of the main histogram hidden under the top-right inset pad were dropped (the figure does not show them); the inset itself (no numeric axes, 'extended plot up to 120 MeV') is NOT digitised. The red fit curve over 4He is a separate stroke and was ignored (cells under it are kept). Telescope: DSSSD ~1500 um (text: 1460-1537 um depending on the telescope) + CsI(Tl) 10 cm; reactions 40,48Ca + various targets at 56.5 and 138.9 MeV/u (several systems summed), so faisceau = null. Labels: the main panel holds Z = 1 and Z = 2 only (text: 'the figure and the inset show the light (Z=1, Z=2) and medium (Z<5) mass regions'); the elements Li, Be, B are named only on the inset, which is not part of this map, so the highest named element present on the digitised map is He. H label on 1H (most intense H line), He label on 4He (the more intense of the two He lines: at x = 1800 the upper line carries ~17 % more counts than the lower one). Isotopes: exactly those printed on the main panel: 1H, 2H, 3H, 4He (4He also by the red curve). Assignment of the He lines: the article prints '4He' next to the red curve, which lies on the upper of the two He lines; the lower one (3He, not named) is left out; the faint ridge above 4He (probably 6He, not named) is left out. Points are weighted centroids of the ridge in the digitised map over x +- 20 ch (H lines at x = 600 ch, all three well separated, valleys near zero; 4He at x = 1800 ch, valley to 3He at ~11 MeV). Uncertainty on each y: < 0.05 MeV."
+}

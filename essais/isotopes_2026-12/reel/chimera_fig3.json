@@ -1,0 +1,60 @@
+{
+ "source": "N. Le Neindre et al., 'Mass and charge identification of fragments detected with the Chimera Silicon-CsI(Tl) telescopes', arXiv:nucl-ex/0112010 (Nucl. Instrum. Meth. A 490 (2002) 251, doi:10.1016/S0168-9002(02)01008-2), Fig. 3 (source file fig3_id.jpg of the arXiv source package). Licence on the arXiv page: assumed arXiv licence for 1991-2003 submissions (http://arxiv.org/licenses/assumed-1991-2003/), i.e. non-exclusive distribution licence to arXiv.",
+ "annonce": {
+  "type": "SiCsI",
+  "d1": 280,
+  "d2": null,
+  "faisceau": null
+ },
+ "pas_pixel": [
+  2.7397,
+  6.7568
+ ],
+ "etiquettes": [
+  {
+   "etiquette": "He",
+   "Z": 2,
+   "x": 540.0,
+   "y": 450.4
+  },
+  {
+   "etiquette": "O",
+   "Z": 8,
+   "x": 630.0,
+   "y": 2029.0
+  }
+ ],
+ "isotopes": [
+  {
+   "Z": 2,
+   "A": 4,
+   "x": 540.0,
+   "y": 450.4
+  },
+  {
+   "Z": 3,
+   "A": 7,
+   "x": 540.0,
+   "y": 585.5
+  },
+  {
+   "Z": 4,
+   "A": 7,
+   "x": 480.0,
+   "y": 757.2
+  },
+  {
+   "Z": 5,
+   "A": 11,
+   "x": 695.0,
+   "y": 909.9
+  },
+  {
+   "Z": 6,
+   "A": 13,
+   "x": 470.0,
+   "y": 1461.0
+  }
+ ],
+ "notes": "Map: raster JPEG 593 x 768 px, black scatter-plot dots (no colour scale), three stacked panels a), b), c) with their own linear Delta E scales, read from the tick marks and labels: panel a 500 (row 670) / 750 / 1000 (row 596) -> 6.757 ch/px, 301..1105 ch; panel b 1500 / 1750 / 2000 -> 8.474 ch/px, 1198..2198 ch; panel c 2500 / 3000 / 3500 / 4000 -> 13.55 ch/px, 2400..4000 ch; x = E (CsI, QDC ch) 200..1100, 2.740 ch/px (labels 200..1000). Both axes are QDC channels, pedestals not subtracted (article). The y gaps 1105-1198 and 2198-2400 are not shown in the figure and stay empty. Weight n = darkness of each pixel (0..1); one dot ~ one event, the dense ridges saturate (He, Li), so n is only a lower bound there. Masked: frame, panel separators, tick marks, panel letters; the red sampled-point markers of the authors (with a 1-px halo; with frame, ticks and letters, 11.6 % of the frame area is masked) are masked and refilled by normalised convolution (Gaussian sigma 1.5 px) from the neighbouring pixels; on three grey dashed grid lines (rows 574 and 670, column 155) only pixels darker than the grey are kept, nothing refilled. Panels b and c were resampled to panel a's y step (6.757 ch) by linear interpolation along y, with counts per channel preserved, so that the map has one pixel size. Telescope: Si 200-300 um depending on theta (article); the value at theta = 21 deg is not stated: 280 um is the thickness the article uses in its own model of this identification (Fig. 1), taken as the announced d1 (uncertain by +- 20 um or more). CsI(Tl) behind. Reactions: REVERSE experiment, 124Sn + 64Ni / 112Sn + 58Ni at 35 MeV/u, not stated for this telescope plot, so faisceau = null. Isotopes: the five named in the caption as the red sampled points (4He open squares, 7Li open circles, 7Be full squares, 11B stars, 13C full points). Each marker series was assigned to its ridge from the markers' own positions and shapes (zoomed original) and the five series are ordered as the caption lists them, from low to high Delta E. Each truth point is a ridge centroid in the digitised map (x +- 10 ch) next to the markers: 4He at E=540 (marker interpolation 443); 7Li at E=540 (markers 583-588; 8Li resolved above at 627); 7Be at E=480 (a weak ridge below the dense 9,10Be ridge; markers 763); 11B at E=695 (markers 907; 10B resolved below at 864); 13C at E=470 (markers 1470; 12C and 14C resolved at 1413 and 1501). Table I of the article also lists 6,8Li, 9,10Be, 10,12B, 12,14C from graphical cuts, but not tied to Fig. 3, so they are NOT included. Labels: lowest named element He (4He, caption); highest named charge Z = 8 (text: 'a good identification of isotopes from charge Z=3 up charge Z=8 was clearly achieved (see Fig. 3)'). The O ridge was identified by me, not by the article: from the authors' 11B and 13C markers, the next ridges in panel b were matched to N and O with the element spacing growing as (2Z+1) (checked at E = 500, 550, 600, 650: predicted N, O, F, Ne within 30-130 ch of observed ridges, no ridge left unassigned). The O band at E = 600-690 shows two sub-ridges ~110 ch apart (probably O isotopes, not resolved further at this resolution); the label sits on the upper one, the more populated at E = 600-660. Uncertainty: O label = the least certain item of this file (one element off would be +- ~400 ch); isotope points +- 10 ch."
+}

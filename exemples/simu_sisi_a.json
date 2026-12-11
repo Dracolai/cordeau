@@ -1,0 +1,82 @@
+{
+ "nom": "simu_sisi_a",
+ "source": "Simulated map, public frozen generator (generateur_banc_simule_v2, family F1, seed 12). The labels are the truth of the simulation.",
+ "annonce": {
+  "type": "SiSi",
+  "d1": 200.0,
+  "d2": 1450.0,
+  "faisceau": null
+ },
+ "pas_pixel": null,
+ "etiquettes": [
+  {
+   "etiquette": "Mg",
+   "Z": 12,
+   "x": 1452.0,
+   "y": 396.0
+  },
+  {
+   "etiquette": "S",
+   "Z": 16,
+   "x": 1748.0,
+   "y": 636.0
+  },
+  {
+   "etiquette": "Ca",
+   "Z": 20,
+   "x": 2108.0,
+   "y": 948.0
+  },
+  {
+   "etiquette": "Cr",
+   "Z": 24,
+   "x": 1580.0,
+   "y": 1308.0
+  },
+  {
+   "etiquette": "Ni",
+   "Z": 28,
+   "x": 1180.0,
+   "y": 1708.0
+  },
+  {
+   "etiquette": "Ge",
+   "Z": 32,
+   "x": 740.0,
+   "y": 2100.0
+  },
+  {
+   "etiquette": "Kr",
+   "Z": 36,
+   "x": 620.0,
+   "y": 2516.0
+  },
+  {
+   "etiquette": "Zr",
+   "Z": 40,
+   "x": 292.0,
+   "y": 2908.0
+  },
+  {
+   "etiquette": "Ru",
+   "Z": 44,
+   "x": 276.0,
+   "y": 3292.0
+  },
+  {
+   "etiquette": "Sb",
+   "Z": 51,
+   "x": 116.0,
+   "y": 3988.0
+  }
+ ],
+ "verite": {
+  "Z0": 12,
+  "d1": 200.32978324337844,
+  "d2": 1436.1035314313094,
+  "projectile": [
+   54,
+   129
+  ]
+ }
+}

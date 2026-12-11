@@ -1,0 +1,29 @@
+{
+ "nom": "cshine_sicsi",
+ "source": "CSHINE (SSDT1), 86Kr + 124Sn at 25 MeV/u, RIBLL1, Lanzhou: dataset doi:10.57760/sciencedb.j00186.00708 (Science Data Bank, CC BY 4.0), Si–CsI map (ΔE in the 1500 µm DSSSD, MeV, versus CsI light, channels) — changes: binned into a list of bins.",
+ "licence": "CC BY 4.0",
+ "annonce": {
+  "type": "SiCsI",
+  "d1": 1500,
+  "d2": null,
+  "faisceau": null
+ },
+ "pas_pixel": [
+  1.0,
+  0.1
+ ],
+ "etiquettes": [
+  {
+   "etiquette": "H",
+   "Z": 1,
+   "x": 556,
+   "y": 9.3
+  },
+  {
+   "etiquette": "He",
+   "Z": 2,
+   "x": 1388,
+   "y": 27.5
+  }
+ ]
+}

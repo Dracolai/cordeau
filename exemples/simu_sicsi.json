@@ -1,0 +1,58 @@
+{
+ "nom": "simu_sicsi",
+ "source": "Simulated map, public frozen generator (generateur_banc_simule_v2, family F2, seed 21). The labels are the truth of the simulation.",
+ "annonce": {
+  "type": "SiCsI",
+  "d1": 450.0,
+  "d2": null,
+  "faisceau": null
+ },
+ "pas_pixel": null,
+ "etiquettes": [
+  {
+   "etiquette": "N",
+   "Z": 7,
+   "x": 812.0,
+   "y": 1428.0
+  },
+  {
+   "etiquette": "O",
+   "Z": 8,
+   "x": 1452.0,
+   "y": 1636.0
+  },
+  {
+   "etiquette": "F",
+   "Z": 9,
+   "x": 1092.0,
+   "y": 2116.0
+  },
+  {
+   "etiquette": "Ne",
+   "Z": 10,
+   "x": 716.0,
+   "y": 2676.0
+  },
+  {
+   "etiquette": "Na",
+   "Z": 11,
+   "x": 340.0,
+   "y": 3364.0
+  },
+  {
+   "etiquette": "Mg",
+   "Z": 12,
+   "x": 164.0,
+   "y": 3996.0
+  }
+ ],
+ "verite": {
+  "Z0": 7,
+  "d1": 441.960238081685,
+  "d2": null,
+  "projectile": [
+   26,
+   56
+  ]
+ }
+}

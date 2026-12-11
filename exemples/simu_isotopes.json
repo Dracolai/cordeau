@@ -1,0 +1,89 @@
+{
+ "nom": "simu_isotopes",
+ "source": "Simulated map with resolved isotopes, public frozen generator (generateur_banc_simule_v2, family F3, seed 32). The labels and the isotopes listed under \"verite\" are the truth of the simulation.",
+ "annonce": {
+  "type": "SiSi",
+  "d1": 150.0,
+  "d2": 1000.0,
+  "faisceau": null
+ },
+ "pas_pixel": null,
+ "etiquettes": [
+  {
+   "etiquette": "He",
+   "Z": 2,
+   "x": 68.0,
+   "y": 396.0
+  },
+  {
+   "etiquette": "Li",
+   "Z": 3,
+   "x": 164.0,
+   "y": 780.0
+  },
+  {
+   "etiquette": "Be",
+   "Z": 4,
+   "x": 484.0,
+   "y": 964.0
+  },
+  {
+   "etiquette": "B",
+   "Z": 5,
+   "x": 276.0,
+   "y": 1868.0
+  },
+  {
+   "etiquette": "C",
+   "Z": 6,
+   "x": 172.0,
+   "y": 2852.0
+  }
+ ],
+ "verite": {
+  "Z0": 1,
+  "d1": 164.09713214990722,
+  "d2": 986.6753945665007,
+  "isotopes": [
+   "1-1",
+   "10-4",
+   "10-5",
+   "11-4",
+   "11-5",
+   "11-6",
+   "12-5",
+   "12-6",
+   "13-5",
+   "13-6",
+   "13-7",
+   "14-6",
+   "14-7",
+   "15-6",
+   "15-7",
+   "15-8",
+   "16-6",
+   "16-7",
+   "16-8",
+   "17-7",
+   "17-8",
+   "18-7",
+   "18-8",
+   "19-8",
+   "2-1",
+   "20-8",
+   "21-8",
+   "3-1",
+   "3-2",
+   "4-2",
+   "6-2",
+   "6-3",
+   "7-3",
+   "7-4",
+   "8-2",
+   "8-3",
+   "8-5",
+   "9-3",
+   "9-4"
+  ]
+ }
+}

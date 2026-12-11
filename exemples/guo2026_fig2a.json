@@ -1,0 +1,13 @@
+{
+ "nom": "guo2026_fig2a",
+ "source": "Guo, Casini et al. (FAZIA), arXiv:2609.03636, Phys. Rev. C 114, 034622 (2026), Fig. 2(a): energy loss in Si2 versus CsI(Tl) light output, 12C + 12C at 62 MeV/nucleon, INFN-LNS. Figure distributed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); digitised from the vector figure (bin positions and counts read from the colour scale) — changes: converted to a list of bins.",
+ "licence": "CC BY 4.0",
+ "annonce": {
+  "type": "SiCsI",
+  "d1": 500.0,
+  "d2": null,
+  "faisceau": null
+ },
+ "pas_pixel": null,
+ "etiquettes": []
+}

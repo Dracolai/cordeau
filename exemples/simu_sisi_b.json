@@ -1,0 +1,82 @@
+{
+ "nom": "simu_sisi_b",
+ "source": "Simulated map, public frozen generator (generateur_banc_simule_v2, family F1, seed 18). The labels are the truth of the simulation.",
+ "annonce": {
+  "type": "SiSi",
+  "d1": 250.0,
+  "d2": 1150.0,
+  "faisceau": null
+ },
+ "pas_pixel": null,
+ "etiquettes": [
+  {
+   "etiquette": "Na",
+   "Z": 11,
+   "x": 652.0,
+   "y": 268.0
+  },
+  {
+   "etiquette": "Si",
+   "Z": 14,
+   "x": 740.0,
+   "y": 444.0
+  },
+  {
+   "etiquette": "Ar",
+   "Z": 18,
+   "x": 1060.0,
+   "y": 716.0
+  },
+  {
+   "etiquette": "Sc",
+   "Z": 21,
+   "x": 1332.0,
+   "y": 948.0
+  },
+  {
+   "etiquette": "Cr",
+   "Z": 24,
+   "x": 1588.0,
+   "y": 1212.0
+  },
+  {
+   "etiquette": "Ni",
+   "Z": 28,
+   "x": 1524.0,
+   "y": 1612.0
+  },
+  {
+   "etiquette": "Ga",
+   "Z": 31,
+   "x": 1724.0,
+   "y": 1916.0
+  },
+  {
+   "etiquette": "Se",
+   "Z": 34,
+   "x": 1804.0,
+   "y": 2268.0
+  },
+  {
+   "etiquette": "Sr",
+   "Z": 38,
+   "x": 2100.0,
+   "y": 2676.0
+  },
+  {
+   "etiquette": "Nb",
+   "Z": 41,
+   "x": 2436.0,
+   "y": 3116.0
+  }
+ ],
+ "verite": {
+  "Z0": 11,
+  "d1": 259.7223076870291,
+  "d2": 1160.8976151458594,
+  "projectile": [
+   40,
+   90
+  ]
+ }
+}

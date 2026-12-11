@@ -1,0 +1,2189 @@
+{
+ "sha_cases": "1e1c1535890e1e1445b2a25f687c6555792aeffb68e91d2e46928a26ccdeb1a0",
+ "sha_chaine": {
+  "lignes_identifiees.csv": "5ba994baf6864dd64912a174406ebb448ddc0481738bda045df27474b3ed5254",
+  "resultats.json": "b0067c9fa39c2038da1614b0acea8752ca1b389ad32e8a1e3c676fa852088b3a",
+  "identification_par_case.csv": "5b1d1c28997d8447a0ebc317272824dbd32c484ad9d1f07eabd802992aaa7712"
+ },
+ "pics": 24,
+ "une": {
+  "Mg": {
+   "nommees": 23,
+   "sures": 23,
+   "notees": [
+    [
+     16,
+     true
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     32,
+     true
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "S": {
+   "nommees": 21,
+   "sures": 21,
+   "notees": [
+    [
+     null,
+     false
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     32,
+     true
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Ca": {
+   "nommees": 21,
+   "sures": 20,
+   "notees": [
+    [
+     null,
+     false
+    ],
+    [
+     16,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     32,
+     true
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Cr": {
+   "nommees": 21,
+   "sures": 11,
+   "notees": [
+    [
+     null,
+     false
+    ],
+    [
+     16,
+     false
+    ],
+    [
+     20,
+     false
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     32,
+     true
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Ni": {
+   "nommees": 21,
+   "sures": 15,
+   "notees": [
+    [
+     null,
+     false
+    ],
+    [
+     16,
+     true
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     24,
+     false
+    ],
+    [
+     32,
+     true
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Ge": {
+   "nommees": 21,
+   "sures": 21,
+   "notees": [
+    [
+     null,
+     false
+    ],
+    [
+     16,
+     true
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Kr": {
+   "nommees": 22,
+   "sures": 22,
+   "notees": [
+    [
+     null,
+     false
+    ],
+    [
+     16,
+     true
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     32,
+     true
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Zr": {
+   "nommees": 23,
+   "sures": 0,
+   "notees": [
+    [
+     null,
+     false
+    ],
+    [
+     16,
+     false
+    ],
+    [
+     20,
+     false
+    ],
+    [
+     24,
+     false
+    ],
+    [
+     28,
+     false
+    ],
+    [
+     32,
+     false
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Ru": {
+   "nommees": 23,
+   "sures": 0,
+   "notees": [
+    [
+     null,
+     false
+    ],
+    [
+     16,
+     false
+    ],
+    [
+     20,
+     false
+    ],
+    [
+     24,
+     false
+    ],
+    [
+     28,
+     false
+    ],
+    [
+     32,
+     false
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Sb": {
+   "nommees": 23,
+   "sures": 0,
+   "notees": [
+    [
+     null,
+     false
+    ],
+    [
+     30,
+     false
+    ],
+    [
+     34,
+     false
+    ],
+    [
+     38,
+     false
+    ],
+    [
+     42,
+     false
+    ],
+    [
+     46,
+     false
+    ],
+    [
+     50,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  }
+ },
+ "deux": {
+  "Mg+S": {
+   "compatible": true,
+   "nommees": 24,
+   "sures": 18,
+   "notees": [
+    [
+     20,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     32,
+     false
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Mg+Ca": {
+   "compatible": true,
+   "nommees": 24,
+   "sures": 18,
+   "notees": [
+    [
+     16,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     32,
+     false
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Mg+Cr": {
+   "compatible": true,
+   "nommees": 24,
+   "sures": 18,
+   "notees": [
+    [
+     16,
+     true
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     32,
+     false
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Mg+Ni": {
+   "compatible": true,
+   "nommees": 24,
+   "sures": 18,
+   "notees": [
+    [
+     16,
+     true
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     32,
+     false
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Mg+Ge": {
+   "compatible": true,
+   "nommees": 24,
+   "sures": 19,
+   "notees": [
+    [
+     16,
+     true
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Mg+Kr": {
+   "compatible": true,
+   "nommees": 24,
+   "sures": 22,
+   "notees": [
+    [
+     16,
+     true
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     32,
+     true
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Mg+Zr": {
+   "compatible": true,
+   "nommees": 25,
+   "sures": 0,
+   "notees": [
+    [
+     16,
+     false
+    ],
+    [
+     20,
+     false
+    ],
+    [
+     24,
+     false
+    ],
+    [
+     28,
+     false
+    ],
+    [
+     32,
+     false
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Mg+Ru": {
+   "compatible": true,
+   "nommees": 25,
+   "sures": 0,
+   "notees": [
+    [
+     16,
+     false
+    ],
+    [
+     20,
+     false
+    ],
+    [
+     24,
+     false
+    ],
+    [
+     28,
+     false
+    ],
+    [
+     32,
+     false
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Mg+Sb": {
+   "compatible": false,
+   "nommees": 25,
+   "sures": 0,
+   "notees": [
+    [
+     20,
+     false
+    ],
+    [
+     28,
+     false
+    ],
+    [
+     32,
+     false
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     40,
+     false
+    ],
+    [
+     43,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "S+Ca": {
+   "compatible": true,
+   "nommees": 24,
+   "sures": 15,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     32,
+     false
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "S+Cr": {
+   "compatible": true,
+   "nommees": 24,
+   "sures": 15,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     32,
+     false
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "S+Ni": {
+   "compatible": true,
+   "nommees": 24,
+   "sures": 15,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     32,
+     false
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "S+Ge": {
+   "compatible": true,
+   "nommees": 24,
+   "sures": 16,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "S+Kr": {
+   "compatible": true,
+   "nommees": 24,
+   "sures": 19,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     32,
+     true
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "S+Zr": {
+   "compatible": true,
+   "nommees": 25,
+   "sures": 17,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     32,
+     true
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "S+Ru": {
+   "compatible": true,
+   "nommees": 25,
+   "sures": 0,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     20,
+     false
+    ],
+    [
+     24,
+     false
+    ],
+    [
+     28,
+     false
+    ],
+    [
+     32,
+     false
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "S+Sb": {
+   "compatible": false,
+   "nommees": 25,
+   "sures": 0,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     20,
+     false
+    ],
+    [
+     24,
+     false
+    ],
+    [
+     28,
+     false
+    ],
+    [
+     35,
+     false
+    ],
+    [
+     43,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Ca+Cr": {
+   "compatible": true,
+   "nommees": 24,
+   "sures": 15,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     32,
+     false
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Ca+Ni": {
+   "compatible": true,
+   "nommees": 24,
+   "sures": 15,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     32,
+     false
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Ca+Ge": {
+   "compatible": true,
+   "nommees": 24,
+   "sures": 16,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Ca+Kr": {
+   "compatible": true,
+   "nommees": 24,
+   "sures": 19,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     32,
+     true
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Ca+Zr": {
+   "compatible": true,
+   "nommees": 25,
+   "sures": 17,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     32,
+     true
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Ca+Ru": {
+   "compatible": true,
+   "nommees": 25,
+   "sures": 13,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     32,
+     false
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Ca+Sb": {
+   "compatible": false,
+   "nommees": 25,
+   "sures": 0,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     false
+    ],
+    [
+     24,
+     false
+    ],
+    [
+     28,
+     false
+    ],
+    [
+     35,
+     false
+    ],
+    [
+     43,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Cr+Ni": {
+   "compatible": true,
+   "nommees": 24,
+   "sures": 15,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     true
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     32,
+     false
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Cr+Ge": {
+   "compatible": true,
+   "nommees": 24,
+   "sures": 16,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     true
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Cr+Kr": {
+   "compatible": true,
+   "nommees": 24,
+   "sures": 19,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     true
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     32,
+     true
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Cr+Zr": {
+   "compatible": true,
+   "nommees": 25,
+   "sures": 17,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     true
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     32,
+     true
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Cr+Ru": {
+   "compatible": true,
+   "nommees": 25,
+   "sures": 13,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     true
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     32,
+     false
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Cr+Sb": {
+   "compatible": false,
+   "nommees": 25,
+   "sures": 0,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     false
+    ],
+    [
+     20,
+     false
+    ],
+    [
+     28,
+     false
+    ],
+    [
+     35,
+     false
+    ],
+    [
+     43,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Ni+Ge": {
+   "compatible": true,
+   "nommees": 24,
+   "sures": 16,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     true
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Ni+Kr": {
+   "compatible": true,
+   "nommees": 24,
+   "sures": 19,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     true
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     32,
+     true
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Ni+Zr": {
+   "compatible": true,
+   "nommees": 25,
+   "sures": 17,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     true
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     32,
+     true
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Ni+Ru": {
+   "compatible": true,
+   "nommees": 25,
+   "sures": 13,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     true
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     32,
+     false
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Ni+Sb": {
+   "compatible": false,
+   "nommees": 25,
+   "sures": 0,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     false
+    ],
+    [
+     20,
+     false
+    ],
+    [
+     24,
+     false
+    ],
+    [
+     35,
+     false
+    ],
+    [
+     43,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Ge+Kr": {
+   "compatible": true,
+   "nommees": 24,
+   "sures": 19,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     true
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Ge+Zr": {
+   "compatible": true,
+   "nommees": 25,
+   "sures": 17,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     true
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Ge+Ru": {
+   "compatible": true,
+   "nommees": 25,
+   "sures": 17,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     true
+    ],
+    [
+     20,
+     true
+    ],
+    [
+     24,
+     true
+    ],
+    [
+     28,
+     true
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Ge+Sb": {
+   "compatible": false,
+   "nommees": 25,
+   "sures": 0,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     false
+    ],
+    [
+     20,
+     false
+    ],
+    [
+     24,
+     false
+    ],
+    [
+     28,
+     false
+    ],
+    [
+     43,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Kr+Zr": {
+   "compatible": true,
+   "nommees": 25,
+   "sures": 0,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     false
+    ],
+    [
+     20,
+     false
+    ],
+    [
+     24,
+     false
+    ],
+    [
+     28,
+     false
+    ],
+    [
+     32,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Kr+Ru": {
+   "compatible": true,
+   "nommees": 25,
+   "sures": 0,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     false
+    ],
+    [
+     20,
+     false
+    ],
+    [
+     24,
+     false
+    ],
+    [
+     28,
+     false
+    ],
+    [
+     32,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Kr+Sb": {
+   "compatible": false,
+   "nommees": 0,
+   "sures": 0,
+   "notees": [
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Zr+Ru": {
+   "compatible": true,
+   "nommees": 26,
+   "sures": 0,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     false
+    ],
+    [
+     20,
+     false
+    ],
+    [
+     24,
+     false
+    ],
+    [
+     28,
+     false
+    ],
+    [
+     32,
+     false
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Zr+Sb": {
+   "compatible": false,
+   "nommees": 0,
+   "sures": 0,
+   "notees": [
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Ru+Sb": {
+   "compatible": false,
+   "nommees": 26,
+   "sures": 0,
+   "notees": [
+    [
+     12,
+     false
+    ],
+    [
+     16,
+     false
+    ],
+    [
+     20,
+     false
+    ],
+    [
+     24,
+     false
+    ],
+    [
+     28,
+     false
+    ],
+    [
+     32,
+     false
+    ],
+    [
+     36,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  }
+ },
+ "source": "simu_sisi_a (exemples/), enregistré avec le moteur gelé"
+}

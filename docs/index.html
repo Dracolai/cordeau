@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cordeau — ΔE–E map reader, by Antonin Valente</title>
+<meta name="description" content="Cordeau straightens ΔE–E particle-identification maps with no grid and no known gain, and names the lines from one or two labels. Open code, frozen and hashed before each trial.">
+<link rel="icon" href="img/blason.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=20261211152645">
+<style>
+section { padding: 72px clamp(16px, 5vw, 72px); border-bottom: 1px dashed var(--trait); }
+section > .dedans { max-width: 1240px; margin: 0 auto; }
+.trait-titre { height: 4px; width: 120px; background: var(--or); margin: 6px 0 18px; }
+#hero { padding-top: 40px; padding-bottom: 40px; min-height: calc(100vh - 56px); display: flex; align-items: center; }
+#hero .dedans { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px; align-items: center; width: 100%; }
+@media (max-width: 1000px) { #hero .dedans { grid-template-columns: 1fr; } }
+#hero .nom { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+#hero .nom img { width: 84px; height: auto; }
+#hero .nom b { font: 700 44px/1 var(--f-titre); letter-spacing: .01em; display: block; }
+#hero .nom span { font: 500 14px var(--f-mono); color: var(--encre-2); letter-spacing: .04em; }
+#hero h1 { font-size: clamp(36px, 4.7vw, 68px); }
+#hero .chapo { font-size: clamp(18px, 1.7vw, 22px); margin-top: 16px; }
+#hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+#hero .bouton { font-size: 17px; padding: 11px 18px; }
+#scene-cadre { position: relative; }
+.avec-picto { display: flex; gap: 22px; align-items: flex-start; } .avec-picto .picto { flex: none; color: var(--or); margin-top: 2px; } .avec-picto h3 { margin-top: 0; }
+@media (max-width: 640px) { .avec-picto { gap: 12px; } .avec-picto .picto { width: 40px; height: 40px; } }
+.nom-bloc { margin-top: 22px; padding: 26px 30px; border-top: 4px solid var(--or); max-width: 92ch; } .nom-bloc h3 { margin: 0 0 12px; font-size: 28px; } .nom-bloc p { margin: 0 0 14px; font-size: 18px; line-height: 1.62; }
+.devise { font: italic 600 22px var(--f-titre); letter-spacing: .04em; color: var(--or); margin: 18px 0 0 !important; text-align: right; }
+#pas-scene { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; } #pas-scene button { font: 600 13px var(--f-texte); padding: 6px 11px; border-radius: 999px; border: 1px solid var(--trait); background: var(--carte); color: var(--encre-2); cursor: pointer; }
+#pas-scene button b { font-family: var(--f-titre); margin-right: 2px; } #pas-scene button.choisi { background: var(--or); border-color: var(--or); color: #1a1405; } #legende-scene { min-height: 2.6em; margin-top: 8px; }
+#hero { min-height: 0 !important; }
+#scene { width: 100%; aspect-ratio: 5 / 4; display: block; border: 1px solid var(--trait); border-radius: 8px; background: var(--carte); box-shadow: 0 20px 50px -30px rgba(0,0,0,.5); }
+#scene-cadre .tampon { position: absolute; top: 12px; right: 12px; }
+#legende-scene { font: 500 14px var(--f-mono); color: var(--encre-2); margin-top: 8px; min-height: 22px; }
+.etape { counter-increment: etape; position: relative; padding-top: 44px; }
+.etapes { counter-reset: etape; }
+.etape::before { content: counter(etape); position: absolute; top: 10px; left: 16px; font: 700 26px var(--f-titre); color: var(--or); }
+.capture { width: 100%; height: auto; display: block; border: 1px solid var(--trait); border-radius: 8px; box-shadow: 0 20px 50px -30px rgba(0,0,0,.5); }
+.ap { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 90ms); }
+.vu .ap { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .ap { opacity: 1; transform: none; transition: none; } }
+td .tampon { transform: none; }
+</style>
+</head>
+<body>
+<div class="barre">
+  <a class="marque" href="#hero"><img src="img/blason.webp" alt="">Cordeau</a>
+  <span class="pousse"></span>
+  <nav><a href="#how" data-i="n.how">How it works</a><a href="#numbers" data-i="n.num">What to expect</a><a href="#try" data-i="n.app">The app</a><a href="#install" data-i="n.install">Install</a><a href="#tested" data-i="n.tested">How it was tested</a><a href="#data" data-i="n.data">Call for data</a><a href="#contact" data-i="n.contact">Contact</a><a href="#cite" data-i="n.cite">Cite</a><a href="histoire.html" data-i="n.hist">The story</a></nav>
+  <div id="langue"></div>
+  <button id="theme" title="Light / dark">◐</button>
+</div>
+
+<section id="hero"><div class="dedans">
+  <div>
+    <div class="nom"><img src="img/blason.webp" alt="Academia Valente"><div><b>Cordeau</b><span data-i="by">ΔE–E map reader · by Antonin Valente</span></div></div>
+    <h1 data-i="h.h1">One map in.<br>Straight, named lines out.</h1>
+    <p class="chapo" data-i="h.chapo">No grid to draw by hand. No gain to know. Cordeau straightens the lines of a ΔE–E map. Give it two lines you recognise: it counts the charges between them and beyond, fits the isotope peaks inside each charge, and lays every nucleus out on an N–Z chart.</p>
+    <div class="actions">
+      <a class="bouton fort" href="app/" data-i="h.open" data-lien>Open the app</a>
+      <a class="bouton" href="#how" data-i="n.how">How it works</a>
+      <a class="bouton" data-depot href="#install" data-i="h.src">Source code</a>
+    </div>
+    <p class="leg" style="margin-top:18px" data-i="h.nom"><b>Why “Cordeau”?</b> A cordeau is the taut string a mason or a gardener stretches to draw a straight line; in French, “tiré au cordeau” means perfectly straight. The tool does the same to the curved lines of a ΔE–E map before it counts them.</p>
+    <p class="leg" style="margin-top:4px"><a href="#name" data-i="h.nom.lien">The name, the commitments, the reason for the project →</a></p>
+    <p class="leg" style="margin-top:8px" data-i="h.note">Open code under the MIT licence. Tested on public data only. Every figure on this page says whether it comes from real published maps or from simulated ones.</p>
+  </div>
+  <div id="scene-cadre">
+    <canvas id="scene"></canvas>
+    <span class="tampon t-schema" data-i="s.schema">schematic</span>
+    <div id="pas-scene"></div>
+    <div id="legende-scene"></div>
+    <p class="leg" style="margin-top:6px" data-i="x.note">The animation is a schematic of the five steps the app runs on a real map: measured map, straightened map, charges counted from two labels, one line per isotope, N–Z chart. In the app every name on the chart stays editable by hand.</p>
+  </div>
+</div></section>
+
+<section id="name"><div class="dedans">
+  <p class="pl ap" data-i="nm.kicker">The name</p>
+  <h2 class="ap" data-i="nm.h2">Why “Cordeau”</h2>
+  <div class="carte ap nom-bloc" style="--i:1">
+    <h3 data-i="nm.t">The mason’s line</h3>
+    <p data-i="nm.p1">A <i>cordeau</i> is the string a mason pulls taut between two stakes to draw a straight line; “tiré au cordeau” means perfectly straight. The tool does the same to the curved lines of a ΔE–E map, and your two labels are the two stakes. But a mason’s line is first of all a tool for judging. It is stretched, and the wall is judged by it, not the other way round: it flatters nothing and does not adapt to the work. One judges by what is, not by the idea one has of it. Scripture makes it the very image of true measure: the Book of Job asks who stretched the line over the earth (Job 38:5), and the Book of Wisdom says that all things were ordered <i>in mensura, et numero, et pondere</i>, in measure, number and weight (Wisdom 11:21).</p>
+    <p data-i="nm.p2">This is the spirit in which I work, that of the Catholic tradition of all times. The world is a creation: it has an order we do not invent but discover. Truth is the agreement of the mind with what is — <i>adaequatio rei et intellectus</i>, in the words of Saint Thomas Aquinas. To do research is to submit to the real, with rigour, with the demand for proof, and with wonder at the beauty of what is found. It is also an open work, made for collaboration: Pascal, Fermat and Cauchy often worked alone, outside the great institutions or at their margin, and it was by sharing their results, letter after letter, that they moved everyone forward. The code is open for the same reason.</p>
+    <p class="devise" lang="la" data-i="nm.devise">Ad maiorem Dei gloriam.</p>
+  </div>
+  <p class="ap" style="margin-top:18px"><a href="histoire.html" data-i="nm.lien">The whole story, and what the author commits to →</a></p>
+</div></section>
+
+<section id="how"><div class="dedans">
+  <p class="pl ap" data-i="n.how">How it works</p>
+  <h2 class="ap" data-i="w.h2">Three steps, one idea</h2>
+  <div class="trait-titre"></div>
+  <p class="chapo ap" data-i="w.chapo">In a ΔE–E map, each element draws one line. All the lines of a map are copies of a single curve, stretched by a factor that grows with the charge. Cordeau measures that one curve, and the stretching does the rest.</p>
+  <div class="g3 etapes">
+    <div class="carte etape ap" style="--i:1"><h3 data-i="w.1t">Find the lines</h3><p data-i="w.1p">Cordeau follows the ridges of the map. It needs no starting point and no drawn grid.</p></div>
+    <div class="carte etape ap" style="--i:2"><h3 data-i="w.2t">Straighten them</h3><p data-i="w.2p">It fits the one curve shared by all lines, then unbends the whole map. Every line becomes a horizontal band, and every event gets a coordinate that says which band it sits on.</p></div>
+    <div class="carte etape ap" style="--i:3"><h3 data-i="w.3t">Name them</h3><p data-i="w.3p"><b>From the map alone</b>, it proposes a first name, right to within a few units. <b>With one or two labels</b> (a beam spot, a line you know), it counts the lines from the label and flags each name as guaranteed or not.</p></div>
+  </div>
+  <div class="carte tri ap avec-picto" style="margin-top:16px;--i:4"><svg class="picto" viewBox="0 0 48 48" width="54" height="54" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><text x="3" y="31" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="24" font-weight="700" fill="currentColor" stroke="none">Z</text><path d="M18 24h12M25 18.5l5.5 5.5-5.5 5.5"/><text x="33" y="31" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="24" font-weight="700" fill="currentColor" stroke="none">A</text></svg><div><h3 data-i="w.it">Charges first, then isotopes</h3>
+    <p style="max-width:86ch" data-i="w.ip">Two labels give known charges. The charges are counted in succession between them and beyond, and every peak of the projection is attached to its charge. In each charge, the projection is fitted with one peak per isotope: the most intense is the most stable isotope, and the others are placed from it on the nuclei that exist. Every line gets a name, and everything goes on an N–Z chart.</p></div>
+  </div>
+  <div class="carte tri ap avec-picto" style="margin-top:16px;--i:5"><svg class="picto" viewBox="0 0 48 48" width="54" height="54" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 39l3.2-10.4L31.5 9.3a3.4 3.4 0 014.8 0l2.4 2.4a3.4 3.4 0 010 4.8L19.4 35.8z"/><path d="M28 12.8l7.2 7.2M12.2 28.6l7.2 7.2M9 39l10.4-3.2"/><path d="M27 41h13"/></svg><div><h3 data-i="w.mt">You keep the last word</h3>
+    <p style="max-width:86ch" data-i="w.mp">Every name can be corrected by hand, isotope by isotope: click a nucleus on the N–Z chart, a peak of a charge, or a line of the map, and give its mass. The other peaks of that charge are placed again from your name. In a charge where a peak was missed, <b>search further</b> tries every nucleus that exists. A small toolbar on the map zooms on a selection and moves the map, so that a label lands on the right line.</p></div>
+  </div>
+  <div class="carte tri ap avec-picto" style="margin-top:16px;--i:6"><svg class="picto" viewBox="0 0 48 48" width="54" height="54" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M12 12l24 24"/></svg><div><h3 data-i="w.lt">What a map cannot tell by itself</h3>
+    <p style="max-width:86ch" data-i="w.lp">The paper proves a limit: the spacing of the lines fixes the charges only up to a shift, unless the gains are known. That is why the map alone gives a name within ±4, and why a single label is enough to remove the doubt. Cordeau does not hide this limit. It reports it.</p></div>
+  </div>
+</div></section>
+
+<section id="numbers"><div class="dedans">
+  <p class="pl ap" data-i="n.num">What to expect</p>
+  <h2 class="ap" data-i="u.h2">The honest numbers</h2>
+  <div class="trait-titre"></div>
+  <p class="chapo ap" data-i="u.chapo">The method was tuned on maps it had seen, then judged on maps it had not: simulated series written down in advance, and four blind tests on published figures. Real figures are few, so their numbers carry wide error bars.</p>
+  <div class="g3">
+    <div class="carte ap" style="--i:1"><span class="tampon t-reel" data-i="s.real">real figures</span><div class="chiffre" style="margin-top:8px" data-i="u.c1n">5<small>of 12</small></div><p data-i="u.c1"><b>First name within ±4, from the map alone.</b> Twelve published figures never seen before. 95 % interval: 19 to 68 %.</p></div>
+    <div class="carte ap" style="--i:2"><span class="tampon t-reel" data-i="s.real">real figures</span><div class="chiffre" style="margin-top:8px" data-i="u.c2n">0<small>wrong of 17</small></div><p data-i="u.c2"><b>Guaranteed names, with labels.</b> Seventeen distinct names on five figures, none wrong. With so few, an error rate up to 45 % cannot be excluded.</p></div>
+    <div class="carte ap" style="--i:3"><span class="tampon t-simule" data-i="s.sim">simulated maps</span><div class="chiffre" style="margin-top:8px" data-i="u.c3n">0<small>of 1003</small></div><p data-i="u.c3"><b>Maps with a wrong guaranteed name, two labels.</b> With one label: 10 of 1017. Counting blended peaks too: 1 of 1006 and 43 of 1020.</p></div>
+  </div>
+  <div class="carte ap" style="margin-top:16px;--i:4">
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th data-i="u.tq">Question</th><th data-i="s.sim">Simulated maps</th><th data-i="u.tr">Real published figures</th></tr></thead>
+      <tbody>
+        <tr><td data-i="u.r1q">Is the first name within ±4, with no label?</td><td data-i="u.r1s">About 97 % (96.8 % and 97.7 % on two series fixed in advance)</td><td data-i="u.r1r"><span class="bof">5 of 12</span></td></tr>
+        <tr><td data-i="u.r2q">Is the first name exactly right, with no label?</td><td data-i="u.r2s">About 30 % (66 % within ±1, 87 % within ±2)</td><td data-i="u.r2r">Not the claim: use a label</td></tr>
+        <tr><td data-i="u.r3q">Is a guaranteed name wrong, with two labels?</td><td data-i="u.r3s"><span class="ok">0 of 1003 maps</span></td><td data-i="u.r3r"><span class="ok">0 of 17 names</span> (one or two labels), small sample</td></tr>
+        <tr><td data-i="u.r4q">Is a guaranteed name wrong, with one label?</td><td data-i="u.r4s"><span class="bof">10 of 1017 maps</span></td><td data-i="u.r4r">Counted with the line above</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="g2" style="margin-top:16px">
+    <div class="carte ap" style="--i:5"><h3 data-i="u.ft">Where it fails today</h3><p data-i="u.fp">When the map resolves isotopes, Cordeau can count isotope lines as elements. When one element makes a very dense band, the band can split into several lines. In both cases the count runs too fast. A label placed high in the map exposes the problem: two labels that disagree with the count are reported as incompatible.</p></div>
+    <div class="carte ap" style="--i:6"><h3 data-i="u.at">What it assumes</h3><p data-i="u.ap">A label is taken as true. The telescope type and the nominal thicknesses are given by the user. Guarantees concern element names only. The masses follow a rule: in each charge the most intense peak is the most stable isotope, and an element with a single line is placed on its most stable isotope. They are assigned, not guaranteed.</p></div>
+  </div>
+</div></section>
+
+<section id="try"><div class="dedans">
+  <p class="pl ap" data-i="n.app">The app</p>
+  <h2 class="ap" data-i="t.h2">Try it on a published map</h2>
+  <div class="trait-titre"></div>
+  <div class="g2" style="grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); align-items:center">
+    <a href="app/" class="ap" data-lien><img class="capture" src="img/app.png" alt="The app after reading a Si–Si map with two labels: straightened map with named nuclei, toolbar, N–Z chart"></a>
+    <div class="ap" style="--i:1">
+      <p data-i="t.p1">The app offers ten test maps: five real ones, rebuilt from published figures or open data under CC BY (FAZIA, MUGAST, CSHINE, EUCLIDES), four simulated ones and a map of principle. Read one, switch to the straightened view, click a line and say which element it is. With two labels the charges are counted, the isotopes are fitted, and every nucleus is laid out on the N–Z chart; each name stays editable by hand.</p>
+      <p data-i="t.p2"><b>In the browser.</b> Nothing to install. The engine runs inside the page, so the map never leaves your computer. The first reading takes a minute or two.</p>
+      <p data-i="t.p3"><b>On your machine.</b> The same page, served by a small local program: a reading takes about 20 seconds.</p>
+      <p style="margin-top:14px"><a class="bouton fort" href="app/" data-i="h.open" data-lien>Open the app</a></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="install"><div class="dedans">
+  <p class="pl ap" data-i="n.install">Install</p>
+  <h2 class="ap" data-i="i.h2">Four lines to run it</h2>
+  <div class="trait-titre"></div>
+  <div class="g2">
+    <div class="ap">
+      <pre><code>git clone <span data-depot-texte>https://github.com/&lt;account&gt;/cordeau</span>
+cd cordeau
+pip install numpy scipy matplotlib pillow
+python -m dee_id app</code></pre>
+      <p class="leg" data-i="i.note">Tested with Python 3.12 and 3.13. No compiled part, no other dependency.</p>
+      <h3 style="margin-top:16px" data-i="i.cli">From the command line</h3>
+      <pre><code>python -m dee_id lit exemples/cshine_sisi.csv \
+    --type SiSi --d1 65 --d2 1500 \
+    --etiquette 5.3,1.85,1 --etiquette 24.3,3.45,2</code></pre>
+      <p class="leg" data-i="i.clinote">A label is <code>x,y,Z</code>: a point of the map and the charge of the line it sits on.</p>
+    </div>
+    <div class="ap" style="--i:1">
+      <h3 data-i="i.py">From Python</h3>
+      <pre><code>from dee_id import moteur
+
+r = moteur.identifie(x, y, counts,
+        annonce=dict(type='SiSi', d1=300, d2=500),
+        etiquettes=[(x1, y1, 6)])      # one label: carbon
+
+r['chaine']['Z0']          # first name, map alone (±4)
+r['comptage']['lignes']    # counted names, with 'sur'
+r['controle']['resume']    # widths, FoM, straightness</code></pre>
+      <h3 style="margin-top:16px" data-i="i.check">Check your installation</h3>
+      <pre><code>python tests/test_regression.py</code></pre>
+      <p class="leg" data-i="i.checknote">Replays the public map of the fourth blind test and compares 42 outputs with those frozen for the paper.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="tested"><div class="dedans">
+  <p class="pl ap" data-i="n.tested">How it was tested</p>
+  <h2 class="ap" data-i="e.h2">Frozen first, judged after</h2>
+  <div class="trait-titre"></div>
+  <div class="g3">
+    <div class="carte ap" style="--i:1"><h3 data-i="e.1t">Frozen engine</h3><p data-i="e.1p">Before each trial, the code was archived and its SHA-256 written in the log. The engine in this repository is byte-for-byte the code of those archives: <code>moteur/EMPREINTES.sha256</code> lets you check it.</p></div>
+    <div class="carte ap" style="--i:2"><h3 data-i="e.2t">Criteria written in advance</h3><p data-i="e.2p">Each trial had its pass and fail rules written before the run. Changes that failed their own rules were not adopted, and the paper lists them.</p></div>
+    <div class="carte ap" style="--i:3"><h3 data-i="e.3t">Blind tests on real figures</h3><p data-i="e.3p">Four times, the frozen code read published figures it had never seen, in a single run. The failures are reported with the successes: they are the 7 of 12 above.</p></div>
+  </div>
+</div></section>
+
+<section id="data"><div class="dedans">
+  <p class="pl ap" data-i="n.data">Call for data</p>
+  <h2 class="ap" data-i="d.h2">Your detector's maps can make this better</h2>
+  <div class="trait-titre"></div>
+  <p class="chapo ap" data-i="d.chapo">Cordeau was judged on few real maps: twelve published figures. We are looking for real ΔE–E maps, from any telescope, to test it where it has never been tested.</p>
+  <div class="g3">
+    <div class="carte ap" style="--i:1"><h3 data-i="d.1t">What we are looking for</h3><p data-i="d.1p">ΔE–E maps from Si–Si, Si–CsI or other telescopes, as event lists or as histograms. Maps where it should fail are as useful as maps where it should work: resolved isotopes, heavy ions, thin first stages.</p></div>
+    <div class="carte ap" style="--i:2"><h3 data-i="d.2t">Conditions</h3><p data-i="d.2p">The data must be <b>open</b> and shareable under the <b>MIT licence</b>, like the code. Keep it light: <b>under 500 MB</b> in total. Say which telescope it is (type, nominal thicknesses) and, if you know them, the names of a few lines.</p></div>
+    <div class="carte ap" style="--i:3"><h3 data-i="d.3t">What you get</h3><p data-i="d.3p">We run the frozen reader on your maps and tell you what it found. The improvements your data lead to are integrated into the project, and your contribution is credited.</p></div>
+  </div>
+  <p class="ap" style="margin-top:16px;--i:4"><a class="bouton fort" data-depot-issues href="#data" data-i="d.how">Propose data: open an issue on the repository</a></p>
+</div></section>
+
+<section id="contact"><div class="dedans">
+  <p class="pl ap" data-i="n.contact">Contact</p>
+  <h2 class="ap" data-i="k.h2">A talk, a collaboration? Get in touch</h2>
+  <div class="trait-titre"></div>
+  <p class="chapo ap" data-i="k.chapo">If you would like a presentation of this work for your group, a seminar, or to work together on detector data, do not hesitate to contact me.</p>
+  <div class="g2">
+    <div class="carte ap" style="--i:1"><h3 data-i="k.1t">Presentations</h3><p data-i="k.1p">A seminar or a talk for your group on the method and its tests.</p></div>
+    <div class="carte ap" style="--i:2"><h3 data-i="k.2t">Collaborations</h3><p data-i="k.2p">Trying the reader on your telescopes, adapting it to another detector, or any project on particle identification and detector data.</p></div>
+  </div>
+  <p class="ap" style="margin-top:16px;--i:3"><a class="bouton fort" href="https://valenteanalysis.com" data-i="k.b1">Write to me through valenteanalysis.com</a> <a class="bouton" data-depot-issues href="#contact" data-i="k.b2">Or open an issue on the repository</a></p>
+</div></section>
+
+<section id="cite"><div class="dedans">
+  <p class="pl ap" data-i="n.cite">Cite</p>
+  <h2 class="ap" data-i="c.h2">Paper and reference</h2>
+  <div class="trait-titre"></div>
+  <div class="g2">
+    <div class="ap"><p data-i="c.p1">A. Valente, <i>Straightening ΔE–E maps with no grid and no known gain: what one map fixes of its charges, and what one or two labels add</i>. Preprint in preparation; the archive reference and DOI will be added here.</p>
+      <p data-i="c.p2">The file <code>CITATION.cff</code> at the root of the repository gives the reference in a form that GitHub and Zenodo read.</p></div>
+    <div class="ap" style="--i:1"><p data-i="c.auth"><b>Author.</b> Antonin Valente, Academia Valente (France).</p><p data-i="c.lic"><b>Licence.</b> MIT for the code. The example map is rebuilt from a published figure, cited above.</p></div>
+  </div>
+</div></section>
+
+<div class="pied"><img src="img/blason.webp" alt="" style="width:34px;vertical-align:middle;margin-right:8px">Cordeau · <span data-i="by">ΔE–E map reader · by Antonin Valente</span> · <a href="app/" data-i="n.app" data-lien>The app</a></div>
+
+<script src="i18n.js?v=20261211152645"></script>
+<script>
+'use strict';
+const DEPOT = 'https://github.com/Dracolai/cordeau';                       /* repository address, e.g. https://github.com/account/cordeau */
+if (DEPOT) { document.querySelectorAll('[data-depot]').forEach(a => a.href = DEPOT); document.querySelectorAll('[data-depot-texte]').forEach(s => s.textContent = DEPOT);
+  document.querySelectorAll('[data-depot-issues]').forEach(a => a.href = DEPOT + '/issues/new'); }
+const Q = new URLSearchParams(location.search), racine = document.documentElement;
+I18N.theme(document.getElementById('theme'));
+const sombre = () => racine.dataset.theme === 'dark';
+const css = v => getComputedStyle(racine).getPropertyValue(v).trim();
+I18N.demarre(document.getElementById('langue'));
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('vu'); }), { threshold: .12 });
+document.querySelectorAll('section').forEach(s => Q.has('fige') ? s.classList.add('vu') : obs.observe(s));
+if (Q.get('sec')) document.querySelectorAll('section').forEach(s => { if (s.id !== Q.get('sec')) s.style.display = 'none'; });   /* captures */
+
+/* Hero scene: the process in five steps, on a schematic map with isotopes. One number, s, says where the scene is:
+   0 measured map, 1 straightened, 2 charges counted, 3 one line per isotope, 4 N–Z chart. Everything drawn is a continuous
+   function of s, so going from any step to any other, forwards or backwards, is one movement with no cut.
+   It plays once, then the reader drives it. ?fige&pas=k freezes it at step k; adding &q=0.3 freezes it 30 % of the way from step k−1 to step k. */
+(() => {
+  const el = document.getElementById('scene'), c = el.getContext('2d'), leg = document.getElementById('legende-scene'), bar = document.getElementById('pas-scene'), tampon = document.querySelector('#scene-cadre .tampon'), t = I18N.t;
+  const EL = 'n H He Li Be B C N O'.split(' '), EXP = '⁰¹²³⁴⁵⁶⁷⁸⁹', nom = (A, Z) => String(A).split('').map(d => EXP[+d]).join('') + EL[Z];
+  const ISO = { 2: [[3, .25], [4, 1], [6, .12]], 3: [[6, .6], [7, 1], [8, .3]], 4: [[7, .4], [9, 1], [10, .5]], 5: [[10, .55], [11, 1], [12, .15]], 6: [[11, .12], [12, 1], [13, .45], [14, .1]], 7: [[13, .3], [14, 1], [15, .5]], 8: [[15, .15], [16, 1], [17, .35], [18, .1]] };
+  const ETIQ = { 2: 4, 6: 12 };                                            /* the two lines the reader labels: ⁴He and ¹²C */
+  const ZS = Object.keys(ISO).map(Number), nz = ZS.length, L = [], N0 = 1, NN = 10, XA = .035, XE = .22, NP = 5, FM = .6;
+  let g = 7; const alea = () => (g = (g * 16807) % 2147483647) / 2147483647, gauss = () => Math.sqrt(-2 * Math.log(alea() + 1e-9)) * Math.cos(6.2832 * alea());
+  /* one line per isotope: its points (x, raw height y, distance d to the ridge once straightened), its height v counted in bands from the bottom */
+  ZS.forEach((Z, j) => { const st = ISO[Z].reduce((a, b) => b[1] > a[1] ? b : a)[0], fin = .30 + .36 * Math.pow(j / (nz - 1), .8);
+    ISO[Z].forEach(([A, w], k) => { const kk = Math.pow(Z, 1.75) * Math.pow(A / st, .45) * .02, nb = Math.round(360 * Math.pow(w, .8) * (1 - .05 * j)), pts = [];
+      for (let i = 0; i < nb; i++) { const x = XA + (fin - XA) * Math.pow(alea(), .8), b = gauss() * .006; pts.push({ x, y: kk / Math.pow(x + .06, .62) * (1 + b * 1.6), d: b * 5 }); }
+      L.push({ Z, A, w, j, k, fin, pts, st: A === st, etq: ETIQ[Z] === A, nom: nom(A, Z), v: j + .42 + (A - st) * .2465,
+        dl: j / (nz - 1) * .5 + k * .02, dm: (1 - FM) * (j / (nz - 1) * .86 + k * .045) }); }); });
+  /* order in which the charges are counted: the two labelled ones, then those between them, then those beyond */
+  const je = ZS.map((Z, j) => ETIQ[Z] ? j : -1).filter(j => j >= 0), ordre = ZS.map(() => 0); let rang = 1;
+  for (let j = je[0] + 1; j < je[1]; j++) ordre[j] = rang++; for (let j = je[1] + 1; j < nz; j++) ordre[j] = rang++; for (let j = je[0] - 1; j >= 0; j--) ordre[j] = rang++;
+  const ymax = 1.02, borne = v => v < 0 ? 0 : v > 1 ? 1 : v, doux = v => { v = borne(v); return v * v * (3 - 2 * v); }, cube = v => { v = borne(v); return v < .5 ? 4 * v * v * v : 1 - Math.pow(2 - 2 * v, 3) / 2; }, mel = (a, b, x) => a + (b - a) * x;
+  const rvb = v => { c.fillStyle = '#000'; c.fillStyle = v; const h = c.fillStyle; return h[0] === '#' ? [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)) : h.match(/[\d.]+/g).slice(0, 3).map(Number); };
+  const teinte = (a, b, x, al) => 'rgba(' + a.map((v, i) => Math.round(mel(v, b[i], x))).join(',') + ',' + al + ')';
+  let G = null, PAL = null;                                                /* geometry and colours, worked out again when the size, the fonts or the theme change */
+  function couleurs() { const d = sombre();
+    return { trait: css('--trait'), encre: rvb(css('--encre')), encre2: css('--encre-2'), violet: rvb(css('--violet') || '#b58ae6'), or: css('--or'), vert: css('--vert'),
+      point: d ? 'rgba(150,232,215,.75)' : 'rgba(22,56,90,.62)', bande: d ? [255, 255, 255, .045] : [22, 56, 90, .06], tuile: d ? [86, 190, 175] : [15, 88, 98], texte: d ? [7, 19, 26] : [255, 255, 255], a0: d ? .5 : .58, a1: d ? .45 : .4 }; }
+  function mesure(W, H) {
+    const f = Math.max(.8, Math.min(1.25, W / 540)), police = getComputedStyle(document.body).fontFamily, mg = Math.round(38 + 24 * f), md = 14, mh = 16, mb = Math.round(22 + 20 * f);
+    const pasT = Math.min((W - mg - md - 4) / NN, (H - mh - mb - 4) / nz), cote = pasT - 2, x0 = mg + 4, yb = H - mb - 4, X = x => mg + x * (W - mg - md), tn = 12.5 * f, tt = Math.max(8.5, Math.min(20, cote * .34));
+    /* isotope names: each one right after the end of its line, pushed further right while it would touch a name already placed (or the stamp) */
+    const boites = [], r = el.getBoundingClientRect(); if (tampon) { const a = tampon.getBoundingClientRect(); if (a.width) boites.push([a.left - r.left - 5, a.top - r.top - 5, a.right - r.left + 5, a.bottom - r.top + 5]); }
+    c.font = '700 ' + tn + 'px ' + police;
+    [...L].sort((a, b) => b.v - a.v).forEach(l => { l.yl = yb - l.v * pasT; l.xa = X(XA); l.xb = X(l.fin); l.ln = c.measureText(l.nom).width; l.tx = x0 + (l.A - l.Z - N0) * pasT + 1; l.ty = yb - (l.j + 1) * pasT + 1;
+      let x = l.xb + 9; for (let n = 0; n < 8; n++) { const h = boites.find(b => x - 2 < b[2] && x + l.ln + 2 > b[0] && l.yl - tn * .62 < b[3] && l.yl + tn * .62 > b[1]); if (!h) break; x = h[2] + 5; }
+      if (x + l.ln > W - 3) x = l.xb + 9; l.xn = x; boites.push([x - 2, l.yl - tn * .62, x + l.ln + 2, l.yl + tn * .62]); });
+    c.font = '700 ' + 13 * f + 'px ' + police; const xs = mg - 8 - c.measureText('Be').width;
+    return { W, H, f, police, mg, md, mh, mb, pasT, cote, x0, yb, X, tn, tt, xs, tp: 2.1 * Math.max(1, f), ech: (cote / 2 - 2) / (2.3 * .03 * pasT) };
+  }
+  let s = 0, cible = 0, vit = 0, allure = 1, tourne = false, avant = 0, auto = false, minuterie = 0;
+  const fige = () => Q.has('fige'), DUR = [1300, 1300, 2100, 2500];      /* time each passage takes, in ms: unbending, counting, drawing the isotope lines, going to the chart */
+
+  function dessine() {
+    const r = el.getBoundingClientRect(), p = devicePixelRatio || 1, W = r.width, H = r.height; if (!W || !H) return;
+    if (el.width !== Math.round(W * p) || el.height !== Math.round(H * p)) { el.width = Math.round(W * p); el.height = Math.round(H * p); G = null; }
+    if (!G || G.W !== W || G.H !== H) G = mesure(W, H); if (!PAL) PAL = couleurs();
+    const { f, police, mg, md, mh, mb, pasT, cote, x0, yb, X, tn, tt, tp } = G, P = PAL, enc = 'rgb(' + P.encre + ')', vio = 'rgb(' + P.violet + ')';
+    c.setTransform(p, 0, 0, p, 0, 0); c.clearRect(0, 0, W, H); c.textBaseline = 'alphabetic'; c.lineCap = 'butt';
+    const e = doux(s), a = borne(s - 1), b = borne(s - 2), m = borne(s - 3);                       /* unbending, counting, isotope lines, chart */
+    /* axes: the frame stays, the titles hand over one to the next */
+    c.strokeStyle = P.trait; c.lineWidth = 1; c.beginPath(); c.moveTo(mg, mh); c.lineTo(mg, H - mb); c.lineTo(W - md, H - mb); c.stroke();
+    c.fillStyle = P.encre2; c.font = '500 ' + 12 * f + 'px ' + police; c.textAlign = 'center';
+    const titre = (cle, al, debout) => { if (al <= .003) return; c.globalAlpha = al; if (!debout) return c.fillText(t(cle), (mg + W - md) / 2, H - 4 - 4 * f);
+      c.save(); c.translate(3 + 9 * f, (mh + H - mb) / 2); c.rotate(-Math.PI / 2); c.fillText(t(cle), 0, 0); c.restore(); };
+    const sort = v => 1 - doux(v / .45), entre = v => doux((v - .55) / .45), s1 = borne(s);
+    titre('x.e', sort(m)); titre('x.n', entre(m)); titre('x.de', sort(s1), 1); titre('x.u', entre(s1) * sort(m), 1); titre('x.z', entre(m), 1);
+    /* charges: one band per element, counted from the two labels; each band is also the row of that element on the chart */
+    const vu = ZS.map((Z, j) => doux((a - (ordre[j] ? .22 + ordre[j] * .1 : .06)) / .26));
+    if (a > 0) ZS.forEach((Z, j) => { const y = yb - (j + 1) * pasT, enCours = Math.sin(Math.PI * borne((b - j / (nz - 1) * .5) / .5)) * (1 - m), al = (j % 2 ? 0 : P.bande[3]) * (1 - doux(m / .6)) + .05 * enCours;
+      if (al > .002) { c.globalAlpha = vu[j]; c.fillStyle = 'rgba(' + P.bande.slice(0, 3) + ',' + al + ')'; c.fillRect(mg + 1, y, W - mg - md - 1, pasT); }
+      c.globalAlpha = vu[j]; const dx = (vu[j] - 1) * 6, yt = y + pasT / 2 + 4.5 * f;
+      c.fillStyle = P.encre2; c.font = '500 ' + 11.5 * f + 'px ' + police; c.textAlign = 'right'; c.fillText(Z, G.xs - 4 * f + dx, yt);
+      c.fillStyle = ETIQ[Z] ? P.or : P.vert; c.font = '700 ' + 13 * f + 'px ' + police; c.textAlign = 'left'; c.fillText(EL[Z], G.xs + dx, yt); });
+    /* where each isotope is on its way from its line to its tile */
+    const ap = 1 - .42 * doux(b);
+    /* (first the line slides along its band and shortens to the width of its column, lines of one band never crossing; then it opens into a tile) */
+    L.forEach(l => { const ml = borne((m - l.dm) / FM), gl = cube(ml / .6), go = doux((ml - .5) / .5), ep = (l.st ? 2.2 : 1.2) * Math.max(1, f); l.ml = ml; l.gl = gl; l.go = go; l.ep = ep;
+      l.rx = mel(l.xa, l.tx, gl); l.rw = mel(l.xb - l.xa, cote, gl); l.ry = mel(l.yl, l.ty + cote / 2, go); l.rh = mel(ep, cote, go); });
+    /* tiles, opening under the points */
+    c.globalAlpha = 1; L.forEach(l => { if (!l.go) return; c.fillStyle = 'rgba(' + P.tuile + ',' + (P.a0 + P.a1 * Math.sqrt(l.w)) * Math.min(1, l.go * 1.5) + ')';
+      c.beginPath(); c.roundRect(l.rx, l.ry - l.rh / 2, l.rw, l.rh, Math.min(4, l.rh / 2)); c.fill();
+      if (l.st) { c.strokeStyle = enc; c.lineWidth = 2 * l.go; c.stroke(); } });
+    /* the events */
+    if (e < 1) { c.save(); c.beginPath(); c.rect(mg + 1, mh - 6, W - mg, H - mb - mh + 5); c.clip(); }
+    c.fillStyle = P.point; const hp = H - mh - mb;
+    for (const l of L) { if (l.ml >= 1) continue;
+      if (!l.ml) { c.globalAlpha = ap; for (const o of l.pts) { const y0 = H - mb - o.y / ymax * hp, y1 = l.yl - o.d * pasT; if (e < 1 && y0 + (y1 - y0) * e < mh - 8) continue; c.fillRect(X(o.x) - tp / 2, y0 + (y1 - y0) * e - tp / 2, tp, tp); } continue; }
+      c.globalAlpha = ap * (1 - doux((l.ml - .58) / .42)); const ech = mel(1, G.ech, l.go), lim = l.rh / 2 - 1.5, df = l.fin - XA;
+      for (const o of l.pts) { const d0 = -o.d * pasT; let dy = d0 * ech; const q = Math.max(Math.abs(d0), lim); if (dy > q) dy = q; else if (dy < -q) dy = -q; c.fillRect(l.rx + (o.x - XA) / df * l.rw - tp / 2, l.ry + dy - tp / 2, tp, tp); } }
+    if (e < 1) c.restore();
+    /* isotope lines: drawn from left to right, one charge after the other, the most intense of each charge stronger */
+    if (b > 0) for (const l of L) { const pl = doux((b - l.dl) / .42), xf = l.xa + (l.xn - 5 - l.xa) * pl; if (pl <= 0) continue; c.strokeStyle = l.st ? enc : vio; c.lineWidth = l.ep;
+      if (l.go < .35) { c.globalAlpha = 1 - doux(l.go / .35); c.beginPath(); c.moveTo(l.rx, l.ry); c.lineTo(l.ml ? l.rx + l.rw : Math.min(xf, l.xb), l.ry); c.stroke(); }
+      const suite = .5 * (1 - borne(l.ml * 5)); if (xf > l.xb && suite > 0) { c.globalAlpha = suite; c.beginPath(); c.moveTo(l.xb, l.yl); c.lineTo(xf, l.yl); c.stroke(); } }
+    /* the two labels */
+    if (a > 0) { c.fillStyle = P.or; L.forEach(l => { if (!l.etq || l.ml >= .5) return; const ad = doux(a / .3); c.globalAlpha = ad * (1 - borne(l.ml / .5));
+      c.beginPath(); c.arc(l.rx + (XE - XA) / (l.fin - XA) * l.rw, l.ry - (1 - ad) * 30, 6.5 * f, 0, 7); c.fill(); }); }
+    /* isotope names: at the end of the line, which they follow while it slides, then drawn into the middle of the tile as it opens */
+    if (b > 0) { c.textAlign = 'center'; c.textBaseline = 'middle';
+      for (const l of L) { const an = borne((b - l.dl - .32) / .14), gn = doux(l.go / .5); if (an <= 0) continue;
+        c.globalAlpha = an * (1 - .5 * Math.sin(Math.PI * borne(l.ml / .6)));                         /* paler while the lines slide past one another */
+        c.fillStyle = teinte(l.st ? P.encre : P.violet, P.texte, doux((l.go - .3) / .6), 1); c.font = (l.st ? '700 ' : '600 ') + mel(tn, tt, gn) + 'px ' + police;
+        c.fillText(l.nom, mel(Math.min(l.rx + l.rw + mel(l.xn - l.xb, 7, doux((l.gl - .4) / .6)), W - 3 - l.ln) + l.ln / 2, l.tx + cote / 2, gn), l.ry + .5); }
+      c.textBaseline = 'alphabetic'; }
+    /* neutron numbers under the columns */
+    if (m > .5) { c.globalAlpha = doux((m - .5) / .5); c.fillStyle = P.encre2; c.font = '500 ' + 11 * f + 'px ' + police; c.textAlign = 'center'; for (let n = N0; n < N0 + NN; n++) c.fillText(n, x0 + (n - N0 + .5) * pasT, H - mb + 4 + 10 * f); }
+    c.globalAlpha = 1;
+  }
+
+  /* movement: s runs to its target at the pace of the passage it is in; the speed itself changes gently, so a click in mid-course turns round without a jolt */
+  function boucle(now) {
+    const dt = Math.max(0, Math.min(50, now - avant)); avant = now;
+    const sens = Math.sign(cible - s) || 1, seg = Math.max(0, Math.min(NP - 2, sens > 0 ? Math.floor(s + 1e-6) : Math.ceil(s - 1e-6) - 1));
+    vit += (sens * allure / DUR[seg] - vit) * (1 - Math.exp(-dt / 90)); s = Math.max(0, Math.min(NP - 1, s + vit * dt));
+    if ((cible - s) * sens <= 0) { s = cible; vit = 0; }
+    dessine();
+    if (s !== cible) return requestAnimationFrame(boucle);
+    tourne = false; if (auto) { if (cible < NP - 1) minuterie = setTimeout(() => { if (auto) va(cible + 1); }, 2000); else auto = false; }      /* plays once, then stops on the chart */
+  }
+  function va(k) {
+    cible = Math.max(0, Math.min(NP - 1, k)); [...bar.children].forEach((b, i) => { b.classList.toggle('choisi', i === cible); b.setAttribute('aria-pressed', i === cible); }); leg.textContent = t('x.s' + cible); el.setAttribute('aria-label', leg.textContent);
+    if (fige()) { s = cible; vit = 0; return dessine(); }
+    let duree = 0; for (let i = 0; i < NP - 1; i++) duree += DUR[i] * Math.max(0, Math.min(i + 1, Math.max(s, cible)) - Math.max(i, Math.min(s, cible)));
+    allure = Math.max(1, duree / 3600);                                    /* several steps at once: same movement, quicker */
+    if (!tourne && s !== cible) { tourne = true; avant = performance.now(); requestAnimationFrame(boucle); }
+  }
+  for (let k = 0; k < NP; k++) { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.addEventListener('click', () => { auto = false; clearTimeout(minuterie); va(k); }); bar.appendChild(b); }
+  const noms = () => [...bar.children].forEach((b, k) => { b.innerHTML = '<b>' + (k + 1) + '</b> ' + t('x.b' + k); });
+  const refait = () => { G = null; PAL = null; if (!tourne) dessine(); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) Q.set('fige', '1');
+  el.setAttribute('role', 'img'); noms();
+  if (fige()) { const k = Math.max(0, Math.min(NP - 1, Q.has('pas') ? +Q.get('pas') || 0 : NP - 1)), q = Q.has('q') ? borne(+Q.get('q') || 0) : 1; va(k); s = k ? k - 1 + q : 0; dessine(); }
+  else { va(0); dessine(); auto = true;                                    /* the play starts when the scene comes into view */
+    const io = new IntersectionObserver(es => { if (!es.some(x => x.isIntersecting)) return; io.disconnect(); minuterie = setTimeout(() => { if (auto) va(1); }, 2200); }, { threshold: .35 }); io.observe(el); }
+  addEventListener('resize', refait); if (document.fonts && document.fonts.ready) document.fonts.ready.then(refait);
+  new MutationObserver(refait).observe(racine, { attributes: true, attributeFilter: ['data-theme'] });
+  I18N.quand(() => { noms(); leg.textContent = t('x.s' + cible); el.setAttribute('aria-label', leg.textContent); if (!tourne) dessine(); });
+})();
+</script>
+</body>
+</html>

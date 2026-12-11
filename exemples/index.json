@@ -1,0 +1,72 @@
+[
+ {
+  "nom": "simu_sisi_a",
+  "type": "SiSi",
+  "reel": false,
+  "source": "simulated, seed 12"
+ },
+ {
+  "nom": "simu_sisi_b",
+  "type": "SiSi",
+  "reel": false,
+  "source": "simulated, seed 18"
+ },
+ {
+  "nom": "simu_sicsi",
+  "type": "SiCsI",
+  "reel": false,
+  "source": "simulated, seed 21"
+ },
+ {
+  "nom": "simu_isotopes",
+  "type": "SiSi",
+  "reel": false,
+  "source": "simulated, family F3, seed 32"
+ },
+ {
+  "nom": "carte_principe",
+  "type": "SiSi",
+  "reel": false,
+  "source": "synthetic map of principle, H to Ne"
+ },
+ {
+  "nom": "guo2026_fig2a",
+  "type": "SiCsI",
+  "reel": true,
+  "titre": "FAZIA ¹²C+¹²C · Guo 2026, fig. 2(a)",
+  "description": "real · Si–CsI · H to C · CC BY 4.0",
+  "source": "arXiv:2609.03636, Fig. 2(a)"
+ },
+ {
+  "nom": "mugast2023_fig6",
+  "type": "SiCsI",
+  "reel": true,
+  "titre": "MUGAST 2023 · fig. 6",
+  "description": "real · DSSD 300 µm–CsI · H and He isotopes · CC BY 4.0",
+  "source": "V. Girard-Alcindor et al., arXiv"
+ },
+ {
+  "nom": "cshine_sisi",
+  "type": "SiSi",
+  "reel": true,
+  "titre": "CSHINE Si–Si · Kr+Sn",
+  "description": "real counts · Si 65 µm / 1500 µm · isotopes up to Be · CC BY 4.0",
+  "source": "CSHINE (SSDT2), 86Kr + 124Sn at 25 MeV/u, RIBLL1, Lanzhou"
+ },
+ {
+  "nom": "cshine_sicsi",
+  "type": "SiCsI",
+  "reel": true,
+  "titre": "CSHINE Si–CsI · Kr+Sn",
+  "description": "real counts · Si 1500 µm–CsI · H and He isotopes · CC BY 4.0",
+  "source": "CSHINE (SSDT1), 86Kr + 124Sn at 25 MeV/u, RIBLL1, Lanzhou"
+ },
+ {
+  "nom": "euclides87",
+  "type": "SiSi",
+  "reel": true,
+  "titre": "EUCLIDES · ⁶Li+²⁰⁹Bi",
+  "description": "real data · Si 130 µm / 1000 µm · H, He, Li · CC BY 4.0",
+  "source": "EUCLIDES telescope 87 (Si 130 µm + 1000 µm), 6Li + 209Bi, LNL"
+ }
+]

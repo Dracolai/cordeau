@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="cordeau-version" content="20261211152645">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cordeau — the app: straighten a ΔE–E map, name its lines</title>
+<link rel="icon" href="../img/blason.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css?v=20261211152645">
+<style>
+main { padding: 14px clamp(12px, 2vw, 28px) 40px; max-width: 1760px; margin: 0 auto; }
+/* steps */
+.etapes { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0 12px; }
+.pas { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; border: 1px solid var(--trait); background: var(--carte); color: var(--encre-2); font-weight: 500; }
+.pas b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 700 15px var(--f-titre); background: var(--trait); color: var(--encre); }
+.pas.ici { border-color: var(--or); color: var(--encre); box-shadow: 0 0 0 3px color-mix(in srgb, var(--or) 22%, transparent); } .pas.ici b { background: var(--or); color: #10181d; }
+.pas.fait b { background: var(--vert); color: #10181d; }
+.etapes .fil { width: 26px; height: 2px; background: var(--trait); }
+#conseil { margin-left: 8px; color: var(--encre); font-size: 16px; }
+#conseil::before { content: "→ "; color: var(--or); font-weight: 700; }
+/* three columns */
+.plan { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 1100px) { .plan { grid-template-columns: 240px minmax(0, 1fr); } }
+@media (max-width: 820px) { .plan { grid-template-columns: 1fr; } }
+.gauche { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
+@media (max-width: 820px) { .gauche { position: static; max-height: none; } }
+.bandeau { display: flex; flex-wrap: wrap; gap: 10px 40px; align-items: flex-end; }
+#resume #r-phrase { max-width: 110ch; font-size: 16px; }
+#leg-iso { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 8px 0 2px; font: 600 13.5px var(--f-texte); color: var(--encre); } #leg-iso .sep { width: 10px; }
+.puce-iso { display: inline-flex; align-items: center; gap: 5px; } .puce-iso i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+#temporaires { border: 2px solid #ff2d2d; background: rgba(255,45,45,.08); } #temporaires h3 { color: #ff2d2d; margin: 0 0 4px; } #temp-liste { display: grid; gap: 5px; margin-top: 8px; }
+.essai-temp { text-align: left; padding: 6px 9px; border-radius: 6px; border: 1px solid #ff2d2d; background: transparent; color: var(--encre); cursor: pointer; } .essai-temp:hover { background: rgba(255,45,45,.18); }
+.essai-temp b { display: block; font: 600 14px var(--f-texte); } .essai-temp span { font: 400 12px var(--f-texte); color: var(--encre-2); } .essai-temp.prive { background: #ff2d2d; } .essai-temp.prive b, .essai-temp.prive span { color: #fff; }
+.fiche.temp { border-color: #ff2d2d !important; box-shadow: inset 4px 0 0 #ff2d2d; }
+#avis { border: 2px solid #ff2d2d; } #avis h3 { color: #ff2d2d; } .avis-rang { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; } .avis-rang button.choisi { background: var(--or); border-color: var(--or); color: #1a1405; }
+#avis-com { flex: 1 1 260px; min-width: 200px; } .avis-marque { display: block; font: 600 11.5px var(--f-texte); font-style: normal; color: #ff8a8a; margin-top: 2px; }
+#perime { position: sticky; top: 0; z-index: 20; display: flex; gap: 14px; align-items: center; justify-content: center; padding: 10px 16px; background: var(--or); color: #1a1405; font: 600 16px var(--f-texte); } #perime[hidden] { display: none; }
+#edite-iso { position: absolute; z-index: 5; display: flex; gap: 8px; align-items: center; padding: 8px 10px; border: 1.5px solid var(--or); box-shadow: 0 12px 30px -12px rgba(0,0,0,.6); } #edite-iso[hidden] { display: none; } #edite-iso input { width: 72px; } #edite-nom { font: 700 20px var(--f-titre); min-width: 44px; }
+#graphe.editable { cursor: pointer; }
+.entete { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 10px; } .entete h3 { margin: 0; }
+#noyaux { width: 100%; border-collapse: collapse; font-size: 15px; }
+#noyaux th { text-align: left; font: 600 12px var(--f-texte); letter-spacing: .04em; text-transform: uppercase; color: var(--encre-2); padding: 6px 10px; border-bottom: 1px solid var(--trait); }
+#noyaux td { padding: 6px 10px; border-bottom: 1px solid var(--trait); vertical-align: baseline; }
+#noyaux th.n, #noyaux td.n { text-align: right; font-variant-numeric: tabular-nums; }
+#noyaux tr.tete td { border-top: 2px solid var(--trait); } #noyaux td.z { font: 700 20px "Barlow Condensed", var(--f-texte); } #noyaux td.nu { font-weight: 600; }
+#noyaux button.edite, #noyaux button.oter { font-size: 14px; line-height: 1; padding: 2px 7px; margin-left: 6px; border-radius: 6px; color: var(--or); border-color: var(--or); } #noyaux button.oter { color: var(--encre-2); border-color: var(--trait); } .edite-champ { display: inline-flex; align-items: center; gap: 6px; } .edite-champ input { width: 70px; }
+#noyaux button.cherche { font: 500 11.5px var(--f-texte); padding: 2px 8px; margin-left: 8px; border-radius: 999px; vertical-align: middle; } #noyaux button.cherche.choisi { background: var(--or); border-color: var(--or); color: #1a1405; }
+#noyaux tr.attendu td { color: var(--encre-2); font-style: italic; } #noyaux tr.attendu td.z, #noyaux tr.attendu td.nu { color: var(--encre); font-style: normal; }
+#noyaux .partbar { display: inline-block; height: 8px; border-radius: 2px; background: var(--violet); vertical-align: middle; margin-left: 8px; } #noyaux td.pa { white-space: nowrap; text-align: left; font-variant-numeric: tabular-nums; }
+.fin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 22px; } .fin > details { margin-top: 0 !important; }
+@media (max-width: 820px) { .fin { grid-template-columns: 1fr; } }
+/* list of maps */
+#liste { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 10px; max-height: 46vh; overflow: auto; }
+.fiche { text-align: left; border: 1px solid var(--trait); border-radius: 6px; padding: 7px 9px; background: none; display: block; width: 100%; font-weight: 500; }
+.fiche.ici { border-color: var(--or); background: color-mix(in srgb, var(--or) 12%, transparent); }
+.fiche .nom { display: flex; align-items: center; gap: 7px; overflow: hidden; } .fiche .nom span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fiche .sous { font: 400 12.5px var(--f-texte); color: var(--encre-2); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.point { width: 9px; height: 9px; border-radius: 50%; flex: none; background: var(--trait); }
+.point.ok { background: var(--vert); } .point.stop { background: var(--rouge); } .point.lit { background: var(--or); animation: bat 1s ease-in-out infinite; }
+@keyframes bat { 50% { opacity: .3; } }
+.pile { display: flex; flex-direction: column; gap: 6px; } .pile button { width: 100%; text-align: left; font-size: 14.5px; }
+.petit { font-size: 13px; padding: 5px 9px; }
+/* viewer */
+.reglages { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+#zone { position: relative; margin-top: 12px; border: 1px solid var(--trait); border-radius: 8px; background: var(--fond-carte, var(--carte)); overflow: hidden; }
+:root[data-theme="dark"] #zone { --fond-carte: #0a1217; }
+#toile { display: block; width: 100%; height: min(68vh, 700px); cursor: crosshair; touch-action: none; }
+#outils-carte { position: absolute; right: 10px; top: 8px; display: flex; gap: 2px; align-items: center; z-index: 3; padding: 3px; border: 1px solid var(--trait); border-radius: 8px; background: color-mix(in srgb, var(--carte) 88%, transparent); backdrop-filter: blur(3px); }
+#outils-carte button { width: 30px; height: 28px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 5px; background: transparent; color: var(--encre-2); cursor: pointer; } #outils-carte button:hover:not(:disabled) { background: var(--trait); color: var(--encre); }
+#outils-carte button.choisi { background: var(--or); color: #1a1405; } #outils-carte button:disabled { opacity: .35; cursor: default; } #outils-carte .sep { width: 1px; height: 18px; background: var(--trait); margin: 0 3px; }
+#zoom-niveau { font: 600 12.5px var(--f-mono); color: var(--or); padding: 0 6px 0 4px; } #zoom-niveau:empty { display: none; }
+#boite-zoom { position: absolute; z-index: 2; pointer-events: none; border: 1.5px dashed var(--or); background: color-mix(in srgb, var(--or) 16%, transparent); }
+#accueil { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; text-align: center; padding: 24px; overflow: auto;
+  background: radial-gradient(60% 60% at 50% 40%, color-mix(in srgb, var(--or) 10%, transparent), transparent 70%), var(--fond-carte, var(--carte)); }
+#accueil.survol { outline: 3px dashed var(--or); outline-offset: -10px; }
+#accueil h2 { font-size: clamp(30px, 3.4vw, 46px); margin: 0; }
+.essais { display: grid; grid-template-columns: repeat(2, minmax(0, 250px)); gap: 10px; }
+@media (max-width: 700px) { .essais { grid-template-columns: 1fr; } }
+.essai { text-align: left; padding: 10px 12px; border-radius: 8px; } .essai b { display: block; font: 600 19px var(--f-titre); letter-spacing: .02em; } .essai span { font: 400 13px var(--f-texte); color: var(--encre-2); }
+.essai:hover { border-color: var(--or); }
+#attente { position: absolute; inset: 0; display: none; flex-direction: column; gap: 10px; align-items: center; justify-content: center; text-align: center; padding: 24px;
+  background: color-mix(in srgb, var(--fond-carte, var(--carte)) 84%, transparent); backdrop-filter: blur(2px); }
+#attente.actif { display: flex; }
+.tourne { width: 44px; height: 44px; border-radius: 50%; border: 4px solid var(--trait); border-top-color: var(--or); animation: tourne 1s linear infinite; }
+@keyframes tourne { to { transform: rotate(360deg); } }
+#bulle { position: absolute; display: none; z-index: 5; width: 244px; } #bulle.actif { display: block; }
+#bulle .rang { display: flex; gap: 8px; align-items: flex-end; margin-top: 8px; }
+#survol { position: absolute; display: none; pointer-events: none; z-index: 4; background: var(--carte); border: 1px solid var(--trait); border-radius: 5px; padding: 4px 8px; font-size: 13.5px; white-space: nowrap; box-shadow: 0 8px 20px -12px rgba(0,0,0,.6); }
+.vues, .onglets { display: flex; gap: 0; margin-top: 10px; align-items: center; flex-wrap: wrap; }
+.vues button, .onglets button { border-radius: 0; margin-left: -1px; } .vues button:first-child, .onglets button:first-child { border-radius: 5px 0 0 5px; margin-left: 0; }
+.vues button.dernier, .onglets button.dernier { border-radius: 0 5px 5px 0; }
+.vues button.choisi, .onglets button.choisi { background: var(--or); color: #10181d; border-color: var(--or); }
+.vues .leg { margin-left: 14px; }
+.puce { display: inline-flex; align-items: center; gap: 6px; font: 500 13.5px var(--f-mono); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--trait); background: var(--carte); margin: 0 6px 6px 0; cursor: pointer; }
+.puce.posee { border-color: var(--or); background: color-mix(in srgb, var(--or) 16%, var(--carte)); } .puce b { color: var(--or); } .puce:hover { border-color: var(--or); }
+.cle { display: inline-block; width: 26px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 6px; } .cle.tirets { border-top-style: dashed; }
+#resume .chiffre { font-size: clamp(30px, 3.2vw, 44px); }
+#lignes td, #lignes th { padding: 4px 8px; }
+.etat-sur { color: var(--vert); font-weight: 600; } .etat-non { color: var(--orange); } .etat-eti { color: var(--or); font-weight: 600; } .etat-chaine { color: var(--bleu); } .etat-iso { color: var(--violet); } .etat-iso.fort { font-weight: 600; }
+.avert { border-left: 4px solid var(--orange); }
+details.plus { margin-top: 10px; } details.plus > summary { cursor: pointer; font: 600 14px var(--f-texte); color: var(--encre-2); padding: 4px 0; } details.plus[open] > summary { color: var(--encre); margin-bottom: 6px; }
+details > summary { cursor: pointer; font: 600 19px var(--f-titre); letter-spacing: .02em; list-style: none; } details > summary::after { content: " ▸"; color: var(--or); } details[open] > summary::after { content: " ▾"; }
+#controle { margin-top: 16px; }
+.tuiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 10px 0 4px; }
+@media (max-width: 900px) { .tuiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tuile { border: 1px solid var(--trait); border-radius: 6px; padding: 9px 11px; } .tuile .chiffre { font-size: clamp(26px, 2.6vw, 38px); color: var(--encre); }
+#graphe-cadre { position: relative; margin-top: 10px; } #graphe { display: block; width: 100%; height: 330px; } #graphe-cadre.nz { max-width: 980px; }
+#info { position: absolute; display: none; pointer-events: none; background: var(--carte); border: 1px solid var(--trait); border-radius: 5px; padding: 6px 9px; font-size: 13.5px; box-shadow: 0 8px 20px -12px rgba(0,0,0,.5); white-space: nowrap; z-index: 4; }
+.onglets label { flex-direction: row; align-items: center; gap: 6px; margin-left: 14px; }
+</style>
+</head>
+<body>
+<div class="barre">
+  <a class="marque" href="../" data-lien><img src="../img/blason.webp" alt="">Cordeau</a>
+  <span class="leg" data-i="by" style="white-space:nowrap">ΔE–E map reader · by Antonin Valente</span>
+  <span class="pousse"></span>
+  <nav><a href="../" data-i="a.overview" data-lien>Overview</a><a href="../#numbers" data-i="n.num" data-lien>What to expect</a><a href="../#data" data-i="n.data" data-lien>Call for data</a></nav>
+  <div id="langue"></div>
+  <button id="theme" title="Light / dark">◐</button>
+</div>
+<div id="perime" hidden><span data-i="v.perime">A newer version of the application is ready.</span> <button id="perime-ok" class="fort" data-i="v.recharge">Reload</button></div>
+<main>
+  <div class="etapes">
+    <span class="pas" id="pas1"><b>1</b><span data-i="s1">Choose a map</span></span><span class="fil"></span>
+    <span class="pas" id="pas2"><b>2</b><span data-i="s2">Read it</span></span><span class="fil"></span>
+    <span class="pas" id="pas3"><b>3</b><span data-i="s3">Label and check</span></span>
+    <span id="conseil"></span>
+    <span class="pousse" style="flex:1"></span>
+    <span id="ou" class="leg mono"></span>
+  </div>
+
+  <div class="plan">
+    <div class="gauche">
+    <!-- maps: one or a batch -->
+    <div class="carte">
+      <p class="pl" data-i="m.h">Maps</p>
+      <div id="liste"></div>
+      <div class="pile">
+        <button id="ajoute" data-i="m.add">＋ Add maps…</button>
+        <input id="fichier" type="file" accept=".csv,.txt,.dat,.tsv" multiple hidden>
+        <button id="tests" data-i="m.all">Load all the test maps</button>
+        <button id="lit-tout" class="fort" data-i="m.readall" disabled>Read all</button>
+        <button id="resume-csv" data-i="m.sum" disabled>Download the summary (CSV)</button>
+      </div>
+      <p class="leg" style="margin:10px 0 0" data-i="m.note">Several maps are read one after the other with their own telescope settings. Click a map to see it.</p>
+    </div>
+
+      <div class="carte" id="temporaires" style="margin-top:12px" hidden>
+        <h3 data-i="tmp.h">Temporary maps</h3>
+        <p class="leg" data-i="tmp.p">Not redistributable: served by this local install only, never put online. To be removed before publication.</p>
+        <div id="temp-liste"></div>
+      </div>
+
+      <div class="carte tri" id="etiquettes" style="margin-top:12px" hidden>
+        <h3 data-i="a.lab.h">Your labels</h3>
+        <p class="leg" data-i="a.lab.iso">Two labels are enough: the charges are counted in succession between them and beyond, then the isotopes are fitted inside each charge. Every line gets a name.</p>
+        <div id="eti-liste"></div>
+        <div id="eti-publiees" hidden><p class="leg" style="margin:6px 0 4px" data-i="a.lab.pub">Labels known for this map (click to use one):</p><div id="eti-puces"></div></div>
+      </div>
+    </div>
+
+    <!-- viewer -->
+    <div>
+      <div class="carte">
+        <div class="reglages">
+          <label><span data-i="a.tel">Telescope</span>
+            <select id="type"><option value="SiSi">Si–Si</option><option value="SiCsI">Si–CsI</option></select>
+          </label>
+          <label><span data-i="a.d1">First stage (µm)</span><input id="d1" type="number" value="300" min="5" max="2000" step="1"></label>
+          <label id="l-d2"><span data-i="a.d2">Second stage (µm)</span><input id="d2" type="number" value="500" min="5" max="5000" step="1"></label>
+          <button id="pour-toutes" class="petit" data-i="m.same" hidden>Apply to all maps</button>
+          <span class="pousse" style="flex:1"></span>
+          <button id="lance" class="fort" disabled data-i="a.read">Read the map</button>
+        </div>
+      </div>
+      <div class="carte" id="resume" style="margin-top:12px">
+        <p class="pl" data-i="a.res">Result</p>
+        <p class="leg" id="resume-vide"></p>
+        <div id="resume-plein" hidden>
+          <div class="bandeau">
+            <div><div class="chiffre" id="r-z0">–</div><div class="leg" id="r-z0-leg" data-i="a.z0">first line, from the map alone</div></div>
+            <div><div class="chiffre" id="r-n">–</div><div class="leg" id="r-n-leg"></div></div>
+          </div>
+          <p id="r-phrase" style="margin-top:10px"></p>
+        </div>
+      </div>
+
+      <div class="carte" id="avis" style="margin-top:12px" hidden>
+        <div class="entete"><h3 data-i="av.h">Your review of this temporary map</h3><span class="leg" id="avis-statut"></span></div>
+        <div class="avis-rang"><span class="leg" data-i="av.q1">The digitised data are</span><button data-p="oui" data-i="av.oui">relevant</button><button data-p="non" data-i="av.non">not relevant</button>
+          <span class="leg" style="margin-left:18px" data-i="av.q2">The reading</span><button data-v="oui" data-i="av.conv">converged as I wanted</button><button data-v="non" data-i="av.nconv">did not converge</button></div>
+        <div class="avis-rang"><input id="avis-com" type="text" placeholder="Comment (optional)"><button id="avis-garde" class="fort" data-i="av.save">Save my labels and my review</button><span class="leg" id="avis-etat"></span></div>
+      </div>
+
+      <div id="zone">
+        <canvas id="toile"></canvas>
+        <div id="outils-carte" hidden role="toolbar"><button data-o="pointeur" data-t="z.pointeur" class="choisi"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l10.5 6.2-4.6 1.3 2.9 5.2-2 1.1-2.9-5.2L5.6 15z"/></svg></button><button data-o="boite" data-t="z.boite"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="11" height="9" stroke-dasharray="2.2 2"/><circle cx="14" cy="13.5" r="3.2"/><path d="M16.4 16l2.2 2.4"/></svg></button><button data-o="main" data-t="z.main"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v16M2 10h16M10 2l-2.2 2.4M10 2l2.2 2.4M10 18l-2.2-2.4M10 18l2.2-2.4M2 10l2.4-2.2M2 10l2.4 2.2M18 10l-2.4-2.2M18 10l-2.4 2.2"/></svg></button><span class="sep"></span><button id="o-plus" data-t="z.plus"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2L18 18M6.6 9h4.8M9 6.6v4.8"/></svg></button><button id="o-moins" data-t="z.moins"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2L18 18M6.6 9h4.8"/></svg></button><button id="o-retour" data-t="z.retour"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5L3 9l4 4M3 9h9a5 5 0 010 10h-2"/></svg></button><button id="o-tout" data-t="z.tout"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l7-6.5 7 6.5M5.2 8.6V17h9.6V8.6"/></svg></button><span id="zoom-niveau"></span></div><div id="boite-zoom" hidden></div>
+        <div id="accueil">
+          <img src="../img/blason.webp" alt="" style="width:64px">
+          <h2 data-i="w0.h">Start with a test map</h2>
+          <p class="leg" style="max-width:60ch;margin:0" data-i="w0.p">One click loads a map and reads it. Or drop your own files here: several at once are read as a batch.</p>
+          <div class="essais" id="essais"></div>
+          <p class="leg" style="max-width:64ch;margin:0" data-i="a.drop.p">A text file with one line per bin: residual energy <b>x</b>, energy loss <b>y</b>, counts. Two columns (one line per event) also work. Any units: Cordeau does not use the gains.</p>
+        </div>
+        <div id="attente"><div class="tourne"></div><b id="attente-titre"></b><span id="attente-detail" class="leg"></span></div>
+        <div id="survol"></div>
+        <div id="bulle" class="carte">
+          <b data-i="a.b.q">Which element is this line?</b>
+          <div class="rang">
+            <label>Z<input id="bulle-z" type="number" min="1" max="59" step="1" value="6"></label>
+            <label title="Mass number, optional">A<input id="bulle-a" type="number" min="1" max="180" step="1" placeholder="–" style="width:64px"></label>
+            <span id="bulle-el" class="chiffre" style="font-size:34px;min-width:48px">C</span>
+            <button id="bulle-ok" class="fort" data-i="a.b.add">Add label</button>
+          </div>
+          <p class="leg" style="margin:8px 0 0" data-i="a.b.p">A label is a point of the map whose element you know (a beam spot, a line you recognise).</p>
+        </div>
+      </div>
+
+      <div class="vues">
+        <button id="vue-brute" class="choisi" data-i="a.v.raw">Map as measured</button><button id="vue-droite" data-i="a.v.str">Straightened</button><button id="vue-finale" class="dernier" data-i="a.v.fin">Final map</button>
+        <label id="l-par-iso" hidden style="margin:0 10px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap"><input type="checkbox" id="par-iso" checked style="width:auto;margin:0;flex:none"> <span data-i="a.v.iso">colour the isotope clusters</span></label>
+        <span class="leg"><span class="cle" style="border-color:var(--vert)"></span><span data-i="a.k.sur">guaranteed name</span>
+          <span class="hors-auteur">&nbsp;<span class="cle tirets" style="border-color:var(--orange)"></span><span data-i="a.k.non">name not guaranteed</span></span>
+          &nbsp;<span class="cle" style="border-color:var(--or)"></span><span data-i="a.k.eti">your label</span>
+          <span class="hors-auteur">&nbsp;<span class="cle tirets" style="border-color:var(--bleu)"></span><span data-i="a.k.map">map alone (±4)</span></span>
+          &nbsp;<span class="cle" style="border-color:var(--violet)"></span><span data-i="a.k.iso">nucleus assigned (charge, then isotope)</span></span>
+      </div>
+
+      <div id="leg-iso" hidden></div>
+
+      <div class="carte" id="controle" hidden>
+        <div class="onglets">
+          <button class="choisi" data-g="4" data-i="q.t5">N–Z chart</button><button class="dernier" data-g="5" data-i="q.t6">Peaks in each charge</button>
+          <label id="l-log"><input type="checkbox" id="log" checked> <span data-i="q.log">logarithmic counts</span></label>
+        </div>
+        <p class="leg" id="aide-edite" style="margin:8px 0 0" data-i="iso.edite"><b>To correct a name:</b> click a nucleus on the chart, or a peak, and give its mass. The pencil ✎ of the table below does the same.</p>
+        <div id="graphe-cadre"><canvas id="graphe"></canvas><div id="info"></div><div id="edite-iso" class="carte" hidden><b id="edite-nom"></b><label>A <input id="edite-a" type="number" step="1"></label><button id="edite-ok" class="fort">OK</button><button id="edite-oter" data-i="t.oter.c">remove</button><button id="edite-ferme" title="×">×</button></div></div>
+        <details class="plus" id="plus-iso"><summary data-i="q.comment">How it is done</summary>
+        <p class="leg" id="iso-note" style="max-width:120ch;margin-top:8px" data-i="iso.note"><b>How the nuclei are named.</b> 1. The straightened map is projected on its vertical axis. 2. The peaks are cut into successive charges from your labels: the cut chosen is the one where, in every charge, the most intense peak sits where its most stable isotope is expected and the other peaks fall on nuclei that exist (⁵He, ⁵Li, ⁸Be, ⁹B, ¹⁶F do not). 3. Inside each charge, several hypotheses are fitted and compared: one to eight peaks, at the sites kept by a topological test (persistence of the maxima) and on the shoulders left in the residual, with a shared or a free width, with or without a broad Gaussian for the noise, with or without a tail; the hypothesis kept is the one the data support best (BIC). 4. The most intense peak is the most stable isotope; the others are placed from it. 5. Population rules: a nucleus whose neighbours on the chart are populated is expected; the fit is tested again with a peak at its place, and it is kept only if the data ask for it. The nuclei still expected and not seen are drawn dashed. On the map of principle, 42 of the 44 fitted peaks got their true mass. On 40 simulated maps already seen: 1065 of 1085 charges and 361 of 396 masses up to boron were right; no guaranteed name was wrong (306).</p>
+        <p class="leg avert" id="iso-nav" hidden style="max-width:120ch;margin-top:8px;padding-left:10px" data-i="iso.nav">In the browser, the arithmetic differs in its last digits from the local install, so the reading of some maps can change. The local install is the reference.</p>
+        </details>
+        <details class="plus"><summary data-i="q.h">Control plots</summary>
+        <p class="leg" style="max-width:110ch" data-i="q.intro">Once the map is straightened, each line should be a narrow, well-separated peak that stays at the same height along the map. These plots and values let you check it.</p>
+        <div class="tuiles">
+          <div class="tuile"><div class="chiffre num" id="k-sigma">–</div><div class="leg" data-i="q.k1">median line width σ, in charge units</div></div>
+          <div class="tuile"><div class="chiffre num" id="k-fom">–</div><div class="leg" data-i="q.k2">smallest separation FoM between neighbours</div></div>
+          <div class="tuile"><div class="chiffre num" id="k-droit">–</div><div class="leg" data-i="q.k3">worst drift of a line along the map, in charge units</div></div>
+          <div class="tuile"><div class="chiffre num" id="k-ajust">–</div><div class="leg" data-i="q.k4">lines with a Gaussian fit</div></div>
+        </div>
+        <div class="onglets"><button data-g="0" data-i="q.t1">Projection and Gaussian fits</button><button data-g="1" data-i="q.t2">Width of each line</button><button data-g="2" data-i="q.t3">Separation (FoM)</button><button data-g="3" data-i="q.t4">Straightness</button></div>
+        <p class="leg" style="max-width:120ch;margin-top:8px" data-i="q.note"><b>σ</b>: standard deviation of the Gaussian fitted to the projection of the straightened coordinate, divided by the local spacing of the lines, so that 1 means one charge unit. When a line holds several isotopes, σ includes their spread. <b>FoM</b>: distance between two neighbouring centres divided by the sum of their full widths at half maximum; 0.7 or more is commonly taken as separated peaks. <b>Straightness</b>: how far the median of a line moves from one slice of residual energy to the next.</p>
+        </details>
+      <div class="carte" style="margin-top:12px" id="tab" hidden>
+        <div class="entete"><h3 id="tab-titre" data-i="t.h">Every charge, every nucleus</h3><span class="pousse" style="flex:1"></span><span><button id="export" data-i="a.dl">Download the lines (CSV)</button> <button id="export-id" data-i="a.dl.id" hidden>Download the identification (CSV)</button></span></div>
+        <p class="leg" id="tab-aide" style="margin:0 0 8px" data-i="t.aide"><b>✎</b> next to a nucleus: correct its mass by hand, isotope by isotope. <b>search further</b>: look again in that charge for peaks that were not seen.</p>
+        <table id="noyaux" hidden><thead><tr><th class="n">Z</th><th data-i="a.th.el">Element</th><th data-i="t.nuc">Nucleus</th><th class="n">N</th><th class="n" data-i="t.cps">Counts</th><th data-i="t.part">Share of the element</th><th class="n" data-i="a.th.pos">Position</th><th data-i="t.how">How it was named</th></tr></thead><tbody></tbody></table>
+        <details class="plus"><summary data-i="a.lines">Lines</summary><div><table id="lignes"><thead><tr><th class="n">Z</th><th data-i="a.th.el">Element</th><th data-i="a.th.st">Status</th><th class="n" data-i="a.th.pos">Position</th><th class="n" style="text-transform:none">σ</th><th class="n">FoM</th></tr></thead><tbody></tbody></table></div></details>
+      </div>
+    </div>
+  </div>
+
+  <div class="fin">
+    <details class="carte avert" style="margin-top:12px">
+      <summary data-i="n.num">What to expect</summary>
+      <p class="leg" style="margin:8px 0 6px"><span class="tampon t-reel" data-i="s.real">real figures</span> <span data-i="a.exp.1">From the map alone, the first name was within ±4 on <b>5 of 12</b> published figures never seen before. It fails when isotope lines are counted as elements, or when a dense band splits.</span></p>
+      <p class="leg" style="margin-bottom:6px"><span class="tampon t-reel" data-i="s.real">real figures</span> <span data-i="a.exp.2">With labels, <b>17 names</b> were marked guaranteed on five figures and <b>none was wrong</b>. The sample is small: this cannot exclude an error rate below 45 %.</span></p>
+      <p class="leg" style="margin:0"><span class="tampon t-simule" data-i="s.sim">simulated maps</span> <span data-i="a.exp.3">A guaranteed name was wrong on <b>0 of 1003</b> maps with two labels and on <b>10 of 1017</b> with one. A label is assumed to be true.</span></p>
+    </details>
+
+    <details class="carte tri" style="margin-top:12px">
+      <summary data-i="a.data.h">We are looking for detector data</summary>
+      <p class="leg" style="margin:8px 0 0" data-i="a.data.p">Real ΔE–E maps from your telescopes help us test Cordeau where it has never been tested. Conditions: open data, shareable under the MIT licence, under 500 MB. The improvements your data lead to are integrated into the project. See “Call for data” on the overview page.</p>
+    </details>
+  </div>
+</main>
+<script src="../i18n.js?v=20261211152645"></script>
+<script src="i18n-app.js?v=20261211152645"></script>
+<script src="app.js?v=20261211152645"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+ "nom": "mugast2023_fig6",
+ "source": "V. Girard-Alcindor et al., arXiv:2310.10681, Fig. 6 (right): MUST2 DSSD (300 µm) versus CsI. Figure distributed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); digitised from the vector figure (bin positions; counts recovered from the colour levels) — changes: converted to a list of bins.",
+ "licence": "CC BY 4.0",
+ "annonce": {
+  "type": "SiCsI",
+  "d1": 300,
+  "d2": null,
+  "faisceau": null
+ },
+ "pas_pixel": [
+  0.07999510229083191,
+  0.08003729361215008
+ ],
+ "etiquettes": [
+  {
+   "etiquette": "H",
+   "Z": 1,
+   "x": 5.8796,
+   "y": 2.8413
+  },
+  {
+   "etiquette": "He",
+   "Z": 2,
+   "x": 39.9576,
+   "y": 8.3639
+  }
+ ]
+}

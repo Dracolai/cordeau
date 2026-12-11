@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+docs/app/moteur.zip
+*_dee_id/
+docs/exemples/
+exemples_temporaires/

@@ -1,0 +1,1154 @@
+{
+ "source": "resultats/e5/test_aveugle4.json (gel 11ad9708…), carte e5_chakra2019_fig19_sisi",
+ "sha_cases": "2fd621415be3683c1e5c90921e5da0a99d98d5f048ed6edd811d6cab321e88ed",
+ "sha_chaine": {
+  "lignes_identifiees.csv": "d8685127d41eb3df8388c8b559046fdb4d38523457ec9bebb4590c68ac84cd4a",
+  "resultats.json": "ada081a92b42e054ffb14cfc79bf6e69ed0bf03bc9341500467bdb093f36b326",
+  "identification_par_case.csv": "25498d0e9b9dd30731761fa208c7dfd661971cd05bd1a08586fcad969ff5d41d"
+ },
+ "pics": 10,
+ "une": {
+  "Li": {
+   "nommees": 8,
+   "sures": 0,
+   "notees": [
+    [
+     4,
+     false
+    ],
+    [
+     5,
+     false
+    ],
+    [
+     6,
+     false
+    ],
+    [
+     7,
+     false
+    ],
+    [
+     8,
+     false
+    ],
+    [
+     9,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Be": {
+   "nommees": 8,
+   "sures": 0,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     5,
+     false
+    ],
+    [
+     6,
+     false
+    ],
+    [
+     7,
+     false
+    ],
+    [
+     8,
+     false
+    ],
+    [
+     9,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "B": {
+   "nommees": 8,
+   "sures": 2,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     true
+    ],
+    [
+     6,
+     false
+    ],
+    [
+     7,
+     false
+    ],
+    [
+     8,
+     false
+    ],
+    [
+     9,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "C": {
+   "nommees": 8,
+   "sures": 0,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ],
+    [
+     5,
+     false
+    ],
+    [
+     7,
+     false
+    ],
+    [
+     8,
+     false
+    ],
+    [
+     9,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "N": {
+   "nommees": 8,
+   "sures": 0,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ],
+    [
+     5,
+     false
+    ],
+    [
+     6,
+     false
+    ],
+    [
+     8,
+     false
+    ],
+    [
+     9,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "O": {
+   "nommees": 8,
+   "sures": 0,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ],
+    [
+     5,
+     false
+    ],
+    [
+     6,
+     false
+    ],
+    [
+     7,
+     false
+    ],
+    [
+     9,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "F": {
+   "nommees": 8,
+   "sures": 0,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ],
+    [
+     5,
+     false
+    ],
+    [
+     6,
+     false
+    ],
+    [
+     7,
+     false
+    ],
+    [
+     8,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Ne": {
+   "nommees": 9,
+   "sures": 0,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ],
+    [
+     5,
+     false
+    ],
+    [
+     6,
+     false
+    ],
+    [
+     7,
+     false
+    ],
+    [
+     8,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  }
+ },
+ "deux": {
+  "Li+Be": {
+   "compatible": true,
+   "nommees": 8,
+   "sures": 1,
+   "notees": [
+    [
+     5,
+     true
+    ],
+    [
+     6,
+     false
+    ],
+    [
+     7,
+     false
+    ],
+    [
+     8,
+     false
+    ],
+    [
+     9,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Li+B": {
+   "compatible": true,
+   "nommees": 8,
+   "sures": 1,
+   "notees": [
+    [
+     4,
+     true
+    ],
+    [
+     6,
+     false
+    ],
+    [
+     7,
+     false
+    ],
+    [
+     8,
+     false
+    ],
+    [
+     9,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Li+C": {
+   "compatible": true,
+   "nommees": 8,
+   "sures": 2,
+   "notees": [
+    [
+     4,
+     true
+    ],
+    [
+     5,
+     true
+    ],
+    [
+     7,
+     false
+    ],
+    [
+     8,
+     false
+    ],
+    [
+     9,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Li+N": {
+   "compatible": true,
+   "nommees": 8,
+   "sures": 3,
+   "notees": [
+    [
+     4,
+     true
+    ],
+    [
+     5,
+     true
+    ],
+    [
+     6,
+     true
+    ],
+    [
+     8,
+     false
+    ],
+    [
+     9,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Li+O": {
+   "compatible": true,
+   "nommees": 8,
+   "sures": 4,
+   "notees": [
+    [
+     4,
+     true
+    ],
+    [
+     5,
+     true
+    ],
+    [
+     6,
+     true
+    ],
+    [
+     7,
+     true
+    ],
+    [
+     9,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Li+F": {
+   "compatible": true,
+   "nommees": 8,
+   "sures": 5,
+   "notees": [
+    [
+     4,
+     true
+    ],
+    [
+     5,
+     true
+    ],
+    [
+     6,
+     true
+    ],
+    [
+     7,
+     true
+    ],
+    [
+     8,
+     true
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Li+Ne": {
+   "compatible": true,
+   "nommees": 10,
+   "sures": 5,
+   "notees": [
+    [
+     4,
+     true
+    ],
+    [
+     5,
+     true
+    ],
+    [
+     6,
+     true
+    ],
+    [
+     7,
+     true
+    ],
+    [
+     8,
+     true
+    ],
+    [
+     9,
+     false
+    ]
+   ]
+  },
+  "Be+B": {
+   "compatible": true,
+   "nommees": 8,
+   "sures": 0,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     6,
+     false
+    ],
+    [
+     7,
+     false
+    ],
+    [
+     8,
+     false
+    ],
+    [
+     9,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Be+C": {
+   "compatible": true,
+   "nommees": 8,
+   "sures": 1,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     5,
+     true
+    ],
+    [
+     7,
+     false
+    ],
+    [
+     8,
+     false
+    ],
+    [
+     9,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Be+N": {
+   "compatible": true,
+   "nommees": 8,
+   "sures": 2,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     5,
+     true
+    ],
+    [
+     6,
+     true
+    ],
+    [
+     8,
+     false
+    ],
+    [
+     9,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Be+O": {
+   "compatible": true,
+   "nommees": 8,
+   "sures": 3,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     5,
+     true
+    ],
+    [
+     6,
+     true
+    ],
+    [
+     7,
+     true
+    ],
+    [
+     9,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Be+F": {
+   "compatible": true,
+   "nommees": 8,
+   "sures": 4,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     5,
+     true
+    ],
+    [
+     6,
+     true
+    ],
+    [
+     7,
+     true
+    ],
+    [
+     8,
+     true
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "Be+Ne": {
+   "compatible": true,
+   "nommees": 10,
+   "sures": 4,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     5,
+     true
+    ],
+    [
+     6,
+     true
+    ],
+    [
+     7,
+     true
+    ],
+    [
+     8,
+     true
+    ],
+    [
+     9,
+     false
+    ]
+   ]
+  },
+  "B+C": {
+   "compatible": true,
+   "nommees": 8,
+   "sures": 0,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ],
+    [
+     7,
+     false
+    ],
+    [
+     8,
+     false
+    ],
+    [
+     9,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "B+N": {
+   "compatible": true,
+   "nommees": 8,
+   "sures": 1,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ],
+    [
+     6,
+     true
+    ],
+    [
+     8,
+     false
+    ],
+    [
+     9,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "B+O": {
+   "compatible": true,
+   "nommees": 8,
+   "sures": 2,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ],
+    [
+     6,
+     true
+    ],
+    [
+     7,
+     true
+    ],
+    [
+     9,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "B+F": {
+   "compatible": true,
+   "nommees": 8,
+   "sures": 3,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ],
+    [
+     6,
+     true
+    ],
+    [
+     7,
+     true
+    ],
+    [
+     8,
+     true
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "B+Ne": {
+   "compatible": true,
+   "nommees": 10,
+   "sures": 3,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ],
+    [
+     6,
+     true
+    ],
+    [
+     7,
+     true
+    ],
+    [
+     8,
+     true
+    ],
+    [
+     9,
+     false
+    ]
+   ]
+  },
+  "C+N": {
+   "compatible": true,
+   "nommees": 8,
+   "sures": 0,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ],
+    [
+     5,
+     false
+    ],
+    [
+     8,
+     false
+    ],
+    [
+     9,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "C+O": {
+   "compatible": true,
+   "nommees": 8,
+   "sures": 1,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ],
+    [
+     5,
+     false
+    ],
+    [
+     7,
+     true
+    ],
+    [
+     9,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "C+F": {
+   "compatible": true,
+   "nommees": 8,
+   "sures": 2,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ],
+    [
+     5,
+     false
+    ],
+    [
+     7,
+     true
+    ],
+    [
+     8,
+     true
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "C+Ne": {
+   "compatible": true,
+   "nommees": 10,
+   "sures": 2,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ],
+    [
+     5,
+     false
+    ],
+    [
+     7,
+     true
+    ],
+    [
+     8,
+     true
+    ],
+    [
+     9,
+     false
+    ]
+   ]
+  },
+  "N+O": {
+   "compatible": true,
+   "nommees": 8,
+   "sures": 0,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ],
+    [
+     5,
+     false
+    ],
+    [
+     6,
+     false
+    ],
+    [
+     9,
+     false
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "N+F": {
+   "compatible": true,
+   "nommees": 8,
+   "sures": 1,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ],
+    [
+     5,
+     false
+    ],
+    [
+     6,
+     false
+    ],
+    [
+     8,
+     true
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "N+Ne": {
+   "compatible": true,
+   "nommees": 10,
+   "sures": 1,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ],
+    [
+     5,
+     false
+    ],
+    [
+     6,
+     false
+    ],
+    [
+     8,
+     true
+    ],
+    [
+     9,
+     false
+    ]
+   ]
+  },
+  "O+F": {
+   "compatible": true,
+   "nommees": 8,
+   "sures": 1,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ],
+    [
+     5,
+     false
+    ],
+    [
+     6,
+     false
+    ],
+    [
+     7,
+     true
+    ],
+    [
+     null,
+     false
+    ]
+   ]
+  },
+  "O+Ne": {
+   "compatible": true,
+   "nommees": 10,
+   "sures": 1,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ],
+    [
+     5,
+     false
+    ],
+    [
+     6,
+     false
+    ],
+    [
+     7,
+     true
+    ],
+    [
+     9,
+     false
+    ]
+   ]
+  },
+  "F+Ne": {
+   "compatible": true,
+   "nommees": 10,
+   "sures": 0,
+   "notees": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ],
+    [
+     5,
+     false
+    ],
+    [
+     6,
+     false
+    ],
+    [
+     7,
+     false
+    ],
+    [
+     8,
+     false
+    ]
+   ]
+  }
+ }
+}

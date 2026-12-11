@@ -1,0 +1,29 @@
+{
+ "nom": "euclides87",
+ "source": "EUCLIDES telescope 87 (Si 130 µm + 1000 µm), 6Li + 209Bi, LNL: dataset doi:10.57760/sciencedb.j00186.00545 (Science Data Bank, CC BY 4.0), ΔE versus E in channels — the weights are the colour levels of the published spectrum, not integer counts; changes: converted to a list of bins.",
+ "licence": "CC BY 4.0",
+ "annonce": {
+  "type": "SiSi",
+  "d1": 130,
+  "d2": 1000,
+  "faisceau": null
+ },
+ "pas_pixel": [
+  4.0,
+  3.0
+ ],
+ "etiquettes": [
+  {
+   "etiquette": "H",
+   "Z": 1,
+   "x": 182,
+   "y": 184.5
+  },
+  {
+   "etiquette": "Li",
+   "Z": 3,
+   "x": 470,
+   "y": 703.5
+  }
+ ]
+}

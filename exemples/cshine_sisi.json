@@ -1,0 +1,29 @@
+{
+ "nom": "cshine_sisi",
+ "source": "CSHINE (SSDT2), 86Kr + 124Sn at 25 MeV/u, RIBLL1, Lanzhou: dataset doi:10.57760/sciencedb.j00186.00708 (Science Data Bank, CC BY 4.0), Si–Si map (ΔE1 in the 65 µm SSSSD versus ΔE2 in the 1500 µm DSSSD, MeV) — changes: binned into a list of bins.",
+ "licence": "CC BY 4.0",
+ "annonce": {
+  "type": "SiSi",
+  "d1": 65,
+  "d2": 1500,
+  "faisceau": null
+ },
+ "pas_pixel": [
+  0.1,
+  0.1
+ ],
+ "etiquettes": [
+  {
+   "etiquette": "H",
+   "Z": 1,
+   "x": 5.3,
+   "y": 1.85
+  },
+  {
+   "etiquette": "He",
+   "Z": 2,
+   "x": 24.3,
+   "y": 3.45
+  }
+ ]
+}

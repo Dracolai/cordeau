@@ -113,7 +113,8 @@ Sources, licences and the changes made: [`exemples/LICENCES.md`](exemples/LICENC
 - **Frozen engine.** `moteur/` is byte-for-byte the code of archives frozen and hashed before each trial
   ([`moteur/PROVENANCE.md`](moteur/PROVENANCE.md), `moteur/EMPREINTES.sha256`).
 - **Regression test.** `python tests/test_regression.py` replays a public simulated map and compares 61 outputs of the
-  frozen engine with the recorded ones; it runs on every push. The 42 outputs frozen for the paper's fourth blind test
+  frozen engine with the recorded ones; it runs on every push. The outputs are recorded per platform: the engine makes
+  some discrete choices on the last digits of its arithmetic, so another processor can give other counts on the same map. The 42 outputs frozen for the paper's fourth blind test
   are on a map rebuilt from a figure that is not redistributed; they are checked when that map is available.
 - **Failures published.** The numbers above include the failures, and the paper states what was tuned on maps that
   cannot be published.

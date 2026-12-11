@@ -1,6 +1,7 @@
 # Regression test of the frozen engine and of its calling layer, on Linux.
-# The frozen engine settles some exact ties by the last digits of its arithmetic, so Linux and Apple silicon can name one
-# line differently on some labels: each platform has its own recorded outputs (tests/attendu_*_linux.json on Linux).
+# The frozen engine makes some discrete choices (a smoothing level, a peak kept or not) on the last digits of its
+# arithmetic, so another processor can give other counts on the same map: each platform has its own recorded outputs
+# (tests/attendu_*_linux.json on Linux, the others recorded on Apple silicon).
 # It runs on the ARM runners: x86 runners come with Intel or AMD processors of several generations, which give different
 # last digits, and so different names on exact ties, from one run to the next.
 # "Run workflow" with record = true re-records the Linux outputs and offers them as an artifact.

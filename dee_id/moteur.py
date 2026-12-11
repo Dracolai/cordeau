@@ -24,7 +24,11 @@ import subprocess
 import numpy as np
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-MOTEUR = os.path.join(os.path.dirname(ICI), 'moteur')
+_DEPOT = os.path.dirname(ICI)
+if os.path.isdir(os.path.join(_DEPOT, 'moteur')):           # copie du dépôt : moteur/, docs/ et exemples/ sont à côté de dee_id/
+    MOTEUR, SITE, EXEMPLES = (os.path.join(_DEPOT, d) for d in ('moteur', 'docs', 'exemples'))
+else:                                                         # paquet installé (pip install cordeau) : ils sont rangés dans dee_id/
+    MOTEUR, SITE, EXEMPLES = (os.path.join(ICI, d) for d in ('_moteur', '_site', '_exemples'))
 LARGEUR_Z0 = 4                                   # largeur déclarée autour du premier nom (v12)
 SEUIL_SUR_1 = 28.0                               # v13 bis : marge minimale d'un nom « sûr »
 S_LIGNE, S_Z, S_COMPAT = 8.0, 20.0, 10.0         # v14 : marge de ligne, marge en Z, surcoût de compatibilité

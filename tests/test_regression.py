@@ -17,6 +17,36 @@ from dee_id import moteur as M
 CARTES = [('simu_sisi_a', os.path.join(D, 'exemples'), 'attendu_simu_sisi_a.json'),
           ('chakra2019_fig19', os.environ.get('CORDEAU_CARTES_INTERNES', ''), 'attendu_chakra.json')]
 echecs = []; sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()
+RTOL = 1e-3                                                  # tolérance relative des nombres quand les empreintes binaires diffèrent
+
+
+def lit_csv(f):
+    import csv
+    return list(csv.reader(open(f, encoding='utf-8')))
+
+
+def contenu(r):
+    """Contenu des sorties de la chaîne, comparable d'une machine à l'autre : les noms (Z, élément, A) à l'identique, les
+    nombres à RTOL près. Les empreintes binaires, elles, changent avec les derniers chiffres de l'arithmétique."""
+    L = lit_csv(os.path.join(r, 'lignes_identifiees.csv')); C = lit_csv(os.path.join(r, 'identification_par_case.csv'))
+    t = C[0]; iz, ia = t.index('Z'), t.index('A'); nums = [k for k, c in enumerate(t) if c not in ('Z', 'element', 'A', 'probabilite')]
+    noms = hashlib.sha256('\n'.join(r_[iz] + ',' + r_[ia] for r_ in C[1:]).encode()).hexdigest()
+    sommes = [float(np.sum([float(r_[k]) for r_ in C[1:] if r_[k] not in ('', 'nan')])) for k in nums]
+    return dict(lignes=L, resultats=json.load(open(os.path.join(r, 'resultats.json'))), cases=dict(n=len(C) - 1, noms=noms, sommes=sommes))
+
+
+def proche(a, b):
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(proche(a[k], b[k]) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(proche(x, y) for x, y in zip(a, b))
+    try:
+        x, y = float(a), float(b)
+        if isinstance(a, bool) or isinstance(b, bool) or (isinstance(a, str) and not a.replace('.', '', 1).replace('-', '', 1).replace('e', '', 1).isdigit()):
+            return a == b
+        return (np.isnan(x) and np.isnan(y)) or abs(x - y) <= RTOL * max(abs(x), abs(y)) + 1e-9
+    except (TypeError, ValueError):
+        return a == b
 
 
 def verifie(quoi, obtenu, attendu):
@@ -33,6 +63,7 @@ def sorties(carte, dossier, nom):
     o = dict(sha_cases=sha(os.path.join(T, 'donnees', 'simulation', nom + '.csv')), etat=M.lit(T, nom)[0])
     r = os.path.join(T, 'resultats', 'references', 'simulation', nom)
     o['sha_chaine'] = {f: sha(os.path.join(r, f)) for f in ('lignes_identifiees.csv', 'resultats.json', 'identification_par_case.csv')}
+    o['contenu'] = contenu(r)
     c, c2 = M.redresse(T, nom); E = F['etiquettes']; pos = [M.position(c2, c2.u, e['x'], e['y']) for e in E]; o['pics'] = len(c2.mus)
 
     def note(L, i):
@@ -64,8 +95,17 @@ for carte, dossier, fichier in CARTES:
     print(f'-- {carte}'); A = json.load(open(os.path.join(D, 'tests', fichier)))
     nom = 'e5_chakra2019_fig19_sisi' if carte == 'chakra2019_fig19' else 'test_' + carte; o = sorties(carte, dossier, nom)
     verifie('mise en cases', o['sha_cases'], A['sha_cases']); verifie('chaîne : état', o['etat'], 'ok')
-    for f in o['sha_chaine']:
-        verifie('chaîne : ' + f, o['sha_chaine'][f], A['sha_chaine'][f])
+    if all(o['sha_chaine'][f] == A['sha_chaine'][f] for f in o['sha_chaine']):
+        verifie('chaîne : sorties identiques octet pour octet', True, True)
+    elif 'contenu' in A:                                     # autre machine : mêmes noms, mêmes nombres aux arrondis près
+        print('     (empreintes binaires différentes : comparaison du contenu, noms à l\'identique, nombres à %g près)' % RTOL)
+        verifie('chaîne : lignes identifiées', proche(o['contenu']['lignes'], A['contenu']['lignes']), True)
+        verifie('chaîne : resultats.json', proche(o['contenu']['resultats'], A['contenu']['resultats']), True)
+        verifie('chaîne : noms de chaque case', [o['contenu']['cases']['n'], o['contenu']['cases']['noms']], [A['contenu']['cases']['n'], A['contenu']['cases']['noms']])
+        verifie('chaîne : grandeurs par case', proche(o['contenu']['cases']['sommes'], A['contenu']['cases']['sommes']), True)
+    else:
+        for f in o['sha_chaine']:
+            verifie('chaîne : ' + f, o['sha_chaine'][f], A['sha_chaine'][f])
     verifie('pics du redressement complet', o['pics'], A['pics'])
     for k in A['une']:
         verifie(f'une étiquette ({k})', o['une'].get(k), A['une'][k])

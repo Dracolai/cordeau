@@ -1,114 +1,153 @@
-# Cordeau — ΔE–E map reader
+<p align="center">
+  <img src="docs/img/blason.webp" width="96" alt="Academia Valente">
+</p>
 
-*by Antonin Valente (Academia Valente)*
+<h1 align="center">Cordeau</h1>
 
-Cordeau straightens the lines of a ΔE–E particle-identification map **with no grid and no known gain**, and names them.
-From the map alone it proposes a first name, right to within a few units. Give it **one or two labels** (a beam spot,
-a line you recognise) and it counts the other lines from there, flagging each name as *guaranteed* or not.
-(*Cordeau* is the chalk line that masons snap to draw a straight line.)
+<p align="center">
+  <b>One ΔE–E map in. Straight lines, counted charges, and every isotope named on an N–Z chart.</b><br>
+  No hand-drawn grid. No known gain. Two labels.
+</p>
 
-This repository holds the frozen engine of the paper, a small calling layer, a command line, an app, and the site.
-The site and the app are available in English, French, Italian, Russian, Chinese, Japanese and Korean.
+<p align="center">
+  <a href="https://dracolai.github.io/cordeau/app/"><img alt="Open the app" src="https://img.shields.io/badge/open%20the%20app-in%20your%20browser-e5b84b?style=for-the-badge"></a>
+  <a href="https://dracolai.github.io/cordeau/"><img alt="Site" src="https://img.shields.io/badge/site-7%20languages-1f4e79?style=for-the-badge"></a>
+</p>
 
-> A. Valente, *Straightening ΔE–E maps with no grid and no known gain: what one map fixes of its charges, and what one
-> or two labels add.* Preprint in preparation.
+<p align="center">
+  <a href="https://github.com/Dracolai/cordeau/actions/workflows/tests.yml"><img alt="Regression test" src="https://github.com/Dracolai/cordeau/actions/workflows/tests.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-2e7d4f"></a>
+  <img alt="Python ≥ 3.10" src="https://img.shields.io/badge/python-%E2%89%A5%203.10-21918c">
+  <img alt="DOI pending" src="https://img.shields.io/badge/DOI-pending-lightgrey">
+</p>
 
-## Try it
+<p align="center">
+  <a href="https://dracolai.github.io/cordeau/app/"><img src="docs/img/app.png" width="100%" alt="The Cordeau app reading a CSHINE Si–Si map: straightened map with named nuclei, toolbar, N–Z chart"></a>
+</p>
 
+---
+
+In a ΔE–E telescope every element draws one curved line, and every isotope a thinner line inside it. Reading such a
+map usually means drawing an identification grid by hand, telescope by telescope. **Cordeau reads the map itself.**
+
+| | |
+|---|---|
+| 📐 **Straightens** | It follows the ridges, fits the single curve shared by all the lines, and unbends the whole map. Every line becomes a flat band. No grid, no gain, no calibration needed. |
+| 🔢 **Counts the charges** | Click one or two lines you know. From there it counts the others, and marks a name *sure* only when its margin is large enough; otherwise it abstains on that line. |
+| ⚛️ **Names the isotopes** | Inside each charge it fits the isotope peaks, names them from the most intense and the valley of stability, and lays every nucleus out on an N–Z chart. |
+| ✏️ **You keep the last word** | Any name can be corrected by hand, isotope by isotope. A small toolbar zooms on a selection and moves the map, so that a label lands on the right line. |
+
+<table>
+<tr>
+<td width="50%"><img src="docs/img/carte_finale.png" alt="Final map: each cell of the map in the colour of its nucleus"><br><sub><b>Final map</b> — every cell in the colour of its nucleus (synthetic map of principle, H to Ne).</sub></td>
+<td width="50%"><img src="docs/img/carte_nz.png" alt="N–Z chart of the nuclei named on the map of principle"><br><sub><b>N–Z chart</b> — anchors ringed, nuclei expected from their neighbours dashed.</sub></td>
+</tr>
+</table>
+
+<p align="center"><img src="docs/img/pics.png" width="100%" alt="Isotope peaks fitted inside each charge of the CSHINE Si–Si map"><br>
+<sub><b>Peaks in each charge</b> — the projection of each charge, its fitted peaks and their names (CSHINE Si–Si, ⁸⁶Kr+¹²⁴Sn, open data).</sub></p>
+
+## Get started
+
+**In your browser, nothing to install** — [open the app](https://dracolai.github.io/cordeau/app/), pick one of the ten
+test maps or drop your own file. The engine runs inside the page: the map never leaves your computer.
+
+**On your machine** — a reading takes about 20 seconds instead of a minute.
+
+```bash
+pip install git+https://github.com/Dracolai/cordeau
+cordeau app                      # opens the same app, computed locally
 ```
-pip install -r requirements.txt
-python -m dee_id app
+
+**From the command line**
+
+```bash
+cordeau lit map.csv --type SiSi --d1 65 --d2 1500 \
+    --etiquette 5.3,1.85,1 --etiquette 24.3,3.45,2     # a label is x,y,Z
+cordeau lot maps/*.csv --type SiSi --d1 300 --d2 500 --sortie results   # a batch, with a summary table
 ```
 
-The app opens in your browser; the computation runs on your machine. Pick one of the ten test maps: five real ones rebuilt from published figures or open data (FAZIA ¹²C+¹²C;
-MUGAST; CSHINE Si–Si and Si–CsI; EUCLIDES — sources and licences in `exemples/LICENCES.md`), four simulated ones and a synthetic map of principle. Read it, switch to the straightened view, then click a
-line and say which element it is. With two labels every nucleus is named and laid out on an N–Z chart. Drop several files at once
-to read them as a batch and download a summary table.
+A map is a text file with columns `x, y, counts` (residual energy, energy loss, any units); two columns, one line per
+event, also work.
 
-The same app also runs with nothing installed, on the project site: there the engine runs inside the page (Pyodide),
-so the map never leaves your computer. A reading takes about 20 seconds locally and about a minute in the browser.
-The two readings can differ. The browser's arithmetic differs from the local one in its last digits, and the frozen reader
-settles some exact ties by them. The local install is the reference: it reproduces the frozen outputs.
-
-## Command line and Python
-
-```
-python -m dee_id lit exemples/cshine_sisi.csv --type SiSi --d1 65 --d2 1500 \
-    --etiquette 5.3,1.85,1 --etiquette 24.3,3.45,2
-```
-
-Several maps in one go, with a summary table (`resume.csv`):
-
-```
-python -m dee_id lot maps/*.csv --type SiSi --d1 300 --d2 500 --sortie results
-```
-
-A map is a text file with columns `x, y, counts` (residual energy, energy loss; any units). A label is `x,y,Z`:
-a point of the map and the charge of the line it sits on.
+**From Python**
 
 ```python
 from dee_id import moteur
-r = moteur.identifie(x, y, counts, annonce=dict(type='SiSi', d1=300, d2=500), etiquettes=[(x1, y1, 6)])
-r['chaine']['Z0']          # first name from the map alone (declared width: ±4)
-r['comptage']['lignes']    # counted names; 'sur' is the "guaranteed" flag
-r['controle']['resume']    # control values: line width, separation, straightness
+r = moteur.identifie(x, y, counts, annonce=dict(type='SiSi', d1=300, d2=500), etiquettes=[(x1, y1, 2), (x2, y2, 8)])
+r['chaine']['Z0']           # first charge from the map alone (declared width ±4)
+r['comptage']['lignes']     # counted charges; 'sur' marks a sure name
+r['isotopes']['lignes']     # every nucleus: Z, A, counts, how it was named
 ```
 
-## Control plots
-
-Once a map is straightened, the app shows four control plots and their values: the projection of the straightened
-coordinate with a Gaussian fit on each line, the width σ of each line in charge units, the separation of neighbouring
-lines (figure of merit, FoM), and the straightness of each line along the map. The fits describe the core of each peak;
-tails are not modelled.
-
-## Call for data
-
-Cordeau was judged on few real maps. We are looking for real ΔE–E maps from any telescope. Conditions: the data are
-open and shareable under the MIT licence, and weigh less than 500 MB. Open an issue to propose data; the improvements
-they lead to are integrated into the project, and the contribution is credited.
+From a clone of the repository, `pip install -r requirements.txt` then `python -m dee_id app` does the same with the
+exact library versions of the regression test.
 
 ## What to expect
 
-| question | simulated maps | real published figures |
+| | simulated maps | real published maps |
 |---|---|---|
-| first name within ±4, no label | about 97 % (two series fixed in advance) | 5 of 12 (95 % interval 19–68 %) |
-| first name exactly right, no label | about 30 % | not the claim: use a label |
-| a guaranteed name is wrong, two labels | 0 of 1003 maps | 0 of 17 names (one or two labels), small sample |
-| a guaranteed name is wrong, one label | 10 of 1017 maps | counted with the line above |
+| first charge within ±4, no label | 97.7 % of 349 maps fixed in advance | 5 of 12 unseen figures |
+| a *sure* name is wrong, two labels | 0 of 1003 maps | 0 of 17 sure labels on five unseen maps (one or two labels) |
+| a *sure* name is wrong, one label | 10 of 1017 maps | — |
+| isotope masses right (rules, no guarantee) | 361 of 396 up to boron, on 40 maps already seen | 42/44 on the map of principle; 8/9 and 7/7 on Dudouet 2013; 5/5, 3/5 and 4/8 on KRATTA; 3/3 on MUGAST |
 
-It fails today when a map resolves isotopes (isotope lines can be counted as elements) and when one element makes a very
-dense band (the band can split). A label is assumed to be true. Guarantees concern element names only. With two labels, the app applies
-a two-step procedure. Charges first: they are counted in succession from the labels, with no charge missing in between, and every peak of the
-projection is attached to its charge. Isotopes next: in each charge, the projection is fitted with one peak per isotope (Gaussians, or Gaussians
-with a tail when the fit error is lower); the most intense peak is the most stable isotope, and the others are placed from it on the nuclei that
-exist. At equal spacing, the reading whose counts lie closest to the valley (N = Z up to neon) is preferred, and a nucleus whose
-neighbours on the chart are populated is searched again. Every line gets a name, shown on an N–Z chart. On 40 simulated maps already
-seen, 1065 of 1085 lines got the right charge and 361 of 396 nuclei up to boron the right mass. The masses are assigned by these rules;
-the procedure carries no guarantee.
+The simulated results assume exact labels and the author's own generator. The map alone often fails on real figures
+when isotope lines are counted as elements: use a label. The isotope step is a rule-based procedure, tuned on maps
+already seen; it has no pre-specified trial yet, and every name stays editable.
 
-You keep the last word: every name can be corrected by hand, isotope by isotope (click a nucleus on the N–Z chart, a peak of a charge,
-or a line of the map, and give its mass); "search further" tries every existing nucleus in a charge where a peak was missed; a small
-toolbar on the map zooms on a selection and moves the map.
+## Ten test maps
+
+| | |
+|---|---|
+| **Real, open (CC BY 4.0)** | FAZIA ¹²C+¹²C (Guo 2026) · MUGAST (Girard-Alcindor 2023) · CSHINE Si–Si and Si–CsI, ⁸⁶Kr+¹²⁴Sn · EUCLIDES, ⁶Li+²⁰⁹Bi |
+| **Synthetic** | a map of principle, H to Ne, every isotope populated |
+| **Simulated** | four maps from the frozen generator, one of them with resolved isotopes |
+
+Sources, licences and the changes made: [`exemples/LICENCES.md`](exemples/LICENCES.md).
 
 ## Why you can check it
 
-- `moteur/` is byte-for-byte the code of archives that were frozen and hashed before each trial
+- **Frozen engine.** `moteur/` is byte-for-byte the code of archives frozen and hashed before each trial
   ([`moteur/PROVENANCE.md`](moteur/PROVENANCE.md), `moteur/EMPREINTES.sha256`).
-- `python tests/test_regression.py` replays a public simulated map and compares 61 outputs of the frozen engine with the
-  recorded ones. The 42 outputs frozen for the paper's fourth blind test are on a map rebuilt from a published figure that is
-  not redistributed; they are checked when that map is available (`CORDEAU_CARTES_INTERNES`).
+- **Regression test.** `python tests/test_regression.py` replays a public simulated map and compares 61 outputs of the
+  frozen engine with the recorded ones; it runs on every push. The 42 outputs frozen for the paper's fourth blind test
+  are on a map rebuilt from a figure that is not redistributed; they are checked when that map is available.
+- **Failures published.** The numbers above include the failures, and the paper states what was tuned on maps that
+  cannot be published.
 
-## Layout
+## Call for data and collaborations
+
+Cordeau was judged on few real maps. If you have real ΔE–E maps from any telescope, open and shareable, under 500 MB,
+[open an issue](https://github.com/Dracolai/cordeau/issues/new): the improvements they lead to go into the project, and
+your contribution is credited. For a presentation of this work, a seminar or a collaboration, get in touch through
+[valenteanalysis.com](https://valenteanalysis.com).
+
+## Why “Cordeau”
+
+A *cordeau* is the mason's line, pulled taut between two stakes to draw a straight line; *tiré au cordeau* means
+perfectly straight. Your two labels are the stakes. [The story of the name](https://dracolai.github.io/cordeau/histoire.html).
+
+## Citation and licence
+
+> A. Valente, *Cordeau: reading ΔE–E maps with no grid and no known gain — charges counted from two labels, isotopes
+> named on an N–Z chart.* Preprint in preparation. Software: Cordeau 0.2.0, https://github.com/Dracolai/cordeau.
+
+Please cite with [`CITATION.cff`](CITATION.cff). Code under the [MIT licence](LICENSE); the real test maps keep their
+CC BY 4.0 licence and must be cited as given in `exemples/LICENCES.md`.
+
+<details>
+<summary>Layout of the repository</summary>
 
 | folder | content |
 |---|---|
 | `moteur/` | the frozen engine (comments in French, as frozen) |
-| `dee_id/` | calling layer, command line, local app server |
+| `dee_id/` | calling layer, isotope procedure (`auteur.py`), command line, local app server |
 | `docs/` | the site and the app (GitHub Pages) |
-| `exemples/` | the ten test maps, with their labels, sources and licences (`LICENCES.md`) |
+| `exemples/` | the ten test maps, with their labels, sources and licences |
 | `tests/` | the regression test and its expected values |
+| `outils/` | site builder, map-of-principle generator |
 
-## Licence and citation
+</details>
 
-Code under the MIT licence (see `LICENSE`). Please cite with `CITATION.cff`. The real test maps keep their own licence
-(CC BY 4.0) and must be cited as given in `exemples/LICENCES.md`.
+<p align="center"><sub>by Antonin Valente · Academia Valente · <a href="https://dracolai.github.io/cordeau/">dracolai.github.io/cordeau</a></sub></p>

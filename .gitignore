@@ -5,3 +5,6 @@ docs/app/moteur.zip
 *_dee_id/
 docs/exemples/
 exemples_temporaires/
+build/
+dist/
+*.egg-info/

@@ -1,5 +1,6 @@
 """Ligne de commande.
 
+    cordeau lit carte.csv   (ou : python -m dee_id lit …)
     python -m dee_id lit carte.csv --type SiSi --d1 300 --d2 500 [--etiquette x,y,Z ...] [--sortie dossier]
     python -m dee_id lot cartes/*.csv --type SiSi --d1 300 --d2 500 [--sortie dossier]
     python -m dee_id app [--port 8765]
@@ -11,20 +12,21 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from . import moteur as M
 
 DEPOT = os.path.dirname(M.ICI)
-SITE = os.path.join(DEPOT, 'docs')
+SITE, EXEMPLES = M.SITE, M.EXEMPLES
 
 
 def archive_moteur():
     """Le moteur et la couche d'appel en une archive, pour le calcul dans le navigateur (même contenu que le dépôt)."""
     b = io.BytesIO()
     with zipfile.ZipFile(b, 'w', zipfile.ZIP_DEFLATED) as z:
-        for base in ('moteur', 'dee_id'):
-            for d, _, fs in os.walk(os.path.join(DEPOT, base)):
-                if '__pycache__' in d:
+        for base, nom in ((M.MOTEUR, 'moteur'), (M.ICI, 'dee_id')):
+            for d, _, fs in os.walk(base):
+                rel = os.path.relpath(d, base)
+                if '__pycache__' in d or rel.split(os.sep)[0] in ('_moteur', '_site', '_exemples'):
                     continue
                 for f in sorted(fs):
                     if f.endswith(('.py', '.npz', '.sha256', '.md')):
-                        p = os.path.join(d, f); z.write(p, os.path.relpath(p, DEPOT))
+                        p = os.path.join(d, f); z.write(p, os.path.join(nom, os.path.relpath(p, base)))
     return b.getvalue()
 
 
@@ -76,7 +78,7 @@ class Service(SimpleHTTPRequestHandler):
         if p.startswith('/temporaires/'):                      # cartes non redistribuables : servies en local seulement, jamais copiées dans le site
             base, rel = os.path.join(DEPOT, 'exemples_temporaires'), p[len('/temporaires/'):]
         else:
-            base, rel = (os.path.join(DEPOT, 'exemples'), p[len('/exemples/'):]) if p.startswith('/exemples/') else (SITE, p.lstrip('/'))
+            base, rel = (EXEMPLES, p[len('/exemples/'):]) if p.startswith('/exemples/') else (SITE, p.lstrip('/'))
         f = os.path.normpath(os.path.join(base, rel))
         return f if f.startswith(base) else base
 
@@ -138,8 +140,8 @@ def commande_app(a):
     return 0
 
 
-if __name__ == '__main__':
-    p = argparse.ArgumentParser(prog='python -m dee_id', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+def main():
+    p = argparse.ArgumentParser(prog='cordeau', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = p.add_subparsers(dest='commande', required=True)
     l = sp.add_parser('lit'); l.add_argument('carte'); l.add_argument('--type', choices=('SiSi', 'SiCsI'), default='SiSi')
     l.add_argument('--d1', type=float, default=300.0); l.add_argument('--d2', type=float, default=500.0)
@@ -152,3 +154,7 @@ if __name__ == '__main__':
     s.add_argument('--navigateur', action='store_true', help='essai : le calcul se fait dans le navigateur (Pyodide), comme sur le site')
     s.set_defaults(f=commande_app)
     a = p.parse_args(); sys.exit(a.f(a))
+
+
+if __name__ == '__main__':
+    main()

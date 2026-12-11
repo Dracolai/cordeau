@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cordeau"
+version = "0.2.0"
+description = "Reads ΔE–E particle-identification maps: straightens the lines with no grid and no known gain, counts the charges from two labels, names every isotope on an N–Z chart."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Antonin Valente" }]
+keywords = ["nuclear physics", "particle identification", "ΔE–E", "silicon detectors", "CsI(Tl)", "isotopes"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Physics",
+  "Operating System :: OS Independent",
+]
+# Ranges here; the exact versions of requirements.txt reproduce the frozen outputs byte for byte (tests/test_regression.py).
+dependencies = ["numpy>=2.0", "scipy>=1.13", "matplotlib>=3.8", "pillow>=10.0"]
+
+[project.urls]
+Homepage = "https://dracolai.github.io/cordeau/"
+App = "https://dracolai.github.io/cordeau/app/"
+Source = "https://github.com/Dracolai/cordeau"
+Issues = "https://github.com/Dracolai/cordeau/issues"
+
+[project.scripts]
+cordeau = "dee_id.__main__:main"
+
+# The frozen engine (moteur/), the site and app (docs/) and the test maps (exemples/) are shipped inside the package,
+# under dee_id/_moteur, dee_id/_site and dee_id/_exemples. The calling layer finds them there when it is installed.
+[tool.setuptools]
+packages = ["dee_id", "dee_id._moteur", "dee_id._site", "dee_id._exemples"]
+
+[tool.setuptools.package-dir]
+"dee_id._moteur" = "moteur"
+"dee_id._site" = "docs"
+"dee_id._exemples" = "exemples"
+
+[tool.setuptools.package-data]
+"dee_id._moteur" = ["**/*"]
+"dee_id._site" = ["**/*"]
+"dee_id._exemples" = ["*"]
+
+[tool.setuptools.exclude-package-data]
+"dee_id._site" = ["app/moteur.zip", "exemples/*"]

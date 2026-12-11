@@ -14,6 +14,15 @@ import numpy as np
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, D)
 from dee_id import moteur as M
 
+PLATEFORME = 'linux' if sys.platform.startswith('linux') else ''   # le moteur gelé départage certaines égalités par les derniers chiffres : Linux a ses propres attendus
+
+
+def attendu(fichier):
+    """Fichier attendu propre à la plateforme s'il existe (attendu_<carte>_linux.json), sinon celui enregistré sur Apple silicon."""
+    p = os.path.join(D, 'tests', fichier.replace('.json', '_' + PLATEFORME + '.json')) if PLATEFORME else ''
+    return p if p and os.path.exists(p) else os.path.join(D, 'tests', fichier)
+
+
 CARTES = [('simu_sisi_a', os.path.join(D, 'exemples'), 'attendu_simu_sisi_a.json'),
           ('chakra2019_fig19', os.environ.get('CORDEAU_CARTES_INTERNES', ''), 'attendu_chakra.json')]
 echecs = []; sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()
@@ -87,12 +96,13 @@ def sorties(carte, dossier, nom):
 if sys.argv[1:2] == ['--enregistre']:
     carte = sys.argv[2]; dossier, fichier = next((d_, f_) for c_, d_, f_ in CARTES if c_ == carte)
     o = sorties(carte, dossier, 'test_' + carte); o.pop('etat'); o['source'] = f'{carte} (exemples/), enregistré avec le moteur gelé'
+    fichier = fichier.replace('.json', '_' + PLATEFORME + '.json') if PLATEFORME else fichier; o['source'] += ' (' + (PLATEFORME or 'macOS arm64') + ')'
     json.dump(o, open(os.path.join(D, 'tests', fichier), 'w'), indent=1, ensure_ascii=False); print('écrit', fichier); sys.exit(0)
 
 for carte, dossier, fichier in CARTES:
     if not dossier or not os.path.exists(os.path.join(dossier, carte + '.csv')):
         print(f'-- {carte} : carte absente (non redistribuée), vérification sautée'); continue
-    print(f'-- {carte}'); A = json.load(open(os.path.join(D, 'tests', fichier)))
+    fa = attendu(fichier); print(f'-- {carte} (attendu : {os.path.basename(fa)})'); A = json.load(open(fa))
     nom = 'e5_chakra2019_fig19_sisi' if carte == 'chakra2019_fig19' else 'test_' + carte; o = sorties(carte, dossier, nom)
     verifie('mise en cases', o['sha_cases'], A['sha_cases']); verifie('chaîne : état', o['etat'], 'ok')
     if all(o['sha_chaine'][f] == A['sha_chaine'][f] for f in o['sha_chaine']):

@@ -1,21 +1,35 @@
-# Regression test of the frozen engine. It compares hashes of output files that were recorded on Apple silicon
-# (macOS, arm64) with the pinned versions of requirements.txt: on another platform their last digits, and therefore the
-# hashes, can differ. It therefore runs on a macOS arm64 runner.
+# Regression test of the frozen engine and of its calling layer, on Linux.
+# The frozen engine settles some exact ties by the last digits of its arithmetic, so Linux and Apple silicon can name one
+# line differently on some labels: each platform has its own recorded outputs (tests/attendu_*_linux.json on Linux).
+# "Run workflow" with record = true re-records the Linux outputs and offers them as an artifact.
 name: tests
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      record:
+        description: 're-record the Linux expected outputs'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   regression:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - run: python tests/test_regression.py
+      - if: ${{ inputs.record }}
+        run: python tests/test_regression.py --enregistre simu_sisi_a
+      - if: ${{ inputs.record }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: attendus-linux
+          path: tests/attendu_*_linux.json
+      - if: ${{ !inputs.record }}
+        run: python tests/test_regression.py

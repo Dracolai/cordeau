@@ -4,6 +4,16 @@ title: "Cordeau: a ΔE–E map reader. Straightening with no grid and no known g
 version: "0.3.0"
 date-released: 2026-12-11
 license: MIT
+doi: 10.5281/zenodo.25100770
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25100770
+    description: "Cordeau 0.3.0"
+  - type: doi
+    value: 10.5281/zenodo.25100769
+    description: "All versions of Cordeau"
+repository-code: "https://github.com/Dracolai/cordeau"
+url: "https://dracolai.github.io/cordeau/"
 authors:
   - family-names: Valente
     given-names: Antonin

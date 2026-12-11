@@ -18,7 +18,7 @@
   <a href="https://github.com/Dracolai/cordeau/actions/workflows/tests.yml"><img alt="Regression test" src="https://github.com/Dracolai/cordeau/actions/workflows/tests.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-2e7d4f"></a>
   <img alt="Python ≥ 3.10" src="https://img.shields.io/badge/python-%E2%89%A5%203.10-21918c">
-  <img alt="DOI pending" src="https://img.shields.io/badge/DOI-pending-lightgrey">
+  <a href="https://doi.org/10.5281/zenodo.25100769"><img alt="DOI" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25100769.svg"></a>
 </p>
 
 <p align="center">
@@ -132,10 +132,11 @@ perfectly straight. Your two labels are the stakes. [The story of the name](http
 
 ## Citation and licence
 
-> A. Valente, *Cordeau: reading ΔE–E maps with no grid and no known gain — charges counted from two labels, isotopes
-> named on an N–Z chart.* Preprint in preparation. Software: Cordeau 0.3.0, https://github.com/Dracolai/cordeau.
+> A. Valente, *Cordeau: straightening ΔE–E maps without a grid, counting their charges from one or two labels, and naming their isotopes by stated rules.* Preprint in preparation.
+>
+> A. Valente, *Cordeau* 0.3.0 (software), Zenodo, 2026. [doi:10.5281/zenodo.25100770](https://doi.org/10.5281/zenodo.25100770)
 
-Please cite with [`CITATION.cff`](CITATION.cff). Code under the [MIT licence](LICENSE); the real test maps keep their
+Please cite with [`CITATION.cff`](CITATION.cff). The DOI [10.5281/zenodo.25100769](https://doi.org/10.5281/zenodo.25100769) always points to the latest version. Code under the [MIT licence](LICENSE); the real test maps keep their
 CC BY 4.0 licence and must be cited as given in `exemples/LICENCES.md`.
 
 <details>

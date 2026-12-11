@@ -40,12 +40,22 @@ def commande_lit(a):
     if r['etat'] != 'ok':
         print('La chaîne s\'est arrêtée :', r.get('message')); return 1
     c = r['chaine']; print(f"Carte seule : première ligne Z = {c['Z0']} ± {c['largeur']} ; {len(c['lignes'])} lignes lues.")
+    if not E:
+        print("  (estimation de la carte seule : souvent fausse de quelques unités sur les cartes réelles, surtout quand des lignes\n"
+              "   d'isotopes sont comptées comme éléments ; posez une ou deux étiquettes avec --etiquette x,y,Z)")
     k = r['comptage']
     if k['procede']:
         print(f"Avec {k['procede']}" + ('' if k.get('compatible') is not False else ' — ÉTIQUETTES INCOMPATIBLES, aucun nom sûr') + ' :')
         for l in k['lignes']:
             if l['Z'] is not None:
                 print(f"  u = {l['u']:9.2f}   Z = {l['Z']:2d} {l['element'] or '':2s}   {'sûr' if l['sur'] else 'étiquette' if l['balise'] else 'non garanti'}")
+    I = r.get('isotopes')
+    if I and I.get('lignes'):                                # deux étiquettes : chaque noyau, avec sa masse
+        EXP = '⁰¹²³⁴⁵⁶⁷⁸⁹'; nuc = lambda A, el: ''.join(EXP[int(d)] for d in str(A)) + (el or '')
+        print(f"Noyaux nommés (procédé à règles, sans garantie) : {sum(1 for l in I['lignes'] if not l.get('double'))}")
+        for Z in sorted({l['Z'] for l in I['lignes']}):
+            L = [l for l in I['lignes'] if l['Z'] == Z and not l.get('double')]
+            print(f"  Z = {Z:2d}  " + '  '.join(nuc(l['A'], l.get('element')) + (' (main)' if l.get('main') else '') for l in sorted(L, key=lambda l: l['A'])))
     r.pop('carte'); json.dump(r, open(os.path.join(sortie, 'lignes.json'), 'w'), indent=1, ensure_ascii=False)
     print('Sorties :', sortie); return 0
 

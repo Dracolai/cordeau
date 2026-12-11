@@ -28,7 +28,7 @@ STABLE = {1: 1, 2: 4, 3: 7, 4: 9, 5: 11, 6: 12, 7: 14, 8: 16, 9: 19, 10: 20, 11:
 EXISTENT = {1: (1, 2, 3), 2: (3, 4, 6, 8), 3: (6, 7, 8, 9, 11), 4: (7, 9, 10, 11, 12, 14), 5: (8, 10, 11, 12, 13, 14, 15), 6: tuple(range(9, 19)),
             7: tuple(range(12, 22)), 8: tuple(range(13, 23)), 9: tuple(range(17, 25)), 10: tuple(range(17, 26)), 11: tuple(range(20, 29)), 12: tuple(range(20, 30)),
             13: tuple(range(23, 33)), 14: tuple(range(24, 34)), 15: tuple(range(27, 37)), 16: tuple(range(28, 38)), 17: tuple(range(31, 41)), 18: tuple(range(32, 46)),
-            19: tuple(range(35, 45)), 20: tuple(range(36, 46))}
+            19: tuple(range(35, 51)), 20: tuple(range(36, 53))}       # K jusqu'à ⁵⁰K, Ca jusqu'à ⁵²Ca : ⁴⁶Ca et ⁴⁸Ca (stables) compris
 ZMAX = 60
 VALLEE = 1.0                                                  # poids du critère de peuplement dans le choix des noms d'un groupe (0 : règle du pic le plus intense seule)
 LOCAL = True                                                  # redressement local de chaque charge avant sa projection
@@ -37,11 +37,15 @@ LARGEUR_VOISINES = True                                       # reprise d'une ch
 ECHELLES = (1.0, 1.1, 0.9, 1.2, 1.3, 1.4, 1.5, 1.6)           # écartement des isotopes rapporté à celui des tables : 1 d'abord
 
 
+A_EAL = lambda Z: 2.072 * Z + 2.32e-3 * Z ** 2               # masse moyenne le long de la vallée de stabilité (Charity 1998), comme le moteur gelé
+
+
 def noyaux(Z):
-    """Masses possibles pour un élément : les noyaux qui existent (éléments légers), sinon autour de l'isotope le plus stable."""
+    """Masses possibles pour un élément : les noyaux qui existent (éléments légers), sinon une fenêtre qui couvre l'isotope le
+    plus abondant et la masse EAL (au-delà de Z = 20 elles s'écartent : Kr, Z ≥ 45)."""
     if Z in EXISTENT:
         return EXISTENT[Z]
-    a = STABLE.get(Z, 2 * Z); return tuple(range(a - 4, a + 7))
+    a = STABLE.get(Z, 2 * Z); e = int(round(A_EAL(Z))); return tuple(range(min(a, e) - 4, max(a, e) + 7))
 
 
 def densite(t, c):

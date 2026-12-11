@@ -26,13 +26,14 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt
       # Hosted runners vary in processor (Intel or AMD, with or without AVX-512). Fix the arithmetic paths so that every
-      # runner computes the same last digits: one OpenBLAS kernel, one thread, no AVX-512 dispatch in NumPy.
+      # runner computes the same last digits: one OpenBLAS kernel, one thread, and NumPy on its baseline
+      # instructions only (no dispatch to X86_V3, X86_V4 or AVX-512).
       - name: fix the arithmetic paths
         run: |
           lscpu | grep -E 'Model name|Flags' | cut -c1-200
           echo "OPENBLAS_CORETYPE=Haswell" >> $GITHUB_ENV
           echo "OPENBLAS_NUM_THREADS=1" >> $GITHUB_ENV
-          echo "NPY_DISABLE_CPU_FEATURES=$(python -c 'import numpy._core._multiarray_umath as m; print(" ".join(f for f in m.__cpu_dispatch__ if f.startswith("AVX512")))')" >> $GITHUB_ENV
+          echo "NPY_DISABLE_CPU_FEATURES=$(python -c 'import numpy._core._multiarray_umath as m; print(" ".join(m.__cpu_dispatch__))')" >> $GITHUB_ENV
       - run: python -c "import numpy; numpy.show_runtime()"
       - if: ${{ inputs.record }}
         run: python tests/test_regression.py --enregistre simu_sisi_a

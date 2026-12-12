@@ -15,7 +15,7 @@ for page in ('docs/index.html', 'docs/histoire.html', 'docs/app/index.html'):
     f = os.path.join(D, page)
     if os.path.exists(f):
         h = open(f, encoding='utf-8').read()
-        h2 = re.sub(r'((?:src|href)="(?:\.\./)?(?:app\.js|i18n-app\.js|i18n\.js|i18n-histoire\.js|style\.css))(?:\?v=\d+)?"', r'\1?v=' + VERSION_SITE + '"', h)
+        h2 = re.sub(r'((?:src|href)="(?:\.\./)?(?:app\.js|diagnostic\.js|i18n-app\.js|i18n\.js|i18n-histoire\.js|style\.css))(?:\?v=\d+)?"', r'\1?v=' + VERSION_SITE + '"', h)
         h2 = re.sub(r'<meta name="cordeau-version" content="[^"]*">', '<meta name="cordeau-version" content="' + VERSION_SITE + '">', h2)
         if h2 != h:
             open(f, 'w', encoding='utf-8').write(h2)

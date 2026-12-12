@@ -37,7 +37,7 @@ code, .mono { font: 500 .88em var(--f-mono); }
   background: color-mix(in srgb, var(--papier) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--trait); }
 .barre .marque { font: 700 20px var(--f-titre); letter-spacing: .03em; white-space: nowrap; color: var(--encre); text-decoration: none; }
 .barre .marque i { color: var(--or); font-style: normal; }
-.barre nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 14.5px; }
+.barre nav { display: flex; gap: 6px 12px; flex-wrap: wrap; font-size: 14px; }
 .barre nav a { color: var(--encre-2); text-decoration: none; } .barre nav a:hover { color: var(--bleu); }
 .barre .pousse { flex: 1; }
 .carte { background: var(--carte); border: 1px solid var(--trait); border-radius: 6px; padding: 14px 16px; box-shadow: 0 1px 0 var(--trait), 0 10px 30px -18px rgba(0,0,0,.35); }

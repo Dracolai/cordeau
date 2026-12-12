@@ -9,10 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=20261211171416">
+<link rel="stylesheet" href="style.css?v=20261212235717">
 <style>
 section { padding: 72px clamp(16px, 5vw, 72px); border-bottom: 1px dashed var(--trait); }
 section > .dedans { max-width: 1240px; margin: 0 auto; }
+.guide-cle { border-color: var(--or); box-shadow: inset 0 4px 0 var(--or); }
+.guide-garantie { padding: 22px 26px; } .guide-garantie h3 { margin: 0 0 12px; } .guide-garantie .g2 { gap: 14px 36px; }
+.guide-garantie p { max-width: none; margin: 0; padding-left: 14px; border-left: 3px solid var(--trait); }
+.guide-garantie .g-oui { border-left-color: var(--vert); } .guide-garantie .g-non { border-left-color: var(--rouge); } .guide-garantie .g-attention { border-left-color: var(--orange); }
 .trait-titre { height: 4px; width: 120px; background: var(--or); margin: 6px 0 18px; }
 #hero { padding-top: 40px; padding-bottom: 40px; min-height: calc(100vh - 56px); display: flex; align-items: center; }
 #hero .dedans { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px; align-items: center; width: 100%; }
@@ -28,7 +32,10 @@ section > .dedans { max-width: 1240px; margin: 0 auto; }
 #scene-cadre { position: relative; }
 .avec-picto { display: flex; gap: 22px; align-items: flex-start; } .avec-picto .picto { flex: none; color: var(--or); margin-top: 2px; } .avec-picto h3 { margin-top: 0; }
 @media (max-width: 640px) { .avec-picto { gap: 12px; } .avec-picto .picto { width: 40px; height: 40px; } }
-.nom-bloc { margin-top: 22px; padding: 26px 30px; border-top: 4px solid var(--or); max-width: 92ch; } .nom-bloc h3 { margin: 0 0 12px; font-size: 28px; } .nom-bloc p { margin: 0 0 14px; font-size: 18px; line-height: 1.62; }
+.nom-bloc { margin-top: 22px; padding: 30px 36px 26px; border-top: 4px solid var(--or); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; }
+.nom-bloc h3 { grid-column: 1 / -1; margin: 0 0 14px; font-size: 28px; } .nom-bloc p { margin: 0 0 14px; font-size: 17px; line-height: 1.66; hyphens: auto; }
+.nom-bloc .devise { grid-column: 1 / -1; max-width: none; border-top: 1px solid var(--trait); padding-top: 14px; }
+@media (max-width: 900px) { .nom-bloc { grid-template-columns: 1fr; padding: 24px 22px; } }
 .devise { font: italic 600 22px var(--f-titre); letter-spacing: .04em; color: var(--or); margin: 18px 0 0 !important; text-align: right; }
 #pas-scene { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; } #pas-scene button { font: 600 13px var(--f-texte); padding: 6px 11px; border-radius: 999px; border: 1px solid var(--trait); background: var(--carte); color: var(--encre-2); cursor: pointer; }
 #pas-scene button b { font-family: var(--f-titre); margin-right: 2px; } #pas-scene button.choisi { background: var(--or); border-color: var(--or); color: #1a1405; } #legende-scene { min-height: 2.6em; margin-top: 8px; }
@@ -40,6 +47,7 @@ section > .dedans { max-width: 1240px; margin: 0 auto; }
 .etapes { counter-reset: etape; }
 .etape::before { content: counter(etape); position: absolute; top: 10px; left: 16px; font: 700 26px var(--f-titre); color: var(--or); }
 .capture { width: 100%; height: auto; display: block; border: 1px solid var(--trait); border-radius: 8px; box-shadow: 0 20px 50px -30px rgba(0,0,0,.5); }
+#try .capture { aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }      /* the top of the app: the result and the straightened map, not the whole page */
 .ap { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 90ms); }
 .vu .ap { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .ap { opacity: 1; transform: none; transition: none; } }
@@ -50,7 +58,7 @@ td .tampon { transform: none; }
 <div class="barre">
   <a class="marque" href="#hero"><img src="img/blason.webp" alt="">Cordeau</a>
   <span class="pousse"></span>
-  <nav><a href="#how" data-i="n.how">How it works</a><a href="#numbers" data-i="n.num">What to expect</a><a href="#try" data-i="n.app">The app</a><a href="#install" data-i="n.install">Install</a><a href="#tested" data-i="n.tested">How it was tested</a><a href="#data" data-i="n.data">Call for data</a><a href="#contact" data-i="n.contact">Contact</a><a href="#cite" data-i="n.cite">Cite</a><a href="histoire.html" data-i="n.hist">The story</a></nav>
+  <nav><a href="#how" data-i="n.how">How it works</a><a href="#guide" data-i="n.guide">User guide</a><a href="#numbers" data-i="n.num">What to expect</a><a href="#try" data-i="n.app">The app</a><a href="#install" data-i="n.install">Install</a><a href="#tested" data-i="n.tested">How it was tested</a><a href="#data" data-i="n.data">Call for data</a><a href="#contact" data-i="n.contact">Contact</a><a href="#cite" data-i="n.cite">Cite</a><a href="histoire.html" data-i="n.hist">The story</a></nav>
   <div id="langue"></div>
   <button id="theme" title="Light / dark">◐</button>
 </div>
@@ -111,6 +119,22 @@ td .tampon { transform: none; }
   </div>
 </div></section>
 
+<section id="guide"><div class="dedans">
+  <p class="pl ap" data-i="n.guide">User guide</p>
+  <h2 class="ap" data-i="g.h2">Two correct labels: that is the whole method</h2>
+  <div class="trait-titre"></div>
+  <p class="chapo ap" data-i="g.chapo"></p>
+  <div class="g3 etapes">
+    <div class="carte etape ap" style="--i:1"><h3 data-i="g.1t"></h3><p data-i="g.1p"></p></div>
+    <div class="carte etape ap guide-cle" style="--i:2"><h3 data-i="g.2t"></h3><p data-i="g.2p"></p></div>
+    <div class="carte etape ap" style="--i:3"><h3 data-i="g.3t"></h3><p data-i="g.3p"></p></div>
+  </div>
+  <div class="carte ap guide-garantie" style="margin-top:16px;--i:4">
+    <h3 data-i="g.gh"></h3>
+    <div class="g2"><p class="g-oui" data-i="g.g1"></p><p class="g-non" data-i="g.g2"></p><p class="g-oui" data-i="g.g3"></p><p class="g-attention" data-i="g.g4"></p></div>
+  </div>
+</div></section>
+
 <section id="numbers"><div class="dedans">
   <p class="pl ap" data-i="n.num">What to expect</p>
   <h2 class="ap" data-i="u.h2">The honest numbers</h2>
@@ -142,7 +166,7 @@ td .tampon { transform: none; }
   <p class="pl ap" data-i="n.app">The app</p>
   <h2 class="ap" data-i="t.h2">Try it on a published map</h2>
   <div class="trait-titre"></div>
-  <div class="g2" style="grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); align-items:center">
+  <div class="g2" style="grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 36px; align-items:start">
     <a href="app/" class="ap" data-lien><img class="capture" src="img/app.png" alt="The app after reading a Si–Si map with two labels: straightened map with named nuclei, toolbar, N–Z chart"></a>
     <div class="ap" style="--i:1">
       <p data-i="t.p1">The app offers ten test maps: five real ones, rebuilt from published figures or open data under CC BY (FAZIA, MUGAST, CSHINE, EUCLIDES), four simulated ones and a map of principle. Read one, switch to the straightened view, click a line and say which element it is. With two labels the charges are counted, the isotopes are fitted, and every nucleus is laid out on the N–Z chart; each name stays editable by hand.</p>
@@ -237,7 +261,7 @@ r['controle']['resume']    # widths, FoM, straightness</code></pre>
 
 <div class="pied"><img src="img/blason.webp" alt="" style="width:34px;vertical-align:middle;margin-right:8px">Cordeau · <span data-i="by">ΔE–E map reader · by Antonin Valente</span> · <a href="app/" data-i="n.app" data-lien>The app</a></div>
 
-<script src="i18n.js?v=20261211192551"></script>
+<script src="i18n.js?v=20261212235717"></script>
 <script>
 'use strict';
 const DEPOT = 'https://github.com/Dracolai/cordeau';                       /* repository address, e.g. https://github.com/account/cordeau */

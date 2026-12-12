@@ -83,6 +83,22 @@ r['isotopes']['lignes']     # every nucleus: Z, A, counts, how it was named
 From a clone of the repository, `pip install -r requirements.txt` then `python -m dee_id app` does the same with the
 exact library versions of the regression test.
 
+## How to use it: two correct labels
+
+Cordeau does two things, which do not deserve the same trust.
+
+- **What it aims to guarantee: the straightening.** Every line turned into a flat band, by the same rule on every map, with
+  no grid and no gain. It is the core of the tool and the part we keep improving. Check it in the straightened view; the
+  **Diagnostic** button of the app shows where it fails.
+- **What it does not guarantee: automatic naming.** The name proposed from the map alone is a first guess (±4 for the first
+  line); it fails in particular when isotope lines are taken for elements.
+- **Your part: two charge labels, placed correctly.** Click two lines whose element you know for certain, well apart (for
+  example He and C), and give their charge Z — only the charge, no mass. This is the step that matters: one wrong label
+  shifts every name. With two correct labels the charges are counted and the isotopes are named inside each charge by
+  stated rules; check them all the same, and correct any name by hand.
+- **Unusual cases.** Some beams break the rules by which isotopes are named: with a ⁴⁸Ca beam, the most intense isotopes of
+  the elements near the beam are neutron-rich, not the most stable ones. In those charges, fix one mass by hand.
+
 ## What to expect
 
 | | simulated maps | real published maps |
@@ -97,6 +113,14 @@ when isotope lines are counted as elements: use a label. The isotope step is a r
 [pre-specified trial](essais/isotopes_2026-12/RESULTATS.md) met its criterion on simulated maps and failed it on real
 figures, where the charges were right but the masses often shifted. **On real data, treat the isotope names as an aid to
 check** — every name stays editable by hand.
+
+**Since 0.4.0 — Si–CsI line starts.** In CsI light the start of the lines can be steep enough for the fitted shape to
+miss it, so that the straightened lines bend and cross there (the FAZIA ¹²C+¹²C map of the app was such a case). A
+correction (v21, `dee_id/redressement_v21.py`) now follows every line inside the straightened map and removes its drift,
+for Si–CsI maps only, and only when the lines drift and the tracking is consistent; otherwise nothing changes. It was
+adopted after a pre-specified trial on two new simulated series: on 44 broken maps, 28 brought below 0.3 line spacing
+(median drift 0.82 → 0.16), 149 of 150 maps not degraded, and no additional wrong *sure* name. The **Diagnostic** button
+of the app says whether it was applied to your map. The first charge (±4) and Si–Si maps are unchanged.
 
 ## Ten test maps
 

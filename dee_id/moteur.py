@@ -7,6 +7,8 @@ Le calcul est fait par les fichiers de ``moteur/``, identiques octet pour octet 
   2. chaîne v7a : lecture des crêtes, redressement, premier nom Z0 (largeur déclarée ±4, « v12 ») ;
   3. si une ou deux étiquettes sont données : redressement complet, pics, comptage à une étiquette (v13 bis)
      ou à deux étiquettes (v14), avec le drapeau « sûr ».
+  Depuis 0.4.0, pour une carte Si–CsI, la coordonnée du redressement complet est corrigée par la v21
+  (``dee_id/redressement_v21.py``, hors du moteur gelé) quand ses lignes dérivent au début ; la chaîne et le ±4 sont inchangés.
 
 Les fonctions ``met_en_cases``, ``position``, ``_nomme_une`` et ``_nomme_deux`` sont des transcriptions de fonctions du banc
 d'essai de l'article (campagne_reel_these.ecrit, campagne_aveugle.position et procedes, campagne_v13bis.nomme_bis,
@@ -183,8 +185,33 @@ def redresse(travail, nom):
         u2 = np.load(f)
     else:
         u2 = np.asarray(redresse_complet(c)['u'], float); np.save(f, u2)
+    if CORRECTION_V21:                                       # Si–CsI : correction v21 de la coordonnée de comptage (hors moteur gelé)
+        u2 = correction_v21(travail, nom, c, u2)
     c2 = copy.copy(c); c2.u = u2; c2.mus = pics_adaptatifs(u2, c.w)
     return c, c2
+
+
+CORRECTION_V21 = True                                        # adoptée le 13/12/2026 (essai PREENREGISTREMENT_v21_2026-12-13)
+
+
+def correction_v21(travail, nom, c, u2):
+    """Coordonnée de comptage corrigée par la v21 (dee_id/redressement_v21.py) pour une carte Si–CsI ; l'état (appliquée,
+    garde, contrôle, repli, Si–Si) est gardé dans dev/<nom>_v21.json pour l'affichage et le mode diagnostic."""
+    from . import redressement_v21 as V21
+    base = os.path.join(travail, 'donnees', 'simulation', nom)
+    a = json.load(open(base + '.annonce.json'))
+    brut = np.loadtxt(base + '.csv', delimiter=',', skiprows=1, ndmin=2)[:, 2]
+    wb = np.asarray(c.w, float) * float(np.median(brut[brut > 0]))     # coups bruts : la chaîne range w / médiane
+    u, etat = V21.coordonnee(a['type'], c.x, c.y, wb, c.u, c.th, c.mus, c.xfin, repli=lambda: u2)
+    propre = {k: (float(v) if isinstance(v, (float, np.floating)) else int(v) if isinstance(v, (np.integer,)) else v) for k, v in etat.items()}
+    propre['appliquee'] = etat.get('etat') == 'v19'
+    json.dump(propre, open(os.path.join(travail, 'dev', nom + '_v21.json'), 'w'), ensure_ascii=False)
+    return np.asarray(u, float)
+
+
+def etat_v21(travail, nom):
+    f = os.path.join(travail, 'dev', nom + '_v21.json')
+    return json.load(open(f)) if os.path.exists(f) else None
 
 
 def _nomme_une(c2, b):
@@ -225,7 +252,8 @@ def nomme(travail, nom, etiquettes):
     for e in E:
         e['u'] = position(c2, c2.u, e['x'], e['y'])
     if not E:
-        return dict(procede=None, etiquettes=[], lignes=[dict(u=float(m), Z=None, sur=False) for m in c2.mus], u2=c2.u, pics=c2.mus)
+        return dict(procede=None, etiquettes=[], lignes=[dict(u=float(m), Z=None, sur=False) for m in c2.mus], u2=c2.u, pics=c2.mus,
+                    redressement=etat_v21(travail, nom))
     distinctes = sorted({e['Z']: e for e in E}.values(), key=lambda e: e['u'])
     if len(distinctes) == 1:
         L, d = _nomme_une(c2, (distinctes[0]['u'], distinctes[0]['Z'])); procede = 'une étiquette (v13 bis)'; util = [distinctes[0]]
@@ -241,7 +269,7 @@ def nomme(travail, nom, etiquettes):
         e['nom_lu'] = lignes[i]['Z'] if abs(mus[i] - e['u']) <= 0.3 * esp[i] else None
         if e['utilisee'] and e['nom_lu'] == e['Z']:
             lignes[i]['balise'] = True                       # affichage : la ligne qui porte l'étiquette
-    return dict(procede=procede, etiquettes=E, lignes=lignes, u2=c2.u, pics=c2.mus, **d)
+    return dict(procede=procede, etiquettes=E, lignes=lignes, u2=c2.u, pics=c2.mus, redressement=etat_v21(travail, nom), **d)
 
 
 # ---------------------------------------------------------------------------------------------------------------------

@@ -129,10 +129,13 @@ class Service(SimpleHTTPRequestHandler):
             j = json.load(open(fj, encoding='utf-8')); j['etiquettes'] = avis.get('etiquettes') or []        # les étiquettes posées deviennent les étiquettes connues de la carte
             json.dump(j, open(fj, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
             return self._envoie(json.dumps(dict(ok=True, cartes=len(A))).encode())
-        if self.path != '/api/identifie':
+        if self.path not in ('/api/identifie', '/api/diagnostic'):
             return self._envoie(b'{}', code=404)
         q = json.loads(self.rfile.read(int(self.headers['Content-Length'])).decode('utf-8'))
         cle = 'c' + hashlib.sha256((q['csv'] + json.dumps(q['annonce'], sort_keys=True) + json.dumps(q.get('pas'))).encode()).hexdigest()[:16]
+        if self.path == '/api/diagnostic':                     # mode diagnostic : relit ce que la chaîne a écrit pour cette carte
+            from . import diagnostic as G
+            return self._envoie(G.calcule_json(Service.travail, cle).encode('utf-8'))
         r = M.identifie_json(q['csv'], q['annonce'], q.get('etiquettes') or [], travail=Service.travail, nom=cle, pas=q.get('pas'), avance=q.get('avance') or [], masses=q.get('masses') or [])
         self._envoie(r.encode('utf-8'))
 

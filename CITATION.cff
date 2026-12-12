@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Cordeau: a ΔE–E map reader. Straightening with no grid and no known gain, charges counted from two labels, isotopes named on an N–Z chart"
-version: "0.3.0"
-date-released: 2026-12-11
+version: "0.4.0"
+date-released: 2026-12-13
 license: MIT
-doi: 10.5281/zenodo.25100770
+doi: 10.5281/zenodo.25100769
 identifiers:
   - type: doi
     value: 10.5281/zenodo.25100770

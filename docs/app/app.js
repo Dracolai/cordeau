@@ -29,7 +29,7 @@ function ouvre() {
     else if (attentes[m.id]) { attentes[m.id](m); delete attentes[m.id]; } };
 }
 async function calcule(q) {
-  if (S.local) { const r = await fetch('/api/identifie', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q) }); return r.json(); }
+  if (S.local) { const r = await fetch(q.diagnostic ? '/api/diagnostic' : '/api/identifie', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q) }); return r.json(); }
   ouvre();
   return new Promise((ok, ko) => { const id = ++numero; attentes[id] = m => m.erreur ? ko(new Error(m.erreur)) : ok(JSON.parse(m.json)); ouvrier.postMessage({ id, ...q }); });
 }
@@ -62,7 +62,7 @@ zone.addEventListener('drop', e => { e.preventDefault(); $('#accueil').classList
 /* test maps */
 const base = () => S.local ? '/exemples/' : '../exemples/';
 const titreEssai = e => e.titre ? e.titre : e.reel ? e.nom : e.nom === 'carte_principe' ? t('ex.principe') : t('ex.sim') + ' ' + ({ simu_sisi_a: 'A', simu_sisi_b: 'B', simu_sicsi: 'C', simu_isotopes: 'D' }[e.nom] || '');
-function majEssais() { $('#essais').innerHTML = S.essais.map(e => '<button class="essai" data-n="' + e.nom + '"><b>' + titreEssai(e) + '</b><span>' + (e.description || t('exd.' + e.nom)) + '</span></button>').join('');
+function majEssais() { $('#essais').innerHTML = S.essais.map(e => '<button class="essai" data-n="' + e.nom + '"><b>' + titreEssai(e) + '</b>' + (e.statut === 'echec' ? '<span class="tampon t-echec">' + t('ech.tag') + '</span>' : '') + '<span>' + (e.description || t('exd.' + e.nom)) + '</span></button>').join('');
   $('#essais').querySelectorAll('button').forEach(b => b.onclick = async () => { const k = await chargeEssai(b.dataset.n); choisit(k); lit(k); }); }
 /* the user's review of a temporary map: is the digitisation relevant, did the reading converge as wanted, and the labels placed */
 const marqueAvis = nom => { const a = (S.avis || {})[nom]; if (!a) return ''; return '<em class="avis-marque">' + (a.pertinente === false ? '✗ ' + t('av.non') : a.pertinente === true ? '✓ ' + t('av.oui') : '') + (a.verdict === 'oui' ? ' · ✓ ' + t('av.conv') : a.verdict === 'non' ? ' · ✗ ' + t('av.nconv') : '') + (a.etiquettes && a.etiquettes.length ? ' · ' + a.etiquettes.length + ' ' + t('av.eti') : '') + '</em>'; };
@@ -298,10 +298,11 @@ function bilan(m) {                                               /* one line of
   return { Z0: C.Z0, largeur: C.largeur, lignes: K.lignes.length, etiquettes: m.etiquettes.length, sures: avec ? K.lignes.filter(l => l.sur).length : 0, compatible: K.compatible, isotopes: m.res.isotopes ? m.res.isotopes.lignes.length : 0,
     sigma: G ? G.resume.sigma_Z_mediane : null, fom: G ? G.resume.fom_min : null, derive: G ? G.resume.rectitude_max : null };
 }
+const enEchec = m => !!(m && m.source && (S.essais.find(e => e.nom === m.source) || {}).statut === 'echec');     /* a test map on which Cordeau is known to fail */
 function majListe() {
   $('#liste').innerHTML = S.cartes.length ? S.cartes.map((m, k) => { const b = bilan(m), cl = m.etat === 'ok' ? 'ok' : m.etat === 'lit' ? 'lit' : m.etat === 'neuf' ? '' : 'stop';
     const sous = b ? (EL[b.Z0] || '?') + ' ±' + b.largeur + ' · ' + b.lignes + ' ' + t('l.found') + (b.etiquettes ? ' · ' + b.sures + ' ' + t('l.sure') : '') + (b.isotopes ? ' · ' + b.isotopes + ' ' + t('r.noyaux') : '') : t('e.' + m.etat);
-    return '<button class="fiche' + (k === S.i ? ' ici' : '') + (m.temporaire ? ' temp' : '') + '" data-k="' + k + '"><div class="nom"><i class="point ' + cl + '"></i><span>' + m.titre + '</span></div><div class="sous">' + (m.annonce.type === 'SiSi' ? 'Si–Si' : 'Si–CsI') + ' · ' + sous + '</div></button>'; }).join('')
+    return '<button class="fiche' + (k === S.i ? ' ici' : '') + (m.temporaire ? ' temp' : '') + '" data-k="' + k + '"><div class="nom"><i class="point ' + cl + '"></i><span>' + m.titre + '</span></div><div class="sous">' + (enEchec(m) ? '<span class="t-echec-court">' + t('ech.tag') + '</span><br>' : '') + (m.annonce.type === 'SiSi' ? 'Si–Si' : 'Si–CsI') + ' · ' + sous + '</div></button>'; }).join('')
     : '<p class="leg" style="margin:0">' + t('m.empty') + '</p>';
   $('#liste').querySelectorAll('.fiche').forEach(b => b.onclick = () => choisit(+b.dataset.k));
   $('#lit-tout').disabled = S.occupe || !S.cartes.some(m => m.etat !== 'ok'); $('#resume-csv').disabled = !S.cartes.some(m => m.res); $('#pour-toutes').hidden = S.cartes.length < 2;
@@ -311,9 +312,10 @@ function majEtapes() {
   [1, 2, 3].forEach(k => { $('#pas' + k).classList.toggle('ici', k === e); $('#pas' + k).classList.toggle('fait', k < e); });
   $('#conseil').textContent = t(e === 1 ? 'hint.1' : e === 2 ? (m.etat === 'stop' || m.etat === 'err' ? 'hint.2b' : 'hint.2') : m.etiquettes.length === 0 ? 'hint.3a' : m.etiquettes.length === 1 ? 'hint.3b' : 'hint.3c');
 }
-function majTout() { majListe(); majEtapes(); majPanneaux(); dessine(); }
+function majTout() { majListe(); majEtapes(); majPanneaux(); dessine(); if (typeof majDiag === 'function') majDiag(); }
 function majPanneaux() {
   const m = cur(), r = m && m.res; $('#accueil').style.display = S.cartes.length ? 'none' : 'flex'; $('#lance').disabled = !m || S.occupe;
+  $('#r-echec').hidden = !enEchec(m);
   $('#resume-vide').hidden = !!r; $('#resume-plein').hidden = !r; $('#etiquettes').hidden = !r; $('#tab').hidden = !r; $('#controle').hidden = !(r && r.controle);
   if (!r) { $('#resume-vide').innerHTML = m && (m.etat === 'stop' || m.etat === 'err') ? '<span class="ko">' + (t(m.etat === 'stop' ? 'a.stop' : 'a.err') + ' ' + m.message).replace(/</g, '&lt;') + '</span>' : m ? t('vide1', { nom: '<b>' + m.titre + '</b>' }) : t('vide0'); return; }
   const C = r.chaine, K = r.comptage, avec = !!K.procede, G = r.controle;

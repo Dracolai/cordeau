@@ -22,8 +22,16 @@ onmessage = async e => {
   const q = e.data;
   try {
     pret = pret || demarre(); await pret;
-    dit(q.suite ? 'count' : 'readn');
     py.globals.set('q_json', JSON.stringify(q));
+    if (q.diagnostic) {                                    /* expert mode: what the chain wrote for this map, read again */
+      const json = py.runPython(`
+import json
+from dee_id import diagnostic as G
+G.calcule_json('/travail', json.loads(q_json)['cle'])
+`);
+      return postMessage({ id: q.id, json });
+    }
+    dit(q.suite ? 'count' : 'readn');
     const json = py.runPython(`
 import json
 q = json.loads(q_json)

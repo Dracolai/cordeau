@@ -2,14 +2,14 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="cordeau-version" content="20261211171416">
+<meta name="cordeau-version" content="20261212235717">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cordeau — the app: straighten a ΔE–E map, name its lines</title>
 <link rel="icon" href="../img/blason.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../style.css?v=20261211171416">
+<link rel="stylesheet" href="../style.css?v=20261212235717">
 <style>
 main { padding: 14px clamp(12px, 2vw, 28px) 40px; max-width: 1760px; margin: 0 auto; }
 /* steps */
@@ -24,7 +24,11 @@ main { padding: 14px clamp(12px, 2vw, 28px) 40px; max-width: 1760px; margin: 0 a
 /* three columns */
 .plan { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 18px; align-items: start; }
 @media (max-width: 1100px) { .plan { grid-template-columns: 240px minmax(0, 1fr); } }
-@media (max-width: 820px) { .plan { grid-template-columns: 1fr; } }
+@media (max-width: 820px) { .plan { grid-template-columns: minmax(0, 1fr); } }
+/* phone: nothing wider than the screen */
+@media (max-width: 700px) { .barre { flex-wrap: wrap; row-gap: 6px; } .barre > .leg, .barre nav { display: none; } main { padding: 10px 10px 30px; }
+  #toile { height: 62vh; } .etapes .fil { display: none; } .etapes .pas { padding: 4px 10px 4px 4px; font-size: 14px; } #ou { display: none; }
+  .tuiles, .dg-tuiles { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } #diag-graphe { height: 320px; } #diag-figs { grid-template-columns: 1fr; } }
 .gauche { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
 @media (max-width: 820px) { .gauche { position: static; max-height: none; } }
 .bandeau { display: flex; flex-wrap: wrap; gap: 10px 40px; align-items: flex-end; }
@@ -77,8 +81,8 @@ main { padding: 14px clamp(12px, 2vw, 28px) 40px; max-width: 1760px; margin: 0 a
   background: radial-gradient(60% 60% at 50% 40%, color-mix(in srgb, var(--or) 10%, transparent), transparent 70%), var(--fond-carte, var(--carte)); }
 #accueil.survol { outline: 3px dashed var(--or); outline-offset: -10px; }
 #accueil h2 { font-size: clamp(30px, 3.4vw, 46px); margin: 0; }
-.essais { display: grid; grid-template-columns: repeat(2, minmax(0, 250px)); gap: 10px; }
-@media (max-width: 700px) { .essais { grid-template-columns: 1fr; } }
+.essais { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 10px; width: min(100%, 1180px); }      /* as many columns as the screen holds: the ten maps without scrolling */
+@media (max-width: 520px) { .essais { grid-template-columns: 1fr; } }
 .essai { text-align: left; padding: 10px 12px; border-radius: 8px; } .essai b { display: block; font: 600 19px var(--f-titre); letter-spacing: .02em; } .essai span { font: 400 13px var(--f-texte); color: var(--encre-2); }
 .essai:hover { border-color: var(--or); }
 #attente { position: absolute; inset: 0; display: none; flex-direction: column; gap: 10px; align-items: center; justify-content: center; text-align: center; padding: 24px;
@@ -110,6 +114,30 @@ details > summary { cursor: pointer; font: 600 19px var(--f-titre); letter-spaci
 #graphe-cadre { position: relative; margin-top: 10px; } #graphe { display: block; width: 100%; height: 330px; } #graphe-cadre.nz { max-width: 980px; }
 #info { position: absolute; display: none; pointer-events: none; background: var(--carte); border: 1px solid var(--trait); border-radius: 5px; padding: 6px 9px; font-size: 13.5px; box-shadow: 0 8px 20px -12px rgba(0,0,0,.5); white-space: nowrap; z-index: 4; }
 .onglets label { flex-direction: row; align-items: center; gap: 6px; margin-left: 14px; }
+.lab-cle { border-left: 3px solid var(--or); padding-left: 9px; color: var(--encre); margin: 8px 0 10px; }
+/* known failure */
+.t-echec { background: color-mix(in srgb, var(--rouge) 16%, transparent); color: var(--rouge); border-color: var(--rouge); margin-left: 8px; font-size: 10.5px; white-space: nowrap; flex: none; }
+.t-echec-court { color: var(--rouge); font-weight: 600; }
+.essai .t-echec { display: block; width: fit-content; max-width: calc(100% - 8px); margin: 9px 0 9px 3px; white-space: normal; line-height: 1.35; text-align: center; font-size: 10.5px; letter-spacing: .07em; transform: rotate(-3deg); transform-origin: left center; }      /* a stamp on its own line, slightly askew, never wider than its card */
+/* expert mode: diagnostic */
+#expert.choisi { background: var(--or); border-color: var(--or); color: #1a1405; }
+.t-expert { background: color-mix(in srgb, var(--or) 18%, transparent); color: var(--or); border-color: var(--or); }
+#diag { border-top: 3px solid var(--or); } #diag-resume { max-width: 120ch; margin: 12px 0 4px; font-size: 16px; line-height: 1.55; }
+.dg-tuiles { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); } .dg-tuiles .chiffre small { font: 500 13px/1.35 var(--f-texte); color: var(--encre-2); } .dg-tuiles .chiffre small:only-child { display: block; font: 600 14.5px/1.35 var(--f-texte); color: var(--encre); margin: 6px 0 4px; }
+.dg-niv { font: 600 11.5px var(--f-texte); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; }
+.tuile.dg-ok { box-shadow: inset 4px 0 0 var(--vert); } .tuile.dg-ok .dg-niv { color: var(--vert); }
+.tuile.dg-moyen { box-shadow: inset 4px 0 0 var(--orange); } .tuile.dg-moyen .dg-niv { color: var(--orange); }
+.tuile.dg-non { box-shadow: inset 4px 0 0 var(--rouge); } .tuile.dg-non .dg-niv { color: var(--rouge); }
+.tuile.dg-info { box-shadow: inset 4px 0 0 var(--trait); } .tuile.dg-info .dg-niv { color: var(--encre-2); }
+#diag-onglets { margin-top: 14px; } #diag-graphe { display: block; width: 100%; height: 420px; margin-top: 8px; }
+.dg-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14.5px; } .dg-table th { text-align: left; font: 600 12px var(--f-texte); color: var(--encre-2); padding: 6px 8px; border-bottom: 1px solid var(--trait); }
+.dg-table td { padding: 5px 8px; border-bottom: 1px solid var(--trait); } .dg-table .n { text-align: right; font-variant-numeric: tabular-nums; }
+.dg-table .dg-mal { color: var(--rouge); font-weight: 600; } .dg-table .dg-moyen-t { color: var(--orange); }
+.dg-puce { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+#diag-figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 12px; margin-top: 8px; } #diag-figs img { width: 100%; background: #fff; border-radius: 4px; } #diag-figs figure { margin: 0; }
+#diag-journal { white-space: pre-wrap; font: 400 12.5px var(--f-mono); max-height: 520px; overflow: auto; border: 1px solid var(--trait); border-radius: 6px; padding: 10px 12px; margin-top: 12px; }
+/* side notes, under the list of maps */
+.notes-cote { margin-top: 12px; } .notes-cote details > summary { font-size: 16px; } .notes-cote .leg { font-size: 13px; }
 </style>
 </head>
 <body>
@@ -118,6 +146,7 @@ details > summary { cursor: pointer; font: 600 19px var(--f-titre); letter-spaci
   <span class="leg" data-i="by" style="white-space:nowrap">ΔE–E map reader · by Antonin Valente</span>
   <span class="pousse"></span>
   <nav><a href="../" data-i="a.overview" data-lien>Overview</a><a href="../#numbers" data-i="n.num" data-lien>What to expect</a><a href="../#data" data-i="n.data" data-lien>Call for data</a></nav>
+  <button id="expert" class="petit" aria-pressed="false" data-i="dg.btn">Diagnostic</button>
   <div id="langue"></div>
   <button id="theme" title="Light / dark">◐</button>
 </div>
@@ -157,8 +186,22 @@ details > summary { cursor: pointer; font: 600 19px var(--f-titre); letter-spaci
       <div class="carte tri" id="etiquettes" style="margin-top:12px" hidden>
         <h3 data-i="a.lab.h">Your labels</h3>
         <p class="leg" data-i="a.lab.iso">Two labels are enough: the charges are counted in succession between them and beyond, then the isotopes are fitted inside each charge. Every line gets a name.</p>
+        <p class="leg lab-cle" data-i="a.lab.cle"></p>
         <div id="eti-liste"></div>
         <div id="eti-publiees" hidden><p class="leg" style="margin:6px 0 4px" data-i="a.lab.pub">Labels known for this map (click to use one):</p><div id="eti-puces"></div></div>
+      </div>
+      <div class="notes-cote">
+    <details class="carte avert">
+        <summary data-i="n.num">What to expect</summary>
+        <p class="leg" style="margin:8px 0 6px"><span class="tampon t-reel" data-i="s.real">real figures</span> <span data-i="a.exp.1">From the map alone, the first name was within ±4 on <b>5 of 12</b> published figures never seen before. It fails when isotope lines are counted as elements, or when a dense band splits.</span></p>
+        <p class="leg" style="margin-bottom:6px"><span class="tampon t-reel" data-i="s.real">real figures</span> <span data-i="a.exp.2">With labels, <b>17 names</b> were marked guaranteed on five figures and <b>none was wrong</b>. The sample is small: this cannot exclude an error rate below 45 %.</span></p>
+        <p class="leg" style="margin:0"><span class="tampon t-simule" data-i="s.sim">simulated maps</span> <span data-i="a.exp.3">A guaranteed name was wrong on <b>0 of 1003</b> maps with two labels and on <b>10 of 1017</b> with one. A label is assumed to be true.</span></p>
+      </details>
+  
+      <details class="carte tri" style="margin-top:12px">
+        <summary data-i="a.data.h">We are looking for detector data</summary>
+        <p class="leg" style="margin:8px 0 0" data-i="a.data.p">Real ΔE–E maps from your telescopes help us test Cordeau where it has never been tested. Conditions: open data, shareable under the MIT licence, under 500 MB. The improvements your data lead to are integrated into the project. See “Call for data” on the overview page.</p>
+      </details>
       </div>
     </div>
 
@@ -178,6 +221,7 @@ details > summary { cursor: pointer; font: 600 19px var(--f-titre); letter-spaci
       </div>
       <div class="carte" id="resume" style="margin-top:12px">
         <p class="pl" data-i="a.res">Result</p>
+        <p class="leg avert" id="r-echec" hidden style="max-width:110ch;padding-left:10px;margin:0 0 10px" data-i="ech.p"></p>
         <p class="leg" id="resume-vide"></p>
         <div id="resume-plein" hidden>
           <div class="bandeau">
@@ -231,6 +275,20 @@ details > summary { cursor: pointer; font: 600 19px var(--f-titre); letter-spaci
 
       <div id="leg-iso" hidden></div>
 
+      <div class="carte" id="diag" style="margin-top:14px" hidden>
+        <div class="entete"><h3 data-i="dg.h">Diagnostic of the straightening</h3><span class="tampon t-expert" data-i="dg.tag">expert mode</span><span class="leg" id="diag-etat"></span></div>
+        <p class="leg" style="max-width:120ch;margin:0" data-i="dg.intro"></p>
+        <div id="diag-corps" hidden>
+          <p id="diag-resume"></p>
+          <div class="tuiles dg-tuiles" id="diag-tuiles"></div>
+          <div class="vues" id="diag-onglets"><button data-d="0" data-i="dg.t0">Distance to the line, along the map</button><button data-d="1" data-i="dg.t1">Master curve</button><button data-d="2" data-i="dg.t2">Ridges and fitted curves</button><button data-d="3" class="dernier" data-i="dg.t3">Per line</button></div>
+          <p class="leg" id="diag-aide" style="max-width:120ch;margin:8px 0 0"></p>
+          <canvas id="diag-graphe"></canvas>
+          <div id="diag-table" hidden></div>
+          <details class="plus"><summary data-i="dg.figs">Steps of the frozen chain</summary><div id="diag-figs"></div><pre id="diag-journal"></pre></details>
+        </div>
+      </div>
+
       <div class="carte" id="controle" hidden>
         <div class="onglets">
           <button class="choisi" data-g="4" data-i="q.t5">N–Z chart</button><button class="dernier" data-g="5" data-i="q.t6">Peaks in each charge</button>
@@ -262,22 +320,10 @@ details > summary { cursor: pointer; font: 600 19px var(--f-titre); letter-spaci
     </div>
   </div>
 
-  <div class="fin">
-    <details class="carte avert" style="margin-top:12px">
-      <summary data-i="n.num">What to expect</summary>
-      <p class="leg" style="margin:8px 0 6px"><span class="tampon t-reel" data-i="s.real">real figures</span> <span data-i="a.exp.1">From the map alone, the first name was within ±4 on <b>5 of 12</b> published figures never seen before. It fails when isotope lines are counted as elements, or when a dense band splits.</span></p>
-      <p class="leg" style="margin-bottom:6px"><span class="tampon t-reel" data-i="s.real">real figures</span> <span data-i="a.exp.2">With labels, <b>17 names</b> were marked guaranteed on five figures and <b>none was wrong</b>. The sample is small: this cannot exclude an error rate below 45 %.</span></p>
-      <p class="leg" style="margin:0"><span class="tampon t-simule" data-i="s.sim">simulated maps</span> <span data-i="a.exp.3">A guaranteed name was wrong on <b>0 of 1003</b> maps with two labels and on <b>10 of 1017</b> with one. A label is assumed to be true.</span></p>
-    </details>
-
-    <details class="carte tri" style="margin-top:12px">
-      <summary data-i="a.data.h">We are looking for detector data</summary>
-      <p class="leg" style="margin:8px 0 0" data-i="a.data.p">Real ΔE–E maps from your telescopes help us test Cordeau where it has never been tested. Conditions: open data, shareable under the MIT licence, under 500 MB. The improvements your data lead to are integrated into the project. See “Call for data” on the overview page.</p>
-    </details>
-  </div>
 </main>
-<script src="../i18n.js?v=20261211171416"></script>
-<script src="i18n-app.js?v=20261211171416"></script>
-<script src="app.js?v=20261211171416"></script>
+<script src="../i18n.js?v=20261212235717"></script>
+<script src="i18n-app.js?v=20261212235717"></script>
+<script src="app.js?v=20261212235717"></script>
+<script src="diagnostic.js?v=20261212235717"></script>
 </body>
 </html>

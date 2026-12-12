@@ -161,7 +161,7 @@ perfectly straight. Your two labels are the stakes. [The story of the name](http
 
 > A. Valente, *Cordeau: straightening ΔE–E maps without a grid, counting their charges from one or two labels, and naming their isotopes by stated rules.* Preprint in preparation.
 >
-> A. Valente, *Cordeau* 0.3.0 (software), Zenodo, 2026. [doi:10.5281/zenodo.25100770](https://doi.org/10.5281/zenodo.25100770)
+> A. Valente, *Cordeau* 0.4.0 (software), Zenodo, 2026. [doi:10.5281/zenodo.25138344](https://doi.org/10.5281/zenodo.25138344)
 
 Please cite with [`CITATION.cff`](CITATION.cff). The DOI [10.5281/zenodo.25100769](https://doi.org/10.5281/zenodo.25100769) always points to the latest version. Code under the [MIT licence](LICENSE); the real test maps keep their
 CC BY 4.0 licence and must be cited as given in `exemples/LICENCES.md`.

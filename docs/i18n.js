@@ -52,8 +52,9 @@ const I18N = (() => {
   /* theme: dark by default, the choice is kept */
   function theme(bouton, apres) {
     const r = document.documentElement, lit = () => { try { return localStorage.getItem('cordeau-theme'); } catch (e) { return null; } };
-    r.dataset.theme = Q.get('theme') || lit() || 'dark';
-    if (bouton) bouton.onclick = () => { r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('cordeau-theme', r.dataset.theme); } catch (e) {} if (apres) apres(); };
+    const barreSafari = () => { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = r.dataset.theme === 'light' ? '#f4f7f5' : '#0b141a'; };      /* colour of the phone's status bar */
+    r.dataset.theme = Q.get('theme') || lit() || 'dark'; barreSafari();
+    if (bouton) bouton.onclick = () => { r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('cordeau-theme', r.dataset.theme); } catch (e) {} barreSafari(); if (apres) apres(); };
   }
   return { TXT, LANGUES, DRAPEAUX, t, demarre, fixe, theme, quand: f => ecoutes.push(f), langue: () => langue };
 })();
@@ -484,3 +485,39 @@ Object.assign(I18N.TXT.ru, {"n.guide": "Инструкция", "g.h2": "Две �
 Object.assign(I18N.TXT.zh, {"n.guide": "使用说明", "g.h2": "两个正确的标签：这就是整个方法", "g.chapo": "Cordeau 做两件事，它们值得的信任不同。它自己把图拉直：这是它的设计目的，也是我们不断改进的部分。一条线是哪个元素，它自己无法确定：这是你的部分。正确地放置两个电荷标签，电荷和同位素就会随之确定。", "g.1t": "读取，并检查拉直", "g.1p": "载入图，给出望远镜类型和厚度，点击<b>读取</b>。在拉直视图中，每条线都应是一条平的带。如果有线弯曲或交叉，请点击 <b>诊断</b>：它会显示拉直在哪里失效。", "g.2t": "仔细放置两个电荷标签", "g.2p": "点击两条你确定其元素、且相距较远的线（例如 He 和 C），给出它们的电荷 Z。只需电荷，不需要质量数。<b>这是关键的一步</b>：一个标签错了，所有名称都会错位。", "g.3t": "检查名称", "g.3p": "从你的两个标签出发，在它们之间及以外依次数出电荷，然后在每个电荷内拟合同位素，并放到 N–Z 图上。请查看它们，必要时手动更正名称。", "g.gh": "Cordeau 保证什么，不保证什么", "g.g1": "<b>我们力求保证的：拉直。</b>用同一规则把每张图的线变成平的带，无需网格，无需增益。这是工具的核心，也是我们不断改进的部分；诊断模式会告诉你它在你的图上是否成立。", "g.g2": "<b>不保证的：自动命名。</b>仅凭图给出的名称只是初步估计，第一条线误差在 ±4 以内。它可能出错，尤其是当同位素线被当作元素时。不要依靠它来命名你的线。", "g.g3": "<b>有了两个正确的电荷标签，其余随之而来：</b>电荷被数出，每个电荷内的同位素按明确的规则命名。但仍请检查：在真实的已发表图上，质量数有时会错位，而且每个名称都可以修改。", "g.g4": "<b>特殊情况。</b>某些束流会破坏同位素命名所依据的规则。例如使用 ⁴⁸Ca 束流时，靠近束流的元素中最强的同位素是富中子的，而不是最稳定的：放任不管，质量数就会错位。在这些电荷中，请手动指定一个质量数。"});
 Object.assign(I18N.TXT.ja, {"n.guide": "使い方", "g.h2": "正しいラベルを 2 つ：それがこの方法のすべて", "g.chapo": "Cordeau は 2 つのことを行いますが、その信頼度は同じではありません。マップの直線化は自動で行います。それがこの道具の目的であり、私たちが改良を続けている部分です。ある線がどの元素かは、それだけでは確実には分かりません。そこはあなたの役割です。電荷のラベルを 2 つ正しく置けば、電荷も同位体もそれに従います。", "g.1t": "読み取り、直線化を確認する", "g.1p": "マップを読み込み、テレスコープの種類と厚さを入力して<b>読み取り</b>を押します。直線化した表示では、どの線も平らな帯になるはずです。線が曲がったり交差したりしていれば <b>診断</b> を押してください。直線化がどこで崩れているかを示します。", "g.2t": "電荷のラベルを 2 つ、慎重に置く", "g.2p": "元素が確実に分かっていて、互いに離れた 2 本の線（たとえば He と C）をクリックし、その電荷 Z を入力します。電荷だけで、質量数は不要です。<b>ここが肝心な段階です</b>：ラベルが 1 つ違えば、すべての名前がずれます。", "g.3t": "名前を確認する", "g.3p": "2 つのラベルから、その間と外側の電荷が順に数えられ、各電荷の中で同位体がフィットされて N–Z 図に並べられます。それを確認し、必要なら名前を手で直してください。", "g.gh": "Cordeau が保証すること、しないこと", "g.g1": "<b>保証を目指すもの：直線化。</b>グリッドもゲインも使わず、どのマップにも同じ規則で線を平らな帯にします。これが道具の中心であり、改良を続けている部分です。診断モードで、あなたのマップで成り立っているかが分かります。", "g.g2": "<b>保証しないもの：自動の命名。</b>マップだけから提案される名前は最初の推定で、最初の線について ±4 以内です。特に同位体の線を元素と取り違えたときに失敗することがあります。線の命名をこれに頼らないでください。", "g.g3": "<b>正しい電荷のラベルが 2 つあれば、残りは従います：</b>電荷が数えられ、各電荷の同位体が明示された規則で命名されます。それでも確認してください。実際に出版された図では質量数がずれることがあり、どの名前も変更できます。", "g.g4": "<b>特殊な場合。</b>ビームによっては、同位体の命名規則が成り立ちません。たとえば ⁴⁸Ca ビームでは、ビームに近い元素で最も強い同位体は中性子過剰核であり、最も安定な核ではありません。そのままにすると質量数がずれます。その電荷では、質量数を 1 つ手で指定してください。"});
 Object.assign(I18N.TXT.ko, {"n.guide": "사용법", "g.h2": "올바른 라벨 두 개: 그것이 방법의 전부입니다", "g.chapo": "Cordeau는 두 가지 일을 하며, 둘은 같은 신뢰를 받을 만하지 않습니다. 맵을 곧게 펴는 일은 스스로 합니다. 그것이 이 도구의 목적이고, 우리가 계속 개선하는 부분입니다. 어떤 선이 어느 원소인지는 스스로 확실히 알 수 없습니다. 그것은 사용자의 몫입니다. 전하 라벨 두 개를 올바르게 놓으면 전하와 동위원소가 따라옵니다.", "g.1t": "읽고, 곧게 펴기를 확인하기", "g.1p": "맵을 불러오고 망원경 종류와 두께를 입력한 뒤 <b>읽기</b>를 누르세요. 곧게 편 보기에서 모든 선은 평평한 띠여야 합니다. 선이 휘거나 서로 교차하면 <b>진단</b>을 누르세요. 곧게 펴기가 어디서 무너지는지 보여 줍니다.", "g.2t": "전하 라벨 두 개를 신중히 놓기", "g.2p": "원소를 확실히 아는, 서로 멀리 떨어진 두 선(예: He와 C)을 클릭하고 전하 Z를 입력하세요. 전하만 있으면 되고 질량수는 필요 없습니다. <b>이것이 가장 중요한 단계입니다</b>: 라벨 하나가 틀리면 모든 이름이 어긋납니다.", "g.3t": "이름 확인하기", "g.3p": "두 라벨로부터 그 사이와 바깥의 전하를 차례로 세고, 각 전하 안에서 동위원소를 맞추어 N–Z 도표에 놓습니다. 결과를 살펴보고, 필요하면 이름을 직접 고치세요.", "g.gh": "Cordeau가 보장하는 것과 보장하지 않는 것", "g.g1": "<b>보장하려는 것: 곧게 펴기.</b> 격자도 이득도 없이, 모든 맵에 같은 규칙으로 선을 평평한 띠로 만듭니다. 이것이 도구의 핵심이며 계속 개선하는 부분입니다. 진단 모드는 사용자의 맵에서 그것이 성립하는지 알려 줍니다.", "g.g2": "<b>보장하지 않는 것: 자동 이름 붙이기.</b> 맵만으로 제안되는 이름은 첫 추정으로, 첫 선에 대해 ±4 이내입니다. 특히 동위원소 선을 원소로 잘못 볼 때 틀릴 수 있습니다. 선의 이름을 이것에 의존하지 마세요.", "g.g3": "<b>올바른 전하 라벨 두 개가 있으면 나머지가 따라옵니다:</b> 전하를 세고, 각 전하 안의 동위원소를 명시된 규칙으로 이름 붙입니다. 그래도 확인하세요. 실제 출판된 그림에서는 질량수가 어긋나기도 했으며, 모든 이름은 고칠 수 있습니다.", "g.g4": "<b>특이한 경우.</b> 어떤 빔은 동위원소 이름 붙이기의 규칙을 깨뜨립니다. 예를 들어 ⁴⁸Ca 빔에서는 빔에 가까운 원소의 가장 강한 동위원소가 가장 안정한 것이 아니라 중성자 과잉 핵입니다. 그대로 두면 질량수가 어긋납니다. 그런 전하에서는 질량 하나를 직접 지정하세요."});
+
+/* Drop-down menu of the top bar: a button is added to every .barre that has a nav.
+   The bar folds when its links would need a second line, measured in the current language, and always below 700 px. */
+(() => {
+  const barres = () => document.querySelectorAll('.barre');
+  const ICONE = '<svg class="ouvre" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+    + '<svg class="ferme" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  const ferme = b => { b.classList.remove('ouvert'); const m = b.querySelector('.burger'); if (m) m.setAttribute('aria-expanded', 'false'); };
+  function mesure(b) {
+    const nav = b.querySelector('nav'); if (!nav) return;
+    if (innerWidth <= 700) { b.classList.add('compacte'); return; }
+    b.classList.remove('compacte'); nav.style.flexWrap = 'nowrap'; nav.style.whiteSpace = 'nowrap';      /* every link on one line: does the bar still hold? */
+    const trop = b.scrollWidth > b.clientWidth + 1 || nav.scrollWidth > nav.clientWidth + 1;
+    nav.style.flexWrap = ''; nav.style.whiteSpace = '';
+    b.classList.toggle('compacte', trop); if (!trop) ferme(b);
+  }
+  function installe() {
+    barres().forEach(b => {
+      const nav = b.querySelector('nav'); if (!nav || b.querySelector('.burger')) return;
+      if (!nav.id) nav.id = 'menu-barre';
+      const m = document.createElement('button'); m.className = 'burger'; m.type = 'button'; m.innerHTML = ICONE;
+      m.setAttribute('aria-controls', nav.id); m.setAttribute('aria-expanded', 'false'); m.setAttribute('aria-label', 'Menu');
+      b.appendChild(m);
+      m.onclick = e => { e.stopPropagation(); const o = b.classList.toggle('ouvert'); m.setAttribute('aria-expanded', String(o)); };
+      nav.addEventListener('click', e => { if (e.target.closest('a')) ferme(b); });
+      document.addEventListener('click', e => { if (!b.contains(e.target)) ferme(b); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') ferme(b); });
+      mesure(b);
+    });
+  }
+  let attente = 0; const remesure = () => { cancelAnimationFrame(attente); attente = requestAnimationFrame(() => barres().forEach(mesure)); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', installe); else installe();
+  addEventListener('resize', remesure); addEventListener('load', remesure);
+  if (document.fonts) document.fonts.ready.then(remesure);
+  I18N.quand(remesure);
+})();

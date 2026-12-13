@@ -90,3 +90,28 @@ html[lang="ru"] h1 { font-size: clamp(34px, 4.6vw, 66px) !important; }
 .langues .menu button { border: 0; background: none; width: 100%; border-radius: 5px; text-align: left; }
 .langues .menu button:hover, .langues .menu button.ici { background: color-mix(in srgb, var(--or) 18%, transparent); }
 [hidden] { display: none !important; }
+/* top bar on a phone: the links fold into a drop-down menu.
+   The menu button appears when the links do not hold on one line (i18n.js measures it, in every language), and always below 700 px. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.barre { padding-left: max(clamp(14px, 4vw, 56px), env(safe-area-inset-left)); padding-right: max(clamp(14px, 4vw, 56px), env(safe-area-inset-right)); padding-top: max(8px, env(safe-area-inset-top)); }
+.burger { display: none; width: 42px; height: 38px; padding: 0; place-items: center; flex: none; }
+.burger svg { width: 20px; height: 20px; display: block; pointer-events: none; } .burger .ferme { display: none; }
+.barre.ouvert .burger .ouvre { display: none; } .barre.ouvert .burger .ferme { display: block; }
+.barre:not(.compacte) nav { flex-shrink: 0; flex-wrap: nowrap; white-space: nowrap; }      /* one line of links, or the menu */
+.barre.compacte, .barre.compacte nav { flex-wrap: nowrap; }
+.barre.compacte .burger { display: grid; }
+.barre.compacte nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; padding: 6px max(12px, env(safe-area-inset-left)) 10px;
+  background: var(--carte); border-bottom: 1px solid var(--trait); box-shadow: 0 24px 40px -24px rgba(0,0,0,.7); max-height: calc(100vh - 60px); max-height: calc(100dvh - 60px); overflow-y: auto; overscroll-behavior: contain; }
+.barre.compacte.ouvert nav { display: flex !important; }
+.barre.compacte nav a { font: 500 17px var(--f-texte); color: var(--encre); padding: 12px 10px; border-bottom: 1px solid var(--trait); }
+.barre.compacte nav a:last-child { border-bottom: 0; } .barre.compacte nav a:active { background: color-mix(in srgb, var(--or) 16%, transparent); }
+@media (max-width: 700px) {
+  .barre { gap: 8px; padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: 6px; }
+  .barre .marque { font-size: 19px; } .barre .marque img { width: 26px; }
+  .langues .choix > span:not(.fleche) { display: none; }             /* the flag alone: the menu still gives the names */
+  .langues .choix { padding: 6px 8px; min-height: 38px; } #theme { min-width: 40px; min-height: 38px; padding: 0 10px; }
+  .langues .menu button { padding: 11px 12px; font-size: 16px; }
+  input, select, textarea { font-size: 16px; }                         /* below 16 px, Safari zooms into the page on every tap */
+  .pied { padding-bottom: max(40px, env(safe-area-inset-bottom)); }
+}
+@media (pointer: coarse) { button, .bouton { min-height: 40px; } a, button { -webkit-tap-highlight-color: color-mix(in srgb, var(--or) 25%, transparent); } }

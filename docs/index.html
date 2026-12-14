@@ -8,7 +8,7 @@
 <meta name="format-detection" content="telephone=no">
 <title>Cordeau — ΔE–E map reader, by Antonin Valente</title>
 <meta name="description" content="Cordeau straightens ΔE–E particle-identification maps with no grid and no known gain, and names the lines from one or two labels. Open code, frozen and hashed before each trial.">
-<link rel="icon" href="img/blason.webp">
+<link rel="icon" href="img/cordeau.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,6 +36,7 @@ section > .dedans { max-width: 1240px; margin: 0 auto; }
 #scene-cadre { position: relative; }
 .avec-picto { display: flex; gap: 22px; align-items: flex-start; } .avec-picto .picto { flex: none; color: var(--or); margin-top: 2px; } .avec-picto h3 { margin-top: 0; }
 @media (max-width: 640px) { .avec-picto { gap: 12px; } .avec-picto .picto { width: 40px; height: 40px; } }
+.nom-bloc .blason-nom { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; margin-bottom: 14px; } .nom-bloc .blason-nom img { width: 64px; }
 .nom-bloc { margin-top: 22px; padding: 30px 36px 26px; border-top: 4px solid var(--or); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; }
 .nom-bloc h3 { grid-column: 1 / -1; margin: 0 0 14px; font-size: 28px; } .nom-bloc p { margin: 0 0 14px; font-size: 17px; line-height: 1.66; hyphens: auto; }
 .nom-bloc .devise { grid-column: 1 / -1; max-width: none; border-top: 1px solid var(--trait); padding-top: 14px; }
@@ -62,7 +63,7 @@ td .tampon { transform: none; }
 </head>
 <body>
 <div class="barre">
-  <a class="marque" href="#hero"><img src="img/blason.webp" alt="">Cordeau</a>
+  <a class="marque" href="#hero"><img src="img/cordeau-nu.svg" alt="">Cordeau</a>
   <span class="pousse"></span>
   <nav><a href="#how" data-i="n.how">How it works</a><a href="#guide" data-i="n.guide">User guide</a><a href="#numbers" data-i="n.num">What to expect</a><a href="#try" data-i="n.app">The app</a><a href="#install" data-i="n.install">Install</a><a href="#tested" data-i="n.tested">How it was tested</a><a href="#data" data-i="n.data">Call for data</a><a href="#contact" data-i="n.contact">Contact</a><a href="#cite" data-i="n.cite">Cite</a><a href="histoire.html" data-i="n.hist">The story</a></nav>
   <div id="langue"></div>
@@ -71,7 +72,7 @@ td .tampon { transform: none; }
 
 <section id="hero"><div class="dedans">
   <div>
-    <div class="nom"><img src="img/blason.webp" alt="Academia Valente"><div><b>Cordeau</b><span data-i="by">ΔE–E map reader · by Antonin Valente</span></div></div>
+    <div class="nom"><img src="img/cordeau-nu.svg" alt="Cordeau"><div><b>Cordeau</b><span data-i="by">ΔE–E map reader · by Antonin Valente</span></div></div>
     <h1 data-i="h.h1">One map in.<br>Straight, named lines out.</h1>
     <p class="chapo" data-i="h.chapo">No grid to draw by hand. No gain to know. Cordeau straightens the lines of a ΔE–E map. Give it two lines you recognise: it counts the charges between them and beyond, fits the isotope peaks inside each charge, and lays every nucleus out on an N–Z chart.</p>
     <div class="actions">
@@ -96,7 +97,7 @@ td .tampon { transform: none; }
   <p class="pl ap" data-i="nm.kicker">The name</p>
   <h2 class="ap" data-i="nm.h2">Why “Cordeau”</h2>
   <div class="carte ap nom-bloc" style="--i:1">
-    <h3 data-i="nm.t">The mason’s line</h3>
+    <div class="blason-nom"><img src="img/blason.webp" alt="Academia Valente"><h3 data-i="nm.t" style="margin:0">The mason’s line</h3></div>
     <p data-i="nm.p1">A <i>cordeau</i> is the string a mason pulls taut between two stakes to draw a straight line; “tiré au cordeau” means perfectly straight. The tool does the same to the curved lines of a ΔE–E map, and your two labels are the two stakes. But a mason’s line is first of all a tool for judging. It is stretched, and the wall is judged by it, not the other way round: it flatters nothing and does not adapt to the work. One judges by what is, not by the idea one has of it. Scripture makes it the very image of true measure: the Book of Job asks who stretched the line over the earth (Job 38:5), and the Book of Wisdom says that all things were ordered <i>in mensura, et numero, et pondere</i>, in measure, number and weight (Wisdom 11:21).</p>
     <p data-i="nm.p2">This is the spirit in which I work, that of the Catholic tradition of all times. The world is a creation: it has an order we do not invent but discover. Truth is the agreement of the mind with what is — <i>adaequatio rei et intellectus</i>, in the words of Saint Thomas Aquinas. To do research is to submit to the real, with rigour, with the demand for proof, and with wonder at the beauty of what is found. It is also an open work, made for collaboration: Pascal, Fermat and Cauchy often worked alone, outside the great institutions or at their margin, and it was by sharing their results, letter after letter, that they moved everyone forward. The code is open for the same reason.</p>
     <p class="devise" lang="la" data-i="nm.devise">Ad maiorem Dei gloriam.</p>
@@ -265,7 +266,7 @@ r['controle']['resume']    # widths, FoM, straightness</code></pre>
   </div>
 </div></section>
 
-<div class="pied"><img src="img/blason.webp" alt="" style="width:34px;vertical-align:middle;margin-right:8px">Cordeau · <span data-i="by">ΔE–E map reader · by Antonin Valente</span> · <a href="app/" data-i="n.app" data-lien>The app</a></div>
+<div class="pied"><img src="img/blason.webp" alt="Academia Valente" style="width:34px;vertical-align:middle;margin-right:8px">Cordeau · <span data-i="by">ΔE–E map reader · by Antonin Valente</span> · <a href="app/" data-i="n.app" data-lien>The app</a></div>
 
 <script src="i18n.js?v=20261213122217"></script>
 <script>

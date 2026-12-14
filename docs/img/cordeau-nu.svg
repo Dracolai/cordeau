@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Cordeau">
+<defs><linearGradient id="o" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="210" y2="200"><stop offset="0" stop-color="#f0cd6e"/><stop offset="1" stop-color="#d99a3a"/></linearGradient><linearGradient id="s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5fc4b8" stop-opacity=".35"/><stop offset="1" stop-color="#5fc4b8" stop-opacity=".9"/></linearGradient></defs>
+<path d="M38 28 V218 H228" fill="none" stroke="#9cb0b8" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+<path d="M54.0 36.0 L58.0 42.5 L62.0 48.7 L66.0 54.5 L70.0 59.9 L74.0 65.0 L78.0 69.7 L82.0 74.0 L86.0 78.0 L90.0 81.7 L94.0 84.9 L98.0 87.8 L102.0 90.3 L106.0 92.5 L110.0 94.3 L114.0 95.8 L118.0 96.9 L122.0 97.6 L126.0 98.0" fill="none" stroke="#5fc4b8" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8"/>
+<line x1="128" y1="98" x2="214" y2="98" stroke="#5fc4b8" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+<path d="M54.0 124.0 L58.0 130.5 L62.0 136.7 L66.0 142.5 L70.0 147.9 L74.0 153.0 L78.0 157.7 L82.0 162.0 L86.0 166.0 L90.0 169.7 L94.0 172.9 L98.0 175.8 L102.0 178.3 L106.0 180.5 L110.0 182.3 L114.0 183.8 L118.0 184.9 L122.0 185.6 L126.0 186.0" fill="none" stroke="#5fc4b8" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8"/>
+<line x1="128" y1="186" x2="214" y2="186" stroke="#5fc4b8" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+<path d="M54.0 80.0 L58.0 86.5 L62.0 92.7 L66.0 98.5 L70.0 103.9 L74.0 109.0 L78.0 113.7 L82.0 118.0 L86.0 122.0 L90.0 125.7 L94.0 128.9 L98.0 131.8 L102.0 134.3 L106.0 136.5 L110.0 138.3 L114.0 139.8 L118.0 140.9 L122.0 141.6 L126.0 142.0" fill="none" stroke="#e8b553" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8" opacity=".75"/>
+<line x1="128" y1="142" x2="204" y2="142" stroke="url(#o)" stroke-width="6" stroke-linecap="round"/>
+<path d="M124.8 142 V158 L128 166 L131.2 158 V142 Z" fill="#d99a3a" opacity=".9"/>
+<circle cx="128" cy="142" r="10" fill="url(#o)"/><circle cx="125" cy="138.5" r="3.2" fill="#fff" opacity=".35"/>
+<path d="M200.8 142 V158 L204 166 L207.2 158 V142 Z" fill="#d99a3a" opacity=".9"/>
+<circle cx="204" cy="142" r="10" fill="url(#o)"/><circle cx="201" cy="138.5" r="3.2" fill="#fff" opacity=".35"/>
+</svg>

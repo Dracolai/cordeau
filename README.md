@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/img/blason.webp" width="96" alt="Academia Valente">
+  <img src="docs/img/cordeau.svg" width="112" alt="Cordeau: curved ΔE–E lines straightened, one held taut between two stakes">
 </p>
 
 <h1 align="center">Cordeau</h1>

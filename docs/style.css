@@ -115,3 +115,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .pied { padding-bottom: max(40px, env(safe-area-inset-bottom)); }
 }
 @media (pointer: coarse) { button, .bouton { min-height: 40px; } a, button { -webkit-tap-highlight-color: color-mix(in srgb, var(--or) 25%, transparent); } }
+
+/* Blason de famille à droite du nom (14 décembre 2026) */
+.barre .marque img.embleme, #hero .nom img.embleme { width: auto; height: 30px; margin-left: 4px; padding-left: 10px; border-left: 1px solid var(--trait); filter: none; }
+#hero .nom img.embleme { height: 72px; margin-left: 10px; padding-left: 18px; }
+@media (max-width: 700px) { #hero .nom img.embleme { height: 52px; padding-left: 12px; } .barre .marque img.embleme { height: 26px; } }
+#hero .nom span[data-i="by"] { display: block; text-wrap: balance; }
+#hero .nom img, .barre .marque img { flex-shrink: 0; }
